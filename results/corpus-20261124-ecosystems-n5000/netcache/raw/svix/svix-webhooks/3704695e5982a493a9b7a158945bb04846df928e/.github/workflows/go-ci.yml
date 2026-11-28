@@ -1,0 +1,26 @@
+name: Go CI
+
+on:
+  workflow_call:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        version: ["1.23.x", "1.21.x"]
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Setup Go
+        uses: actions/setup-go@v7.1.0
+        with:
+          go-version: ${{ matrix.version }}
+          cache-dependency-path: ./go.sum
+      - name: Display Go version
+        run: go version
+      - name: Install dependencies
+        run: go get ./go/...
+      - name: Build
+        run: go build -v ./go/...
+      - name: Test
+        run: go test -v ./go/...

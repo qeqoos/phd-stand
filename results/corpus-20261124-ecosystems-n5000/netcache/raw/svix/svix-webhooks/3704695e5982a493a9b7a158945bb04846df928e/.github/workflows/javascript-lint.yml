@@ -1,0 +1,45 @@
+name: JavaScript Lint
+
+on:
+  workflow_call:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        node-version: ["latest", "22"]
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: ${{ matrix.node-version }}
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Install modules
+        run: |
+          cd javascript
+          npm install
+
+      - name: Lint
+        run: |
+          cd javascript
+          npm run check
+
+      - name: Build
+        run: |
+          cd javascript
+          npm run build
+
+      - name: Check package.json is committed
+        run: |
+          if ! git diff --exit-code -- javascript/package.json; then
+            echo "package.json is out of date. Run 'npm run build' and commit the result."
+            exit 1
+          fi
+
+      - name: Test
+        run: |
+          cd javascript
+          npm run test

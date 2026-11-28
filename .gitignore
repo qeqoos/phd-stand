@@ -1,4 +1,18 @@
+# ОС / редактори / Python
+.DS_Store
+.vscode/
+.idea/
+.venv/
+*.pyc
+.pytest_cache/
 my-app
 results/raw/
-__pycache__/
-results/corpus-20261124-ecosystems-n5000/attestations
+__pycache__
+# пілоти й проміжні запуски
+results/*/analysis-s2-pilot/
+
+# знімки refs у похідних запусках (ключовий analysis/refs_cache.json лишається в git)
+results/*/analysis-*/refs_cache.json
+
+# звіт без тегу перезаписується кожним запуском; тегові (_v1fix_frozen, _v1fix2) лишаються
+analyzer/validation/v1b/eval_report.md

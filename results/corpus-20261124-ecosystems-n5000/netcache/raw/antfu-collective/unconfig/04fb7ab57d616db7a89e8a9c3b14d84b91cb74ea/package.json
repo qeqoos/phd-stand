@@ -1,0 +1,28 @@
+{
+  "name": "unconfig-monorepo",
+  "type": "module",
+  "packageManager": "pnpm@10.29.3",
+  "author": "Anthony Fu <anthonyfu117@hotmail.com>",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsdown",
+    "lint": "eslint",
+    "release": "bumpp -r",
+    "test": "vitest",
+    "typecheck": "tsgo"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "catalog:",
+    "@types/node": "catalog:",
+    "@typescript/native-preview": "catalog:",
+    "bumpp": "catalog:",
+    "eslint": "catalog:",
+    "lodash-es": "catalog:",
+    "tsdown": "catalog:",
+    "typescript": "catalog:",
+    "unplugin-quansync": "catalog:",
+    "unplugin-unused": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  }
+}

@@ -1,0 +1,26 @@
+name: 'Install cargo-binstall'
+description: 'Install cargo-binstall tool'
+
+inputs:
+  version:
+    description: 'Version of cargo-binstall to install (e.g. 1.2.3 or v1.2.3). Defaults to latest.'
+    required: false
+    default: ''
+
+runs:
+  using: composite
+  steps:
+    - name: Install cargo-binstall
+      if: runner.os != 'Windows'
+      shell: sh
+      env:
+        BINSTALL_VERSION: ${{ inputs.version }}
+      run: |
+        set -eu
+        bash "$GITHUB_ACTION_PATH/install-from-binstall-release.sh"
+    - name: Install cargo-binstall
+      if: runner.os == 'Windows'
+      shell: powershell
+      env:
+        BINSTALL_VERSION: ${{ inputs.version }}
+      run: Set-ExecutionPolicy Unrestricted -Scope Process; iex "$Env:GITHUB_ACTION_PATH/install-from-binstall-release.ps1"

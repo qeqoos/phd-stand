@@ -2,8 +2,9 @@
 """Статичний аналізатор workflow GitHub Actions (P2, RQ1–RQ2; 10-P2-plan-statti.md §4.1 п. 4).
 
 Етап 1 (цей файл): класифікація `uses:` (SHA / тег / гілка / локальний / Docker)
-і виявлення кешу. Далі: розгортання composite actions і reusable workflow,
-тригери pull_request_target / workflow_run в інших workflow репозиторію.
+і виявлення кешу. Етап 2 (0.2.0; stage2.py, expand.py, netcache.py; прапорці --expand,
+--package-json, --repo-workflows, --check-pins, --run-net або --stage2): розгортання local /
+composite / reusable, інші workflow репозиторію, package.json, досяжність SHA, мережеві завантаження.
 
 Вхід: каталог корпусу від corpus/collect_provenance.py (packages.csv + workflows/).
 Вихід: <corpus>/analysis/{uses.csv, workflows.csv, summary.json[, refs_cache.json]}.
@@ -13,6 +14,8 @@
 
   python3 analyzer/analyze_workflows.py results/corpus-20261117-ecosystems-n50
   python3 analyzer/analyze_workflows.py results/corpus-20261117-ecosystems-n50 --resolve-refs
+  python3 analyzer/analyze_workflows.py <corpus> --resolve-refs --stage2 --workers 12
+  python3 analyzer/analyze_workflows.py <corpus> --resolve-refs --stage2 --limit-unique 20 --out <dir>  # пілот
   python3 analyzer/analyze_workflows.py --file some-workflow.yml        # один файл -> JSON у stdout
 """
 from __future__ import annotations
@@ -31,7 +34,7 @@ from pathlib import Path
 
 import yaml
 
-ANALYZER_VERSION = "0.1.0"
+ANALYZER_VERSION = "0.2.0"
 
 # --------------------------------------------------------------------------- YAML
 # GitHub читає workflow як YAML 1.2: `on:` — рядковий ключ, а не True (як у YAML 1.1/PyYAML).
@@ -158,6 +161,7 @@ CACHE_ACTIONS = {
     "actions/cache/restore": "explicit",
     "actions/cache/save": "save_only",
     "swatinem/rust-cache": "explicit",
+    "bahmutov/npm-install": "default_on",  # кешує ~/.npm / node_modules за замовчуванням (V1, W31)
 }
 DEFINITE = {"explicit", "default_on"}
 POSSIBLE = {"conditional", "default_unverified", "dynamic"}
@@ -234,12 +238,76 @@ def cache_mode(u: dict, w: dict):
 
 # --------------------------------------------------------------------------- публікація, тригери
 
+# Публікація артефакту в реєстр (npm, PyPI, Maven, NuGet, crates, JSR, Go-модулі, контейнерні реєстри).
+# Не публікація: документація/pages, деплой сайтів, сповіщення, GitHub Release, version-PR (V1, 28.11.2026).
+_NW = r"(?![\w-])"  # кінець слова, що не продовжується дефісом: `changeset publish-plan` не збігається
+_ARGS = r"\b[^\n|;&]*?[\s:-]"  # аргументи в межах однієї команди: `pnpm -r publish`, `npm run publish:jsr`, `run ci-publish`
 PUBLISH_RUN = re.compile(
-    r"\b(?:npm|pnpm|bun)\s+(?:stage\s+)?publish\b|\byarn\s+(?:npm\s+)?publish\b"
-    r"|\bchangeset\s+publish\b|\blerna\s+publish\b|\bsemantic-release\b|\brelease-it\b"
-    r"|--provenance\b|\bmake\s+publish[\w-]*|[\w/.-]*publish[\w.-]*\.(?:js|mjs|cjs|ts|sh)\b"
+    r"\b(?:npm|pnpm|pn|bun)" + _ARGS + r"(?:stage\s+)?publish" + _NW
+    + r"|\byarn" + _ARGS + r"(?:npm\s+)?publish" + _NW
+    + r"|\bchangeset\s+publish" + _NW + r"|\blerna\s+publish" + _NW
+    + r"|\bsemantic-release\b|\brelease-it\b|--provenance\b|\bmake\s+publish[\w-]*"
+    + r"|\bpublib(?:-\w+)?\b|\btwine\s+upload\b|\b(?:uv|poetry|flit|hatch|pdm)\s+publish" + _NW
+    + r"|\bcargo\s+publish" + _NW + r"|\bmvnw?\b[^\n]*\sdeploy\b|\bgradlew?\b[^\n]*\spublish\w*"
+    + r"|\b(?:dotnet\s+)?nuget\s+push\b|\b(?:jsr|deno)\s+publish" + _NW + r"|\bgem\s+push\b"
+    + r"|\bgoreleaser\b|\b(?:vsce|ovsx)\s+publish" + _NW
+    + r"|\bdocker\s+(?:image\s+)?push\b|\bdocker\s+buildx\s+(?:build|bake)\b[^\n]*--push\b"
+    + r"|\bnx\s+release\b(?!\s+(?:version|changelog|plan)\b)"  # nx release [publish]: версія+changelog+публікація
 )
-PUBLISH_USES = {"changesets/action", "js-devtools/npm-publish"}
+# Скрипт публікації: у базовому імені є слово `publish` (частини через - _ .), і немає слів,
+# що вказують на допоміжну роль (`has-unpublished-packages.mjs`, `resolve-publish-config.mjs`).
+PUBLISH_SCRIPT = re.compile(r"(?:[\w.-]*/)+[\w.-]+|[\w.-]+\.(?:js|mjs|cjs|ts|mts|cts|sh)\b")  # шлях з / або файл-скрипт
+_SCRIPT_EXT = {"js", "mjs", "cjs", "ts", "mts", "cts", "sh"}
+_SCRIPT_DENY = {"config", "plan", "check", "verify", "has", "resolve", "dry", "test", "prepare", "pre"}
+
+
+_PREVIEW = re.compile(r"pkg-pr-new|[:\s-]preview\b")  # preview-збірки (pkg.pr.new) — не публікація (рішення автора, 28.11.2026)
+_QUOTED = re.compile(r"\"[^\"]*\"|'[^']*'")
+_QUOTED_TOKEN = re.compile(r"([\"'])([^\s\"']*)\1")  # `npx '-p' 'publib-npm'`: лапки навколо одного слова знімаються
+# `pnpm --dir publish` (каталог), `> publish`, `docs:publish`, прапорець `--publish`, `lint-publish`/`check-publish`
+_NOT_PUBLISH = re.compile(r"(?:--dir|--cwd|-C|>)\s*publish$|docs?:publish$|--publish$|(?:lint|check|verify|test|dry)[-:]publish$")
+
+
+def publish_in_run(run) -> str:
+    """-> знайдений фрагмент або ''. Рядки з `--dry-run` пропускаються."""
+    for line in strip_shell_comments(run).splitlines():
+        if "--dry-run" in line or re.match(r"\s*(?:echo|printf)\b", line) or _PREVIEW.search(line):
+            continue
+        line = _QUOTED.sub('""', _QUOTED_TOKEN.sub(r"\2", line))  # текст у лапках (повідомлення) не є командою
+        for m in PUBLISH_RUN.finditer(line):
+            if not _NOT_PUBLISH.search(m.group(0)):
+                return m.group(0)
+        for m in PUBLISH_SCRIPT.finditer(line):
+            words = re.split(r"[-_.]", m.group(0).rsplit("/", 1)[-1].lower())
+            if len(words) > 1 and words[-1] in _SCRIPT_EXT:
+                words = words[:-1]
+            if "publish" in words and not _SCRIPT_DENY & set(words):
+                return m.group(0)
+    return ""
+
+
+PUBLISH_USES_ALWAYS = {"js-devtools/npm-publish", "pypa/gh-action-pypi-publish",
+                       "goreleaser/goreleaser-action", "changesets/action/publish"}
+PUBLISH_USES_NAME = re.compile(r"semantic-(?:trusted-)?release|release-it|npm-publish|pypi-publish"
+                              r"|(?:^|/)publish$")  # action-підшлях `…/publish` (danielroe/uppt/publish)
+
+
+def publish_in_uses(u: dict, w) -> bool:
+    """Action публікації. changesets/action — лише з `publish:` / `publish-script:` (v2);
+    без них action лише створює version-PR;
+    docker/build-push-action — лише з `push:`, що не є явним false."""
+    a = action_id(u)
+    w = w if isinstance(w, dict) else {}
+    if a in PUBLISH_USES_ALWAYS or PUBLISH_USES_NAME.search(a):
+        return True
+    if a == "changesets/action":
+        return any(str(w.get(k, "")).strip() for k in ("publish", "publish-script"))
+    if a == "docker/build-push-action":
+        v = str(w.get("push", "")).strip().lower()
+        return v not in ("", "false")
+    return False
+
+
 UNTRUSTED_TRIGGERS = {"pull_request_target", "workflow_run"}
 
 
@@ -288,7 +356,8 @@ def _pin_comment(line: str):
 USES_COLS = ["package", "version", "workflow_path", "job", "step", "line", "level", "kind",
              "raw", "owner", "repo", "subpath", "ref", "ref_class", "ref_method",
              "resolved_sha", "sha_tags", "pin_comment", "pin_version", "pin_check",
-             "owner_class", "mutable", "cache_mode", "cache_detail", "publish_job"]
+             "owner_class", "mutable", "cache_mode", "cache_detail", "publish_job",
+             "sha_object"]  # 0.2.0: commit | tag_object (SHA анотованого тегу) | "" (невідомо)
 
 
 def analyze_text(text: str, meta: dict | None = None):
@@ -312,7 +381,7 @@ def analyze_text(text: str, meta: dict | None = None):
         for i, st in enumerate(job.get("steps") or []):
             if not isinstance(st, dict):
                 continue
-            if "run" in st and PUBLISH_RUN.search(strip_shell_comments(st["run"])):
+            if "run" in st and publish_in_run(st["run"]):
                 publish = publish or "run"
             if "uses" in st:
                 entries.append(("step", i, st, st.get("with") or {}))
@@ -320,7 +389,7 @@ def analyze_text(text: str, meta: dict | None = None):
             u = parse_uses(node["uses"])
             ln = _uses_line(lines, node.get(LINE, 1), u["raw"])
             u["pin_comment"], u["pin_version"] = _pin_comment(lines[ln - 1] if lines else "")
-            if action_id(u) in PUBLISH_USES:
+            if publish_in_uses(u, w):
                 publish = publish or "uses"
             mode, detail = cache_mode(u, w if isinstance(w, dict) else {})
             u.update(job=job_id, step=idx, line=ln, level=level, cache_mode=mode,
@@ -346,7 +415,7 @@ def ls_remote(owner: str, repo: str, timeout: int = 30) -> dict:
         return {"error": str(e)[:200]}
     if p.returncode:
         return {"error": p.stderr.strip()[:200]}
-    tags, heads = {}, {}
+    tags, heads, objs = {}, {}, {}
     for line in p.stdout.splitlines():
         sha, _, name = line.partition("\t")
         if name.startswith("refs/heads/"):
@@ -356,8 +425,12 @@ def ls_remote(owner: str, repo: str, timeout: int = 30) -> dict:
             if n.endswith("^{}"):
                 tags[n[:-3]] = sha  # анотований тег -> коміт
             else:
+                objs[n] = sha
                 tags.setdefault(n, sha)
-    return {"tags": tags, "heads": heads}
+    # 0.2.0: SHA об'єкта анотованого тегу (`uses: o/r@<tag-object-sha>` теж працює в GitHub Actions,
+    # але raw.githubusercontent за ним дає 404, а pin_check 0.1.0 бачив `untagged`)
+    tag_objects = {n: o for n, o in objs.items() if tags.get(n) != o}
+    return {"tags": tags, "heads": heads, "tag_objects": tag_objects}
 
 
 def pin_check(sha: str, pv: str, tags: dict, at: list) -> str:
@@ -383,9 +456,11 @@ def resolve_refs(rows: list, cache_path: Path | None, workers: int = 8) -> dict:
     cache = json.loads(cache_path.read_text()) if cache_path and cache_path.exists() else {}
     repos = sorted({f"{u['owner']}/{u['repo']}" for u in rows
                     if u["kind"] in ("action", "reusable_workflow") and u["owner"] and u["repo"]})
-    todo = [r for r in repos if r not in cache or "error" in cache[r]]
+    todo = [r for r in repos if r not in cache or "error" in cache[r] or "tag_objects" not in cache[r]]
+    stamp = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     with ThreadPoolExecutor(workers) as ex:
         for r, info in zip(todo, ex.map(lambda x: ls_remote(*x.split("/", 1)), todo)):
+            info["fetched_at"] = stamp  # 0.2.0: дата знімка refs
             cache[r] = info
     if cache_path:
         cache_path.write_text(json.dumps(cache, indent=1, sort_keys=True))
@@ -399,7 +474,16 @@ def resolve_refs(rows: list, cache_path: Path | None, workers: int = 8) -> dict:
             continue
         tags, heads = info["tags"], info["heads"]
         if u["ref_class"] == "sha":
+            tobj = info.get("tag_objects", {})
+            ot = sorted(t for t, o in tobj.items() if o == u["ref"])
+            if ot:  # SHA анотованого тегу: порівнюємо з об'єктами тегів, resolved_sha — коміт
+                u["sha_object"] = "tag_object"
+                u["resolved_sha"] = tags.get(ot[0], "")
+                u["sha_tags"] = ";".join(ot[:5])
+                u["pin_check"] = pin_check(u["ref"], u.get("pin_version", ""), {**tags, **tobj}, ot)
+                continue
             at = sorted(t for t, h in tags.items() if h == u["ref"])
+            u["sha_object"] = "commit" if at or u["ref"] in heads.values() else ""
             u["sha_tags"] = ";".join(at[:5])
             u["pin_check"] = pin_check(u["ref"], u.get("pin_version", ""), tags, at)
             continue
@@ -544,7 +628,25 @@ def main(argv=None):
     ap.add_argument("--out", type=Path, help="каталог виходу (типово <corpus>/analysis)")
     ap.add_argument("--resolve-refs", action="store_true", help="уточнити тег/гілку через git ls-remote")
     ap.add_argument("--workers", type=int, default=8)
+    g = ap.add_argument_group("етап 2 (мережа: raw.githubusercontent.com, git до github.com)")
+    g.add_argument("--stage2", action="store_true", help="усе нижче: --expand --package-json --repo-workflows --check-pins --run-net")
+    g.add_argument("--expand", action="store_true", help="п. 1: розгортання local/composite/reusable, тип action")
+    g.add_argument("--expand-depth", type=int, default=2, help="рівнів розгортання (типово 2)")
+    g.add_argument("--package-json", action="store_true", help="п. 3: conditional/unverified-кеш")
+    g.add_argument("--repo-workflows", action="store_true", help="п. 2: інші workflow репозиторію на коміті")
+    g.add_argument("--check-pins", action="store_true", help="п. 4: досяжність SHA untagged/other_tag")
+    g.add_argument("--run-net", action="store_true", help="п. 5: мережеві завантаження в run:")
+    g.add_argument("--netcache", type=Path, help="кеш мережевих даних (типово <corpus>/netcache)")
+    g.add_argument("--offline", action="store_true", help="лише кеш, без мережі")
+    g.add_argument("--limit-unique", type=int, help="пілот: N випадкових унікальних workflow (за sha256)")
+    g.add_argument("--seed", type=int, default=20261128)
+    g.add_argument("--only-sha256", help="пілот: лише ці workflow_sha256 (через кому або @файл)")
     args = ap.parse_args(argv)
+    if args.stage2:
+        args.expand = args.package_json = args.repo_workflows = args.check_pins = args.run_net = True
+    stage2_on = any((args.expand, args.package_json, args.repo_workflows, args.check_pins, args.run_net))
+    if args.check_pins and not args.resolve_refs:
+        ap.error("--check-pins потребує --resolve-refs (pin_check)")
 
     if args.file:
         rows, info = analyze_text(args.file.read_text(), {"workflow_path": str(args.file)})
@@ -558,25 +660,54 @@ def main(argv=None):
 
     out = args.out or args.corpus / "analysis"
     out.mkdir(parents=True, exist_ok=True)
-    all_rows, parsed = [], []
-    for p, path in load_corpus(args.corpus):
+    all_rows, parsed, pkg_meta = [], [], {}
+    corpus_items = list(load_corpus(args.corpus))
+    if args.limit_unique:
+        import random
+        hashes = sorted({p.get("workflow_sha256", "") for p, _ in corpus_items} - {""})
+        keep = set(random.Random(args.seed).sample(hashes, min(args.limit_unique, len(hashes))))
+        corpus_items = [(p, path) for p, path in corpus_items if p.get("workflow_sha256") in keep]
+    if args.only_sha256:
+        spec = args.only_sha256
+        keep = set((Path(spec[1:]).read_text().split() if spec.startswith("@") else spec.split(",")))
+        corpus_items = [(p, path) for p, path in corpus_items if p.get("workflow_sha256") in keep]
+    for p, path in corpus_items:
+        pkg_meta[p["package"]] = p
         meta = {"package": p["package"], "version": p["version"], "repository": p.get("repository", ""),
                 "git_commit": p.get("git_commit", ""), "workflow_path": p["workflow_path"],
                 "workflow_sha256": p.get("workflow_sha256", "")}
+        text = path.read_text()
         try:
-            rows, info = analyze_text(path.read_text(), meta)
-            parsed.append((meta, rows, info, ""))
+            rows, info = analyze_text(text, meta)
+            parsed.append((meta, rows, info, "", text))
             all_rows.extend(rows)
         except Exception as e:  # noqa: BLE001
-            parsed.append((meta, [], None, f"{type(e).__name__}: {e}"[:200]))
+            parsed.append((meta, [], None, f"{type(e).__name__}: {e}"[:200], text))
     if args.resolve_refs:
         resolve_refs(all_rows, out / "refs_cache.json", args.workers)
     for u in all_rows:
         u["mutable"] = is_mutable(u)
-    wf_rows = [workflow_row(m, r, i, e) for m, r, i, e in parsed]
-    write_csv(out / "uses.csv", all_rows, USES_COLS)
-    write_csv(out / "workflows.csv", wf_rows, WF_COLS)
+    wf_rows = [workflow_row(m, r, i, e) for m, r, i, e, _ in parsed]
+    uses_cols, wf_cols = USES_COLS, WF_COLS
+    if stage2_on:
+        import stage2
+        nested, extra, repo_rows, pin_rows, net_rows, s2 = stage2.run(args, parsed, all_rows, out, pkg_meta)
+        for w in wf_rows:
+            w.update(extra.get(w["package"], {}))
+        uses_cols = USES_COLS + stage2.USES_S2
+        write_csv(out / "uses_nested.csv", nested, uses_cols + stage2.NESTED_EXTRA)
+        wf_cols = WF_COLS + stage2.STAGE2_WF
+        if args.repo_workflows:
+            write_csv(out / "repo_workflows.csv", repo_rows, stage2.REPO_WF_COLS)
+        if args.check_pins:
+            write_csv(out / "pins_reachability.csv", pin_rows, stage2.PINS_COLS)
+        if args.run_net:
+            write_csv(out / "run_net.csv", net_rows, stage2.RUN_NET_COLS)
+    write_csv(out / "uses.csv", all_rows, uses_cols)
+    write_csv(out / "workflows.csv", wf_rows, wf_cols)
     summary = summarize(wf_rows, all_rows, args)
+    if stage2_on:
+        summary["stage2"] = stage2.summarize(wf_rows, all_rows, nested, s2, args)
     (out / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False))
     s = summary["workflow_shares"]
     print(f"{summary['workflows']['parsed']}/{summary['workflows']['n']} workflow; "

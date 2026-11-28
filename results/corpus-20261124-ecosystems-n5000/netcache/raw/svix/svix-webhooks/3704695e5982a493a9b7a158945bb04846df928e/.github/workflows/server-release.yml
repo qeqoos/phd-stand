@@ -1,0 +1,110 @@
+name: Server Release
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+env:
+  CARGO_TERM_COLOR: always
+
+permissions:
+  contents: read
+  id-token: write
+  packages: write
+
+jobs:
+  get-version:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          filter: tree:0
+      - id: get-version-number
+        run: |
+          version=$(cargo metadata --format-version 1 \
+            | jq -r '.packages[] | select(.name == "svix-server") | .version')
+          if ! [[ "$version" =~ ^[0-9.]+$ ]] ; then
+             echo >&2 "Invalid version $version"
+             exit 1
+          fi
+          echo "version=v${version}" >> "$GITHUB_OUTPUT"
+        working-directory: server
+    outputs:
+      version: ${{ steps.get-version-number.outputs.version }}
+
+  build:
+    needs: [get-version]
+    uses: docker/github-builder/.github/workflows/build.yml@cbc9d42f8c89a55623392aadd03600965b80e963 # v1.18.1
+    permissions:
+      contents: read # to fetch the repository content
+      id-token: write # for signing attestation(s) with GitHub OIDC Token
+      packages: write # to push to ghcr
+    with:
+      output: image
+      context: server
+      push: true
+      platforms: linux/amd64,linux/arm64
+      cache: true
+      cache-scope: svix-server-release
+      cache-mode: max
+      meta-images: ghcr.io/svix/svix-server-staging
+      meta-flavor: |
+        latest=true
+      meta-tags: |
+        type=semver,pattern={{version}},prefix=v,value=${{ needs.get-version.outputs.version }}
+        type=semver,pattern={{major}}.{{minor}},prefix=v,value=${{ needs.get-version.outputs.version }}
+        type=semver,pattern={{major}},prefix=v,value=${{ needs.get-version.outputs.version }}
+      set-meta-labels: true
+      labels: |
+        org.opencontainers.image.version=${{ needs.get-version.outputs.version }}
+        org.opencontainers.image.revision=${{ github.sha }}
+    secrets:
+      registry-auths: |
+        - registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+  release-to-dockerhub:
+    environment: release
+    needs: [get-version, build]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Install regctl
+        uses: iarekylew00t/regctl-installer@v4.0.17
+      - name: Log in to GHCR
+        uses: docker/login-action@v4.7.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v4.7.0
+        with:
+          registry: docker.io
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Recompute meta tags
+        id: meta
+        uses: docker/metadata-action@v6.2.0
+        with:
+          images: ghcr.io/svix/svix-server-staging
+          sep-tags: " "
+          flavor: |
+            latest=true
+          tags: |
+            type=semver,pattern={{version}},prefix=v,value=${{ needs.get-version.outputs.version }}
+            type=semver,pattern={{major}}.{{minor}},prefix=v,value=${{ needs.get-version.outputs.version }}
+            type=semver,pattern={{major}},prefix=v,value=${{ needs.get-version.outputs.version }}
+      - name: "Copy images"
+        run: |
+          for source in ${{ steps.meta.outputs.tags }}; do
+            # shellcheck disable=SC2001
+            dest="$(echo "$source" | sed -e 's,ghcr.io/svix/svix-server-staging,docker.io/svix/svix-server,')"
+            echo "Copying $source to $dest"
+            regctl image copy "$source" "$dest"
+          done

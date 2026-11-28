@@ -1,0 +1,37 @@
+name: Python Release
+
+on:
+  workflow_dispatch:
+  workflow_call:
+  workflow_run:
+    workflows:
+      - Mega Releaser
+    types:
+      - completed
+
+jobs:
+  build:
+    permissions:
+      id-token: write
+    name: Build distributions
+    runs-on: ubuntu-24.04
+    environment: release
+
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: astral-sh/setup-uv@v10.3.3
+        with:
+          python-version: '3.14'
+
+      - name: Install deps
+        working-directory: ./python
+        run: uv sync
+
+      - name: Build distributions
+        working-directory: ./python
+        run: uv build
+
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: python/dist

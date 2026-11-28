@@ -1,0 +1,265 @@
+name: setup-registry-identities
+
+on:
+  workflow_call:
+    inputs:
+      registry-identities:
+        type: string
+        description: "Keyless registry identity configuration as YAML objects"
+        required: false
+      registry-login:
+        type: boolean
+        description: "Whether registry login is enabled"
+        required: false
+        default: true
+    outputs:
+      aws-ecr-enabled:
+        description: "Whether an AWS ECR registry identity was configured"
+        value: ${{ jobs.setup-registry-identities.outputs.aws-ecr-enabled }}
+      aws-ecr-registry:
+        description: "AWS ECR registry host to authenticate against"
+        value: ${{ jobs.setup-registry-identities.outputs.aws-ecr-registry }}
+      aws-ecr-role-to-assume:
+        description: "AWS IAM role ARN to assume for ECR authentication"
+        value: ${{ jobs.setup-registry-identities.outputs.aws-ecr-role-to-assume }}
+      aws-ecr-region:
+        description: "AWS region to use for ECR authentication"
+        value: ${{ jobs.setup-registry-identities.outputs.aws-ecr-region }}
+      aws-ecr-account-ids:
+        description: "Additional AWS account IDs to authenticate against"
+        value: ${{ jobs.setup-registry-identities.outputs.aws-ecr-account-ids }}
+      gcp-wif-enabled:
+        description: "Whether a GCP Workload Identity Federation registry identity was configured"
+        value: ${{ jobs.setup-registry-identities.outputs.gcp-wif-enabled }}
+      gcp-wif-registry:
+        description: "Google Artifact Registry host to authenticate against"
+        value: ${{ jobs.setup-registry-identities.outputs.gcp-wif-registry }}
+      gcp-wif-workload-identity-provider:
+        description: "GCP Workload Identity Provider resource name"
+        value: ${{ jobs.setup-registry-identities.outputs.gcp-wif-workload-identity-provider }}
+      gcp-wif-service-account:
+        description: "GCP service account to impersonate"
+        value: ${{ jobs.setup-registry-identities.outputs.gcp-wif-service-account }}
+      gcp-wif-project-id:
+        description: "GCP project ID"
+        value: ${{ jobs.setup-registry-identities.outputs.gcp-wif-project-id }}
+      dockerhub-oidc-enabled:
+        description: "Whether a Docker Hub OIDC registry identity was configured"
+        value: ${{ jobs.setup-registry-identities.outputs.dockerhub-oidc-enabled }}
+      dockerhub-oidc-registry:
+        description: "Docker Hub registry hostname"
+        value: ${{ jobs.setup-registry-identities.outputs.dockerhub-oidc-registry }}
+      dockerhub-oidc-username:
+        description: "Docker Hub username or organization to authenticate as"
+        value: ${{ jobs.setup-registry-identities.outputs.dockerhub-oidc-username }}
+      dockerhub-oidc-connection-id:
+        description: "Docker Hub OIDC connection ID"
+        value: ${{ jobs.setup-registry-identities.outputs.dockerhub-oidc-connection-id }}
+      dockerhub-oidc-scope:
+        description: "Docker Hub authentication scope"
+        value: ${{ jobs.setup-registry-identities.outputs.dockerhub-oidc-scope }}
+      azure-acr-enabled:
+        description: "Whether an Azure ACR registry identity was configured"
+        value: ${{ jobs.setup-registry-identities.outputs.azure-acr-enabled }}
+      azure-acr-registry:
+        description: "Azure Container Registry host"
+        value: ${{ jobs.setup-registry-identities.outputs.azure-acr-registry }}
+      azure-acr-client-id:
+        description: "Azure federated identity client ID"
+        value: ${{ jobs.setup-registry-identities.outputs.azure-acr-client-id }}
+      azure-acr-tenant-id:
+        description: "Azure tenant ID"
+        value: ${{ jobs.setup-registry-identities.outputs.azure-acr-tenant-id }}
+      azure-acr-subscription-id:
+        description: "Azure subscription ID"
+        value: ${{ jobs.setup-registry-identities.outputs.azure-acr-subscription-id }}
+      chainguard-enabled:
+        description: "Whether a Chainguard registry identity was configured"
+        value: ${{ jobs.setup-registry-identities.outputs.chainguard-enabled }}
+      chainguard-identity:
+        description: "Chainguard identity to assume"
+        value: ${{ jobs.setup-registry-identities.outputs.chainguard-identity }}
+      chainguard-apk-host:
+        description: "Chainguard APK host"
+        value: ${{ jobs.setup-registry-identities.outputs.chainguard-apk-host }}
+      chainguard-libraries-host:
+        description: "Chainguard Libraries host"
+        value: ${{ jobs.setup-registry-identities.outputs.chainguard-libraries-host }}
+
+env:
+  RUNTIME_MODULE: "@docker/github-builder-runtime@0.106.0"
+  RUNTIME_INSTALL_ARGS: |
+    --loglevel=error
+    --no-save
+    --package-lock=false
+    --ignore-scripts
+    --omit=dev
+    --prefer-offline
+    --fund=false
+    --audit=false
+  NPM_CONFIG_FETCH_RETRIES: "5"
+
+jobs:
+  setup-registry-identities:
+    runs-on: ubuntu-26.04
+    outputs:
+      aws-ecr-enabled: ${{ steps.validate.outputs.aws-ecr-enabled }}
+      aws-ecr-registry: ${{ steps.validate.outputs.aws-ecr-registry }}
+      aws-ecr-role-to-assume: ${{ steps.validate.outputs.aws-ecr-role-to-assume }}
+      aws-ecr-region: ${{ steps.validate.outputs.aws-ecr-region }}
+      aws-ecr-account-ids: ${{ steps.validate.outputs.aws-ecr-account-ids }}
+      gcp-wif-enabled: ${{ steps.validate.outputs.gcp-wif-enabled }}
+      gcp-wif-registry: ${{ steps.validate.outputs.gcp-wif-registry }}
+      gcp-wif-workload-identity-provider: ${{ steps.validate.outputs.gcp-wif-workload-identity-provider }}
+      gcp-wif-service-account: ${{ steps.validate.outputs.gcp-wif-service-account }}
+      gcp-wif-project-id: ${{ steps.validate.outputs.gcp-wif-project-id }}
+      dockerhub-oidc-enabled: ${{ steps.validate.outputs.dockerhub-oidc-enabled }}
+      dockerhub-oidc-registry: ${{ steps.validate.outputs.dockerhub-oidc-registry }}
+      dockerhub-oidc-username: ${{ steps.validate.outputs.dockerhub-oidc-username }}
+      dockerhub-oidc-connection-id: ${{ steps.validate.outputs.dockerhub-oidc-connection-id }}
+      dockerhub-oidc-scope: ${{ steps.validate.outputs.dockerhub-oidc-scope }}
+      azure-acr-enabled: ${{ steps.validate.outputs.azure-acr-enabled }}
+      azure-acr-registry: ${{ steps.validate.outputs.azure-acr-registry }}
+      azure-acr-client-id: ${{ steps.validate.outputs.azure-acr-client-id }}
+      azure-acr-tenant-id: ${{ steps.validate.outputs.azure-acr-tenant-id }}
+      azure-acr-subscription-id: ${{ steps.validate.outputs.azure-acr-subscription-id }}
+      chainguard-enabled: ${{ steps.validate.outputs.chainguard-enabled }}
+      chainguard-identity: ${{ steps.validate.outputs.chainguard-identity }}
+      chainguard-apk-host: ${{ steps.validate.outputs.chainguard-apk-host }}
+      chainguard-libraries-host: ${{ steps.validate.outputs.chainguard-libraries-host }}
+    steps:
+      -
+        name: Install dependencies
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          INPUT_RUNTIME-MODULE: ${{ env.RUNTIME_MODULE }}
+          INPUT_RUNTIME-INSTALL-ARGS: ${{ env.RUNTIME_INSTALL_ARGS }}
+          INPUT_REGISTRY-IDENTITIES: ${{ inputs.registry-identities }}
+          INPUT_REGISTRY-LOGIN: ${{ inputs.registry-login }}
+        with:
+          script: |
+            const registryLogin = core.getBooleanInput('registry-login');
+            if (!registryLogin) {
+              core.info('Registry authentication not required; skipping npm install');
+              return;
+            }
+
+            const registryIdentities = core.getInput('registry-identities', {trimWhitespace: false});
+            if (!registryIdentities.trim()) {
+              core.info('No registry identities configured; skipping npm install');
+              return;
+            }
+
+            core.info('Registry identities configured; installing validation dependencies');
+            const npmArgs = ['install', ...core.getMultilineInput('runtime-install-args'), core.getInput('runtime-module')];
+            const maxAttempts = 3;
+            for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+              const exitCode = await exec.exec('npm', npmArgs, {ignoreReturnCode: true});
+              if (exitCode === 0) {
+                return;
+              }
+              if (attempt === maxAttempts) {
+                core.setFailed(`npm install failed after ${maxAttempts} attempts`);
+                return;
+              }
+              const retryDelayMs = attempt * 50;
+              core.info(`npm install failed with exit code ${exitCode}; retrying in ${retryDelayMs}ms`);
+              await new Promise(resolve => setTimeout(resolve, retryDelayMs));
+            }
+      -
+        name: Validate registry identities
+        id: validate
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          INPUT_REGISTRY-IDENTITIES: ${{ inputs.registry-identities }}
+          INPUT_REGISTRY-LOGIN: ${{ inputs.registry-login }}
+        with:
+          script: |
+            const setEmptyOutputs = () => {
+              core.setOutput('aws-ecr-enabled', 'false');
+              core.setOutput('aws-ecr-registry', '');
+              core.setOutput('aws-ecr-role-to-assume', '');
+              core.setOutput('aws-ecr-region', '');
+              core.setOutput('aws-ecr-account-ids', '');
+              core.setOutput('gcp-wif-enabled', 'false');
+              core.setOutput('gcp-wif-registry', '');
+              core.setOutput('gcp-wif-workload-identity-provider', '');
+              core.setOutput('gcp-wif-service-account', '');
+              core.setOutput('gcp-wif-project-id', '');
+              core.setOutput('dockerhub-oidc-enabled', 'false');
+              core.setOutput('dockerhub-oidc-registry', '');
+              core.setOutput('dockerhub-oidc-username', '');
+              core.setOutput('dockerhub-oidc-connection-id', '');
+              core.setOutput('dockerhub-oidc-scope', '');
+              core.setOutput('azure-acr-enabled', 'false');
+              core.setOutput('azure-acr-registry', '');
+              core.setOutput('azure-acr-client-id', '');
+              core.setOutput('azure-acr-tenant-id', '');
+              core.setOutput('azure-acr-subscription-id', '');
+              core.setOutput('chainguard-enabled', 'false');
+              core.setOutput('chainguard-identity', '');
+              core.setOutput('chainguard-apk-host', '');
+              core.setOutput('chainguard-libraries-host', '');
+            };
+
+            const registryLogin = core.getBooleanInput('registry-login');
+            if (!registryLogin) {
+              core.info('Registry authentication not required; skipping validation');
+              setEmptyOutputs();
+              return;
+            }
+
+            const registryIdentities = core.getInput('registry-identities', {trimWhitespace: false});
+            if (!registryIdentities.trim()) {
+              core.info('No registry identities configured; skipping validation');
+              setEmptyOutputs();
+              return;
+            }
+
+            const { RegistryIdentities } = require('@docker/github-builder-runtime/lib/github-builder/registry-identities');
+
+            try {
+              const { awsEcr, gcpWif, dockerhubOidc, azureAcr, chainguard } = RegistryIdentities.parse(registryIdentities);
+              if (awsEcr) {
+                core.info(`Configured aws-ecr registry identity for ${awsEcr.registry}`);
+              }
+              if (gcpWif) {
+                core.info(`Configured gcp-wif registry identity for ${gcpWif.registry}`);
+              }
+              if (dockerhubOidc) {
+                core.info(`Configured dockerhub registry identity for ${dockerhubOidc.registry}`);
+              }
+              if (azureAcr) {
+                core.info(`Configured azure-acr registry identity for ${azureAcr.registry}`);
+              }
+              if (chainguard) {
+                core.info(`Configured chainguard registry identity ${chainguard.identity}`);
+              }
+
+              core.setOutput('aws-ecr-enabled', awsEcr ? 'true' : 'false');
+              core.setOutput('aws-ecr-registry', awsEcr?.registry || '');
+              core.setOutput('aws-ecr-role-to-assume', awsEcr?.roleToAssume || '');
+              core.setOutput('aws-ecr-region', awsEcr?.region || '');
+              core.setOutput('aws-ecr-account-ids', awsEcr?.accountIDs || '');
+              core.setOutput('gcp-wif-enabled', gcpWif ? 'true' : 'false');
+              core.setOutput('gcp-wif-registry', gcpWif?.registry || '');
+              core.setOutput('gcp-wif-workload-identity-provider', gcpWif?.workloadIdentityProvider || '');
+              core.setOutput('gcp-wif-service-account', gcpWif?.serviceAccount || '');
+              core.setOutput('gcp-wif-project-id', gcpWif?.projectId || '');
+              core.setOutput('dockerhub-oidc-enabled', dockerhubOidc ? 'true' : 'false');
+              core.setOutput('dockerhub-oidc-registry', dockerhubOidc?.registry || '');
+              core.setOutput('dockerhub-oidc-username', dockerhubOidc?.username || '');
+              core.setOutput('dockerhub-oidc-connection-id', dockerhubOidc?.connectionID || '');
+              core.setOutput('dockerhub-oidc-scope', dockerhubOidc?.scope || '');
+              core.setOutput('azure-acr-enabled', azureAcr ? 'true' : 'false');
+              core.setOutput('azure-acr-registry', azureAcr?.registry || '');
+              core.setOutput('azure-acr-client-id', azureAcr?.clientId || '');
+              core.setOutput('azure-acr-tenant-id', azureAcr?.tenantId || '');
+              core.setOutput('azure-acr-subscription-id', azureAcr?.subscriptionId || '');
+              core.setOutput('chainguard-enabled', chainguard ? 'true' : 'false');
+              core.setOutput('chainguard-identity', chainguard?.identity || '');
+              core.setOutput('chainguard-apk-host', chainguard?.apkHost || '');
+              core.setOutput('chainguard-libraries-host', chainguard?.librariesHost || '');
+            } catch (error) {
+              core.setFailed(error.message || error);
+            }

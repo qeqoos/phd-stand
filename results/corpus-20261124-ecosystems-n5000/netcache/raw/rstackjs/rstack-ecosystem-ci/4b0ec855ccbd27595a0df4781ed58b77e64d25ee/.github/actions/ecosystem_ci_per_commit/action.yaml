@@ -1,0 +1,92 @@
+name: 'ecosystem_ci_per_commit'
+description: 'Trigger downstream ecosystem CI for commits and comment on failures'
+
+inputs:
+  github-token:
+    description: 'Token with access to the downstream ecosystem CI repository'
+    required: true
+  ecosystem-owner:
+    description: 'Owner of the downstream ecosystem CI repository'
+    required: false
+    default: 'rstackjs'
+  ecosystem-repo:
+    description: 'Repository containing the downstream workflow'
+    required: true
+  workflow-file:
+    description: 'Workflow file to execute in the downstream repository'
+    required: true
+  client-payload:
+    description: 'JSON payload passed to the downstream workflow dispatch'
+    required: false
+    default: '{}'
+  job-name-prefix:
+    description: 'Job name prefix to match when summarizing downstream jobs'
+    required: false
+    default: 'execute-all '
+
+outputs:
+  workflow-id:
+    description: 'ID of the triggered downstream workflow run'
+    value: ${{ steps.dispatch.outputs.run_id }}
+  workflow-url:
+    description: 'URL of the triggered downstream workflow run'
+    value: ${{ steps.dispatch.outputs.run_url }}
+  conclusion:
+    description: 'Conclusion reported by the downstream workflow'
+    value: ${{ steps.eco_ci.outcome }}
+  summary:
+    description: 'Formatted markdown summary of downstream job results'
+    value: ${{ steps.eco-ci-result.outputs.summary }}
+  results:
+    description: 'JSON payload describing downstream workflow run and suites'
+    value: ${{ steps.eco-ci-result.outputs.results }}
+
+runs:
+  using: composite
+  steps:
+    - name: Dispatch Ecosystem CI
+      id: dispatch
+      continue-on-error: true
+      uses: Codex-/return-dispatch@16fa9d14771c4d56ae0196bbda1d3c17f7f3650f # v3.0.2
+      with:
+        token: ${{ inputs.github-token }}
+        ref: 'main'
+        owner: rstackjs
+        repo: rstack-ecosystem-ci
+        workflow: ${{ inputs.workflow-file }}
+        workflow_inputs: ${{ inputs.client-payload }}
+
+    - name: Await Ecosystem CI
+      id: eco_ci
+      continue-on-error: true
+      uses: Codex-/await-remote-run@2512346665df8818ec7ad6aca3cdceb7626cd384 # v2.0.0
+      with:
+        token: ${{ inputs.github-token }}
+        owner: rstackjs
+        repo: rstack-ecosystem-ci
+        run_id: ${{ steps.dispatch.outputs.run_id }}
+        run_timeout_seconds: 10800
+        poll_interval_ms: 30000
+
+    - name: Get CI Result
+      id: eco-ci-result
+      uses: rstackjs/rstack-ecosystem-ci/.github/actions/ecosystem-ci-result@3cbb84659edaf3713e10831715d39de0d5c02df7 # main
+      with:
+        job-prefix: ${{ inputs.job-name-prefix }}
+        heading: ${{ inputs.ecosystem-repo }}
+        workflow-output: '{"run_id": "${{ steps.dispatch.outputs.run_id }}"}'
+
+    - id: create-commit-comment
+      uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
+      if: steps.eco_ci.outcome == 'failure'
+      name: Create Commit Comment
+      env:
+        SUMMARY: ${{ steps.eco-ci-result.outputs.summary }}
+      with:
+        script: |
+          await github.rest.repos.createCommitComment({
+            commit_sha: context.sha,
+            owner: '${{ inputs.ecosystem-owner }}',
+            repo: '${{ inputs.ecosystem-repo }}',
+            body: process.env.SUMMARY
+          })

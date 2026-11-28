@@ -1,0 +1,2516 @@
+wf,audit,line,feature,confidence,severity
+008840637d2c767c,cache-poisoning,42,uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6,Low,High
+008840637d2c767c,cache-poisoning,47,uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020,Low,High
+008840637d2c767c,cache-poisoning,330,uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020,Low,High
+008840637d2c767c,cache-poisoning,414,uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020,Low,High
+00a5170677667772,unpinned-uses,54,actions/checkout@v6.0.3,High,High
+00a5170677667772,unpinned-uses,72,actions/attest-build-provenance@v4.1.1,High,High
+00a5170677667772,unpinned-uses,76,actions/upload-artifact@v7.0.1,High,High
+00a5170677667772,unpinned-uses,82,actions/upload-artifact@v7.0.1,High,High
+00a5170677667772,unpinned-uses,88,actions/upload-artifact@v7.0.1,High,High
+00a5170677667772,unpinned-uses,96,relative-ci/agent-action@v3.2.3,High,High
+00a5170677667772,unpinned-uses,125,actions/checkout@v6.0.3,High,High
+00a5170677667772,unpinned-uses,139,actions/checkout@v6.0.3,High,High
+00a5170677667772,unpinned-uses,140,pnpm/action-setup@v5.0.0,High,High
+00a5170677667772,unpinned-uses,142,actions/setup-node@v6.4.0,High,High
+00a5170677667772,unpinned-uses,158,actions/checkout@v6.0.3,High,High
+00a5170677667772,unpinned-uses,183,actions/checkout@v6.0.3,High,High
+00a5170677667772,unpinned-uses,217,actions/checkout@v6.0.3,High,High
+00a5170677667772,unpinned-uses,230,actions/checkout@v6.0.3,High,High
+00a5170677667772,unpinned-uses,232,actions/setup-go@v6.5.0,High,High
+00a5170677667772,unpinned-uses,246,actions/checkout@v6.0.3,High,High
+00a5170677667772,unpinned-uses,273,actions/checkout@v6.0.3,High,High
+00a5170677667772,unpinned-uses,297,actions/checkout@v6.0.3,High,High
+00a5170677667772,unpinned-uses,319,actions/checkout@v6.0.3,High,High
+00a5170677667772,unpinned-uses,345,actions/checkout@v6.0.3,High,High
+00a5170677667772,unpinned-uses,492,actions/checkout@v6.0.3,High,High
+00a5170677667772,unpinned-uses,497,actions/setup-python@v6.3.0,High,High
+00a5170677667772,unpinned-uses,512,actions/upload-artifact@v7.0.1,High,High
+00a5170677667772,unpinned-uses,532,actions/download-artifact@v8.0.1,High,High
+00a5170677667772,unpinned-uses,538,pypa/gh-action-pypi-publish@v1.14.3,High,High
+00a5170677667772,unpinned-uses,556,actions/checkout@v6.0.3,High,High
+00a5170677667772,unpinned-uses,561,actions/setup-python@v6.3.0,High,High
+00a5170677667772,unpinned-uses,576,actions/upload-artifact@v7.0.1,High,High
+00a5170677667772,unpinned-uses,596,actions/download-artifact@v8.0.1,High,High
+00a5170677667772,unpinned-uses,602,pypa/gh-action-pypi-publish@v1.14.3,High,High
+00a5170677667772,unpinned-uses,633,actions/checkout@v6.0.3,High,High
+02309c37d1de833f,unpinned-uses,17,actions/checkout@v4,High,High
+02309c37d1de833f,unpinned-uses,20,actions/setup-node@v4,High,High
+02309c37d1de833f,unpinned-uses,36,JamesIves/github-pages-deploy-action@3.6.2,High,High
+02329212d4c86545,unpinned-uses,18,google-github-actions/release-please-action@v3,High,High
+02329212d4c86545,unpinned-uses,27,actions/checkout@v4,High,High
+02329212d4c86545,unpinned-uses,31,actions/setup-node@v4,High,High
+02329212d4c86545,unpinned-uses,38,actions/cache@v4,High,High
+032168f24fe4ab5f,unpinned-uses,23,actions/checkout@v6,High,High
+032168f24fe4ab5f,unpinned-uses,29,actions/setup-node@v6,High,High
+03ba0cf5f83ff304,cache-poisoning,16,uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020,Low,High
+03ba0cf5f83ff304,cache-poisoning,39,uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020,Low,High
+044f7afa785dff1b,unpinned-uses,21,actions/checkout@v4,High,High
+044f7afa785dff1b,unpinned-uses,25,pnpm/action-setup@v4,High,High
+044f7afa785dff1b,unpinned-uses,27,actions/setup-node@v4,High,High
+044f7afa785dff1b,unpinned-uses,37,changesets/action@v1,High,High
+045710ad8315cb68,unpinned-uses,12,actions/checkout@v7,High,High
+045710ad8315cb68,unpinned-uses,13,actions/setup-node@v7,High,High
+045710ad8315cb68,unpinned-uses,16,pnpm/action-setup@v6,High,High
+045710ad8315cb68,unpinned-uses,22,actions/checkout@v7,High,High
+045710ad8315cb68,unpinned-uses,23,actions/setup-node@v7,High,High
+045710ad8315cb68,unpinned-uses,26,pnpm/action-setup@v6,High,High
+045710ad8315cb68,unpinned-uses,32,actions/checkout@v7,High,High
+045710ad8315cb68,unpinned-uses,33,actions/setup-node@v7,High,High
+045710ad8315cb68,unpinned-uses,36,pnpm/action-setup@v6,High,High
+045710ad8315cb68,unpinned-uses,48,actions/checkout@v7,High,High
+045710ad8315cb68,unpinned-uses,49,actions/setup-node@v7,High,High
+045710ad8315cb68,unpinned-uses,52,pnpm/action-setup@v6,High,High
+045710ad8315cb68,unpinned-uses,55,changesets/action@v1,High,High
+045a67cfaab73172,unpinned-uses,22,actions/checkout@v4,High,High
+045a67cfaab73172,unpinned-uses,26,pnpm/action-setup@v2,High,High
+045a67cfaab73172,unpinned-uses,28,actions/setup-node@v4,High,High
+04b54e77a44ac355,unpinned-uses,27,googleapis/release-please-action@v4,High,High
+04b54e77a44ac355,unpinned-uses,41,actions/checkout@v4,High,High
+04b54e77a44ac355,unpinned-uses,46,actions/setup-node@v6,High,High
+056fff34a6df5230,unpinned-uses,27,actions/checkout@v6,High,High
+056fff34a6df5230,unpinned-uses,47,actions/checkout@v6,High,High
+056fff34a6df5230,unpinned-uses,65,actions/checkout@v6,High,High
+056fff34a6df5230,unpinned-uses,81,actions/checkout@v6,High,High
+05723d118ebab586,unpinned-uses,17,actions/checkout@v6,High,High
+05723d118ebab586,unpinned-uses,21,pnpm/action-setup@v4,High,High
+05723d118ebab586,unpinned-uses,25,actions/setup-node@v6,High,High
+0617fa2be365b27c,unpinned-uses,22,actions/checkout@v7,High,High
+0617fa2be365b27c,unpinned-uses,23,actions/setup-node@v7,High,High
+07411c3fd6309631,unpinned-uses,20,googleapis/release-please-action@v4,High,High
+07411c3fd6309631,unpinned-uses,32,actions/checkout@v4,High,High
+07411c3fd6309631,unpinned-uses,33,actions/setup-node@v4,High,High
+08352f3e5b6b5ea6,unpinned-uses,26,actions/checkout@v6,High,High
+08352f3e5b6b5ea6,unpinned-uses,28,actions/setup-node@v6,High,High
+08425db7822eca3a,unpinned-uses,17,actions/checkout@v4,High,High
+08425db7822eca3a,unpinned-uses,21,actions/setup-node@v4,High,High
+0921149388567af9,unpinned-uses,19,actions/checkout@v7,High,High
+0921149388567af9,unpinned-uses,23,actions/setup-node@v6,High,High
+0921149388567af9,unpinned-uses,36,denoland/setup-deno@v2,High,High
+0921149388567af9,unpinned-uses,49,actions/cache@v5,High,High
+09d140fd38ab3e33,unpinned-uses,28,actions/checkout@v6,High,High
+09d140fd38ab3e33,unpinned-uses,30,pnpm/action-setup@v5,High,High
+09d140fd38ab3e33,unpinned-uses,34,actions/setup-node@v6,High,High
+09d140fd38ab3e33,unpinned-uses,49,changesets/action@v1,High,High
+0a0c730ee600f2b9,unpinned-uses,102,ncipollo/release-action@v1,High,High
+0a0c730ee600f2b9,cache-poisoning,87,uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020,Low,High
+0a1405c05445df8b,unpinned-uses,21,actions/checkout@v7,High,High
+0a1405c05445df8b,unpinned-uses,22,actions/setup-node@v7,High,High
+0a37b97ee72a8d84,unpinned-uses,20,actions/checkout@v6,High,High
+0a37b97ee72a8d84,unpinned-uses,26,pnpm/action-setup@v6,High,High
+0a37b97ee72a8d84,unpinned-uses,31,actions/setup-node@v6,High,High
+0a37b97ee72a8d84,unpinned-uses,48,changesets/action@v1,High,High
+0a7ceb2a04c82745,cache-poisoning,32,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+0a85a290fdae2efd,unpinned-uses,50,actions/checkout@v4,High,High
+0a85a290fdae2efd,unpinned-uses,57,pnpm/action-setup@v6,High,High
+0a85a290fdae2efd,unpinned-uses,60,actions/setup-node@v4,High,High
+0a85a290fdae2efd,cache-poisoning,60,uses: actions/setup-node@v4,Low,High
+0a954e7ac35c719e,unpinned-uses,23,actions/checkout@v4,High,High
+0a954e7ac35c719e,unpinned-uses,26,pnpm/action-setup@v4,High,High
+0a954e7ac35c719e,unpinned-uses,31,actions/setup-node@v4,High,High
+0a954e7ac35c719e,unpinned-uses,44,changesets/action@v1,High,High
+0ae4e0a66ed56443,unpinned-uses,17,googleapis/release-please-action@v5,High,High
+0ae4e0a66ed56443,unpinned-uses,23,actions/checkout@v7,High,High
+0ae4e0a66ed56443,unpinned-uses,28,actions/setup-node@v7,High,High
+0ae4e0a66ed56443,cache-poisoning,28,uses: actions/setup-node@v7,Low,High
+0b276ba4a77d2dbb,cache-poisoning,23,uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020,Low,High
+0bead1f06cdf2430,unpinned-uses,21,actions/checkout@v6,High,High
+0bead1f06cdf2430,unpinned-uses,24,actions/setup-node@v6,High,High
+0bead1f06cdf2430,cache-poisoning,24,uses: actions/setup-node@v6,Low,High
+0c16a253f0a2a2da,unpinned-uses,18,actions/checkout@v4,High,High
+0c16a253f0a2a2da,unpinned-uses,21,actions/setup-node@v4,High,High
+0c16a253f0a2a2da,cache-poisoning,21,uses: actions/setup-node@v4,Low,High
+0df0b51187bcc96a,cache-poisoning,16,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+0df0b51187bcc96a,cache-poisoning,52,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+0ec98b50c1aae67c,unpinned-uses,10,sxzz/workflows/.github/workflows/release.yml@main,High,High
+0f4ef0ed4072554d,unpinned-uses,30,actions/checkout@v4,High,High
+0f4ef0ed4072554d,unpinned-uses,33,actions/setup-node@v4,High,High
+0f6e118a0c67c169,unpinned-uses,12,the-guild-org/shared-config/.github/workflows/release-stable.yml@main,High,High
+0f7ab412b075519f,unpinned-uses,22,actions/checkout@v4,High,High
+0f7ab412b075519f,unpinned-uses,26,actions/setup-node@v4,High,High
+0f7ab412b075519f,unpinned-uses,32,actions/cache@v4,High,High
+0f7ab412b075519f,unpinned-uses,43,changesets/action@v1,High,High
+0ffbeaa6c5fd572d,unpinned-uses,18,actions/checkout@v6,High,High
+0ffbeaa6c5fd572d,unpinned-uses,26,actions/setup-go@v6,High,High
+0ffbeaa6c5fd572d,unpinned-uses,31,samuelmeuli/action-snapcraft@v2,High,High
+0ffbeaa6c5fd572d,unpinned-uses,39,goreleaser/goreleaser-action@v6,High,High
+0ffbeaa6c5fd572d,unpinned-uses,49,actions/attest@v4,High,High
+0ffbeaa6c5fd572d,unpinned-uses,55,actions/upload-artifact@v7,High,High
+0ffbeaa6c5fd572d,unpinned-uses,64,actions/checkout@v6,High,High
+0ffbeaa6c5fd572d,unpinned-uses,69,actions/download-artifact@v8,High,High
+0ffbeaa6c5fd572d,unpinned-uses,74,actions/setup-node@v6,High,High
+0ffbeaa6c5fd572d,unpinned-uses,93,actions/checkout@v6,High,High
+0ffbeaa6c5fd572d,unpinned-uses,98,actions/download-artifact@v8,High,High
+0ffbeaa6c5fd572d,unpinned-uses,120,actions/checkout@v6,High,High
+0ffbeaa6c5fd572d,unpinned-uses,125,actions/download-artifact@v8,High,High
+0ffbeaa6c5fd572d,unpinned-uses,131,astral-sh/setup-uv@v7,High,High
+0ffbeaa6c5fd572d,unpinned-uses,149,dawidd6/action-homebrew-bump-formula@v10,High,High
+0ffbeaa6c5fd572d,unpinned-uses,159,vedantmgoyal2009/winget-releaser@v2,High,High
+0ffbeaa6c5fd572d,unpinned-uses,169,actions/checkout@v6,High,High
+0ffbeaa6c5fd572d,unpinned-uses,173,actions/download-artifact@v8,High,High
+0ffbeaa6c5fd572d,unpinned-uses,179,actions/setup-python@v5,High,High
+0ffbeaa6c5fd572d,unpinned-uses,201,actions/checkout@v6,High,High
+0ffbeaa6c5fd572d,unpinned-uses,233,actions/checkout@v6,High,High
+0ffbeaa6c5fd572d,unpinned-uses,263,actions/checkout@v6,High,High
+0ffbeaa6c5fd572d,cache-poisoning,26,uses: actions/setup-go@v6,Low,High
+0ffbeaa6c5fd572d,cache-poisoning,74,uses: actions/setup-node@v6,Low,High
+10472bfdc189ad4b,unpinned-uses,16,actions/checkout@v4,High,High
+10472bfdc189ad4b,unpinned-uses,19,actions/cache/restore@v4,High,High
+10472bfdc189ad4b,unpinned-uses,37,actions/cache/save@v4,High,High
+10472bfdc189ad4b,unpinned-uses,56,codecov/codecov-action@v5,High,High
+10472bfdc189ad4b,unpinned-uses,76,actions/checkout@v4,High,High
+10472bfdc189ad4b,unpinned-uses,81,actions/setup-node@v4,High,High
+10472bfdc189ad4b,unpinned-uses,85,actions/cache/restore@v4,High,High
+10472bfdc189ad4b,unpinned-uses,101,cycjimmy/semantic-release-action@v5,High,High
+1053468d48790f36,cache-poisoning,25,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+1053468d48790f36,cache-poisoning,60,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+1053468d48790f36,cache-poisoning,97,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+1074e275e473eb8a,unpinned-uses,19,google-github-actions/release-please-action@v3,High,High
+1074e275e473eb8a,unpinned-uses,29,actions/checkout@v4,High,High
+1074e275e473eb8a,unpinned-uses,31,actions/setup-node@v4,High,High
+11620d6b29b73297,unpinned-uses,12,actions/checkout@v4,High,High
+11620d6b29b73297,unpinned-uses,13,actions/setup-node@v4,High,High
+11620d6b29b73297,unpinned-uses,30,actions/checkout@v4,High,High
+11620d6b29b73297,unpinned-uses,31,actions/setup-node@v4,High,High
+121613721b1e95cd,unpinned-uses,17,actions/checkout@v6,High,High
+121613721b1e95cd,unpinned-uses,21,actions/setup-node@v6,High,High
+121be1fd060f9602,unpinned-uses,39,actions/checkout@v6,High,High
+121be1fd060f9602,unpinned-uses,41,actions/setup-node@v6,High,High
+121be1fd060f9602,unpinned-uses,44,actions/setup-python@v6,High,High
+121be1fd060f9602,cache-poisoning,41,uses: actions/setup-node@v6,Low,High
+12a579adb97edc5e,unpinned-uses,16,actions/checkout@v7,High,High
+12a579adb97edc5e,unpinned-uses,18,actions/setup-node@v7,High,High
+12a579adb97edc5e,cache-poisoning,18,uses: actions/setup-node@v7,Low,High
+12d06556791b1caf,unpinned-uses,21,google-github-actions/release-please-action@v3,High,High
+12d06556791b1caf,unpinned-uses,30,actions/checkout@v4,High,High
+12d06556791b1caf,unpinned-uses,34,actions/setup-node@v4,High,High
+12d06556791b1caf,unpinned-uses,42,actions/cache@v4,High,High
+131c8bed8a0262d2,cache-poisoning,27,uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38,Low,High
+132cc114f32cbc46,unpinned-uses,21,actions/checkout@v4,High,High
+132cc114f32cbc46,unpinned-uses,25,pnpm/action-setup@v4.1.0,High,High
+132cc114f32cbc46,unpinned-uses,27,actions/setup-node@v4,High,High
+132cc114f32cbc46,unpinned-uses,36,changesets/action@v1,High,High
+13bfa5a0b6afcc1e,unpinned-uses,22,actions/checkout@v7,High,High
+13bfa5a0b6afcc1e,unpinned-uses,23,actions/setup-node@v7,High,High
+13bfa5a0b6afcc1e,unpinned-uses,74,actions/checkout@v7,High,High
+13bfa5a0b6afcc1e,unpinned-uses,75,actions/setup-node@v7,High,High
+13bfa5a0b6afcc1e,unpinned-uses,86,actions/upload-artifact@v7,High,High
+13bfa5a0b6afcc1e,unpinned-uses,108,actions/checkout@v7,High,High
+13bfa5a0b6afcc1e,unpinned-uses,109,docker/setup-qemu-action@v4,High,High
+13bfa5a0b6afcc1e,unpinned-uses,124,actions/upload-artifact@v7,High,High
+13bfa5a0b6afcc1e,unpinned-uses,138,actions/checkout@v7,High,High
+13bfa5a0b6afcc1e,unpinned-uses,139,actions/setup-node@v7,High,High
+13bfa5a0b6afcc1e,unpinned-uses,143,actions/download-artifact@v8,High,High
+13bfa5a0b6afcc1e,cache-poisoning,23,uses: actions/setup-node@v7,Low,High
+13bfa5a0b6afcc1e,cache-poisoning,75,uses: actions/setup-node@v7,Low,High
+13bfa5a0b6afcc1e,cache-poisoning,139,uses: actions/setup-node@v7,Low,High
+13c3e0525aff2770,unpinned-uses,16,actions/checkout@v6,High,High
+13c3e0525aff2770,unpinned-uses,17,actions/setup-node@v6,High,High
+13c3e0525aff2770,cache-poisoning,17,uses: actions/setup-node@v6,Low,High
+13f9b038e945d782,unpinned-uses,32,actions/checkout@v6,High,High
+13f9b038e945d782,unpinned-uses,79,softprops/action-gh-release@v3,High,High
+14305d4828f941a6,unpinned-uses,17,actions/checkout@v4,High,High
+14305d4828f941a6,unpinned-uses,21,actions/setup-node@v4,High,High
+1591bf6dd521725b,cache-poisoning,18,uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f,Low,High
+15bf83758728e619,unpinned-uses,21,actions/checkout@v3,High,High
+15bf83758728e619,unpinned-uses,26,pnpm/action-setup@v3,High,High
+15bf83758728e619,unpinned-uses,32,actions/setup-node@v4,High,High
+15bf83758728e619,unpinned-uses,45,changesets/action@v1.5.3,High,High
+162b006ecc793b8e,unpinned-uses,26,actions/checkout@v6,High,High
+162b006ecc793b8e,unpinned-uses,35,actions/setup-node@v6,High,High
+162b006ecc793b8e,unpinned-uses,72,actions/upload-artifact@v7,High,High
+162b006ecc793b8e,unpinned-uses,83,actions/upload-artifact@v7,High,High
+162b006ecc793b8e,unpinned-uses,90,actions/upload-artifact@v7,High,High
+162b006ecc793b8e,unpinned-uses,107,actions/checkout@v6,High,High
+162b006ecc793b8e,unpinned-uses,112,actions/setup-node@v6,High,High
+162b006ecc793b8e,unpinned-uses,117,actions/download-artifact@v8,High,High
+162b006ecc793b8e,unpinned-uses,139,actions/download-artifact@v8,High,High
+162b006ecc793b8e,unpinned-uses,145,denoland/setup-deno@v2,High,High
+162b006ecc793b8e,unpinned-uses,164,actions/checkout@v6,High,High
+162b006ecc793b8e,unpinned-uses,169,actions/download-artifact@v8,High,High
+1845c3ca75bf32ea,unpinned-uses,8,actions/checkout@v4,High,High
+1845c3ca75bf32ea,unpinned-uses,17,JoshuaKGoldberg/release-it-action@v0.2.2,High,High
+1848db733aed3f66,unpinned-uses,57,actions/checkout@v7,High,High
+1848db733aed3f66,unpinned-uses,93,actions/setup-node@v7,High,High
+1848db733aed3f66,unpinned-uses,114,actions/checkout@v7,High,High
+185a6ce46649c7ac,unpinned-uses,18,actions/checkout@v5,High,High
+185a6ce46649c7ac,unpinned-uses,20,pnpm/action-setup@v6,High,High
+185a6ce46649c7ac,unpinned-uses,23,actions/setup-node@v5,High,High
+185a6ce46649c7ac,unpinned-uses,38,changesets/action@v1,High,High
+18848492f4bdc307,unpinned-uses,26,actions/checkout@v6,High,High
+18848492f4bdc307,unpinned-uses,33,jdx/mise-action@v4,High,High
+18848492f4bdc307,unpinned-uses,58,codecov/codecov-action@v6,High,High
+18c813fdc7578512,cache-poisoning,27,uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020,Low,High
+19ae6f16cf90b1b5,unpinned-uses,19,actions/checkout@v5,High,High
+19ae6f16cf90b1b5,unpinned-uses,37,actions/checkout@v5,High,High
+19ae6f16cf90b1b5,unpinned-uses,53,actions/checkout@v5,High,High
+1a2daf960e3b3484,unpinned-uses,10,node-modules/github-actions/.github/workflows/node-release.yml@master,High,High
+1a97cc5d7a5d42e7,unpinned-uses,23,actions/checkout@v3,High,High
+1a97cc5d7a5d42e7,unpinned-uses,24,pnpm/action-setup@v2,High,High
+1a97cc5d7a5d42e7,unpinned-uses,26,actions/setup-node@v3,High,High
+1a97cc5d7a5d42e7,cache-poisoning,26,uses: actions/setup-node@v3,Low,High
+1bb8c929ddd3d09f,unpinned-uses,26,actions/checkout@v5,High,High
+1bb8c929ddd3d09f,unpinned-uses,27,pnpm/action-setup@v5,High,High
+1bb8c929ddd3d09f,unpinned-uses,28,actions/setup-node@v5,High,High
+1bb8c929ddd3d09f,unpinned-uses,45,actions/checkout@v5,High,High
+1bb8c929ddd3d09f,unpinned-uses,48,pnpm/action-setup@v5,High,High
+1bb8c929ddd3d09f,unpinned-uses,49,actions/setup-node@v5,High,High
+1bb8c929ddd3d09f,unpinned-uses,67,actions/cache@v5,High,High
+1bb8c929ddd3d09f,unpinned-uses,93,actions/upload-artifact@v7,High,High
+1bb8c929ddd3d09f,unpinned-uses,101,actions/upload-artifact@v7,High,High
+1bb8c929ddd3d09f,unpinned-uses,109,actions/upload-artifact@v7,High,High
+1bb8c929ddd3d09f,unpinned-uses,116,actions/upload-artifact@v7,High,High
+1bb8c929ddd3d09f,unpinned-uses,124,actions/upload-artifact@v7,High,High
+1bb8c929ddd3d09f,unpinned-uses,150,actions/checkout@v5,High,High
+1bb8c929ddd3d09f,unpinned-uses,151,pnpm/action-setup@v5,High,High
+1bb8c929ddd3d09f,unpinned-uses,152,actions/setup-node@v5,High,High
+1bb8c929ddd3d09f,unpinned-uses,157,denoland/setup-deno@v2,High,High
+1bb8c929ddd3d09f,unpinned-uses,162,actions/download-artifact@v8,High,High
+1bb8c929ddd3d09f,unpinned-uses,168,actions/download-artifact@v8,High,High
+1bb8c929ddd3d09f,unpinned-uses,174,actions/download-artifact@v8,High,High
+1bb8c929ddd3d09f,unpinned-uses,208,actions/upload-artifact@v7,High,High
+1bb8c929ddd3d09f,unpinned-uses,215,actions/upload-artifact@v7,High,High
+1bb8c929ddd3d09f,unpinned-uses,222,peter-evans/find-comment@v4,High,High
+1bb8c929ddd3d09f,unpinned-uses,231,peter-evans/create-or-update-comment@v5,High,High
+1bb8c929ddd3d09f,unpinned-uses,247,actions/upload-artifact@v7,High,High
+1bb8c929ddd3d09f,unpinned-uses,261,actions/checkout@v5,High,High
+1bb8c929ddd3d09f,unpinned-uses,262,pnpm/action-setup@v5,High,High
+1bb8c929ddd3d09f,unpinned-uses,263,actions/setup-node@v5,High,High
+1bb8c929ddd3d09f,unpinned-uses,269,actions/download-artifact@v8,High,High
+1bb8c929ddd3d09f,unpinned-uses,275,actions/download-artifact@v8,High,High
+1bb8c929ddd3d09f,unpinned-uses,281,actions/download-artifact@v8,High,High
+1bb8c929ddd3d09f,unpinned-uses,310,actions/checkout@v5,High,High
+1bb8c929ddd3d09f,unpinned-uses,313,pnpm/action-setup@v5,High,High
+1bb8c929ddd3d09f,unpinned-uses,314,actions/setup-node@v5,High,High
+1bb8c929ddd3d09f,unpinned-uses,320,actions/download-artifact@v8,High,High
+1bb8c929ddd3d09f,unpinned-uses,326,actions/download-artifact@v8,High,High
+1bb8c929ddd3d09f,unpinned-uses,332,actions/download-artifact@v8,High,High
+1bb8c929ddd3d09f,unpinned-uses,338,actions/download-artifact@v8,High,High
+1bb8c929ddd3d09f,unpinned-uses,344,actions/download-artifact@v8,High,High
+1bb8c929ddd3d09f,unpinned-uses,356,actions/download-artifact@v8,High,High
+1bb8c929ddd3d09f,unpinned-uses,362,actions/download-artifact@v8,High,High
+1bb8c929ddd3d09f,unpinned-uses,389,actions/upload-artifact@v7,High,High
+1bb8c929ddd3d09f,unpinned-uses,396,peter-evans/find-comment@v4,High,High
+1bb8c929ddd3d09f,unpinned-uses,405,peter-evans/create-or-update-comment@v5,High,High
+1bb8c929ddd3d09f,unpinned-uses,435,peter-evans/find-comment@v4,High,High
+1bb8c929ddd3d09f,unpinned-uses,444,peter-evans/create-or-update-comment@v5,High,High
+1bb8c929ddd3d09f,unpinned-uses,460,nwtgck/actions-netlify@v4.0,High,High
+1bb8c929ddd3d09f,unpinned-uses,482,actions/checkout@v5,High,High
+1bb8c929ddd3d09f,unpinned-uses,483,pnpm/action-setup@v5,High,High
+1bb8c929ddd3d09f,unpinned-uses,484,actions/setup-node@v5,High,High
+1bb8c929ddd3d09f,unpinned-uses,490,actions/download-artifact@v8,High,High
+1bb8c929ddd3d09f,unpinned-uses,496,actions/download-artifact@v8,High,High
+1bb8c929ddd3d09f,unpinned-uses,502,actions/download-artifact@v8,High,High
+1bb8c929ddd3d09f,unpinned-uses,511,changesets/action@v1,High,High
+1be62dabbebad414,unpinned-uses,79,actions/checkout@v6,High,High
+1be62dabbebad414,unpinned-uses,84,pnpm/action-setup@v6,High,High
+1be62dabbebad414,unpinned-uses,86,actions/setup-node@v6,High,High
+1be62dabbebad414,unpinned-uses,133,actions/checkout@v6,High,High
+1be62dabbebad414,unpinned-uses,138,pnpm/action-setup@v6,High,High
+1be62dabbebad414,unpinned-uses,140,actions/setup-node@v6,High,High
+1be62dabbebad414,unpinned-uses,159,actions/checkout@v6,High,High
+1be62dabbebad414,unpinned-uses,164,pnpm/action-setup@v6,High,High
+1be62dabbebad414,unpinned-uses,166,actions/setup-node@v6,High,High
+1c056a5aef014d3a,unpinned-uses,22,actions/checkout@v4,High,High
+1c056a5aef014d3a,unpinned-uses,27,pnpm/action-setup@v3,High,High
+1c056a5aef014d3a,unpinned-uses,33,actions/setup-node@v4,High,High
+1c056a5aef014d3a,unpinned-uses,47,changesets/action@v1.5.3,High,High
+1d0d051f1b3b55b1,unpinned-uses,18,actions/checkout@v4,High,High
+1d0d051f1b3b55b1,unpinned-uses,21,actions/setup-node@v4,High,High
+1d0d051f1b3b55b1,unpinned-uses,30,changesets/action@v1,High,High
+1d7513918ebd8e77,unpinned-uses,14,actions/checkout@v4,High,High
+1d7513918ebd8e77,unpinned-uses,15,actions/setup-node@v4,High,High
+1d7513918ebd8e77,cache-poisoning,15,uses: actions/setup-node@v4,Low,High
+1e9bad7cac44b809,cache-poisoning,18,uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020,Low,High
+1e9bad7cac44b809,cache-poisoning,44,uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020,Low,High
+1f5aea3377c3be35,unpinned-uses,19,actions/checkout@v4,High,High
+1f5aea3377c3be35,unpinned-uses,25,actions/setup-node@v4,High,High
+1f5aea3377c3be35,unpinned-uses,36,changesets/action@v1,High,High
+1f5aea3377c3be35,cache-poisoning,25,uses: actions/setup-node@v4,Low,High
+2003ed20f174db33,unpinned-uses,21,actions/checkout@v7,High,High
+2003ed20f174db33,unpinned-uses,32,actions/setup-node@v7,High,High
+2012062eff953ec0,unpinned-uses,14,actions/checkout@v4,High,High
+2012062eff953ec0,unpinned-uses,16,pnpm/action-setup@v4,High,High
+2012062eff953ec0,unpinned-uses,18,actions/setup-node@v4,High,High
+2012062eff953ec0,cache-poisoning,18,uses: actions/setup-node@v4,Low,High
+2031a3e05715ceb7,unpinned-uses,17,actions/checkout@v4,High,High
+2031a3e05715ceb7,unpinned-uses,21,actions/setup-node@v4,High,High
+2031a3e05715ceb7,unpinned-uses,35,actions/checkout@v4,High,High
+2031a3e05715ceb7,cache-poisoning,21,uses: actions/setup-node@v4,Low,High
+2092488afdd5cec6,unpinned-uses,59,holepunchto/actions/bare-base@v1,High,High
+2092488afdd5cec6,unpinned-uses,60,holepunchto/actions/compile-prebuilds@v1,High,High
+2092488afdd5cec6,unpinned-uses,77,holepunchto/actions/node-base@v1,High,High
+2092488afdd5cec6,unpinned-uses,78,holepunchto/actions/download-prebuilds@v1,High,High
+2092488afdd5cec6,unpinned-uses,79,holepunchto/actions/publish@v1,High,High
+20c63777acabbc2e,unpinned-uses,39,actions/checkout@v6,High,High
+20c63777acabbc2e,unpinned-uses,124,pnpm/action-setup@v6,High,High
+20c63777acabbc2e,unpinned-uses,127,actions/setup-node@v6,High,High
+20c63777acabbc2e,cache-poisoning,127,uses: actions/setup-node@v6,Low,High
+20db8fb7af8162e7,unpinned-uses,20,actions/checkout@v4,High,High
+20db8fb7af8162e7,unpinned-uses,23,salesforcecli/github-workflows/.github/actions/getPreReleaseTag@main,High,High
+20db8fb7af8162e7,unpinned-uses,30,salesforcecli/github-workflows/.github/workflows/npmPublish.yml@main,High,High
+2175e84b599586d7,unpinned-uses,24,googleapis/release-please-action@v5,High,High
+2175e84b599586d7,unpinned-uses,35,actions/checkout@v5,High,High
+2175e84b599586d7,unpinned-uses,37,actions/setup-node@v5,High,High
+2175e84b599586d7,cache-poisoning,37,uses: actions/setup-node@v5,Low,High
+226b28f77a3e6e8e,unpinned-uses,15,maplibre/reusable-workflows/.github/workflows/npm-publish.yml@main,High,High
+231b240bc68d78b4,unpinned-uses,18,actions/checkout@v6,High,High
+231b240bc68d78b4,unpinned-uses,19,actions/setup-node@v7,High,High
+2379d114637e3402,unpinned-uses,18,actions/checkout@v7,High,High
+2379d114637e3402,unpinned-uses,24,actions/github-script@v9,High,High
+2379d114637e3402,unpinned-uses,29,actions/setup-node@v7,High,High
+2379d114637e3402,unpinned-uses,44,actions/github-script@v9,High,High
+2379d114637e3402,cache-poisoning,29,uses: actions/setup-node@v7,Low,High
+23a2433027c0b51b,unpinned-uses,54,actions/checkout@v6.0.3,High,High
+23a2433027c0b51b,unpinned-uses,72,actions/attest-build-provenance@v4.1.1,High,High
+23a2433027c0b51b,unpinned-uses,76,actions/upload-artifact@v7.0.1,High,High
+23a2433027c0b51b,unpinned-uses,82,actions/upload-artifact@v7.0.1,High,High
+23a2433027c0b51b,unpinned-uses,88,actions/upload-artifact@v7.0.1,High,High
+23a2433027c0b51b,unpinned-uses,96,relative-ci/agent-action@v3.2.3,High,High
+23a2433027c0b51b,unpinned-uses,125,actions/checkout@v6.0.3,High,High
+23a2433027c0b51b,unpinned-uses,139,actions/checkout@v6.0.3,High,High
+23a2433027c0b51b,unpinned-uses,140,pnpm/action-setup@v5.0.0,High,High
+23a2433027c0b51b,unpinned-uses,142,actions/setup-node@v6.4.0,High,High
+23a2433027c0b51b,unpinned-uses,158,actions/checkout@v6.0.3,High,High
+23a2433027c0b51b,unpinned-uses,183,actions/checkout@v6.0.3,High,High
+23a2433027c0b51b,unpinned-uses,217,actions/checkout@v6.0.3,High,High
+23a2433027c0b51b,unpinned-uses,230,actions/checkout@v6.0.3,High,High
+23a2433027c0b51b,unpinned-uses,232,actions/setup-go@v6.5.0,High,High
+23a2433027c0b51b,unpinned-uses,246,actions/checkout@v6.0.3,High,High
+23a2433027c0b51b,unpinned-uses,273,actions/checkout@v6.0.3,High,High
+23a2433027c0b51b,unpinned-uses,297,actions/checkout@v6.0.3,High,High
+23a2433027c0b51b,unpinned-uses,323,actions/checkout@v6.0.3,High,High
+23a2433027c0b51b,unpinned-uses,448,actions/checkout@v6.0.3,High,High
+23a2433027c0b51b,unpinned-uses,453,actions/setup-python@v6.3.0,High,High
+23a2433027c0b51b,unpinned-uses,468,actions/upload-artifact@v7.0.1,High,High
+23a2433027c0b51b,unpinned-uses,488,actions/download-artifact@v8.0.1,High,High
+23a2433027c0b51b,unpinned-uses,494,pypa/gh-action-pypi-publish@v1.14.3,High,High
+23a2433027c0b51b,unpinned-uses,512,actions/checkout@v6.0.3,High,High
+23a2433027c0b51b,unpinned-uses,517,actions/setup-python@v6.3.0,High,High
+23a2433027c0b51b,unpinned-uses,532,actions/upload-artifact@v7.0.1,High,High
+23a2433027c0b51b,unpinned-uses,552,actions/download-artifact@v8.0.1,High,High
+23a2433027c0b51b,unpinned-uses,558,pypa/gh-action-pypi-publish@v1.14.3,High,High
+23a2433027c0b51b,unpinned-uses,589,actions/checkout@v6.0.3,High,High
+245ece8a8864a549,unpinned-uses,22,actions/checkout@v7,High,High
+245ece8a8864a549,unpinned-uses,23,actions/setup-node@v7,High,High
+24bbddf2d1a70438,unpinned-uses,428,MOZGIII/install-ldid-action@v1,High,High
+24bbddf2d1a70438,unpinned-uses,485,softprops/action-gh-release@v1,High,High
+24bbddf2d1a70438,unpinned-uses,496,wangzuo/action-release-checksums@main,High,High
+24bbddf2d1a70438,unpinned-uses,514,Justintime50/homebrew-releaser@v1,High,High
+24bbddf2d1a70438,unpinned-uses,637,docker/setup-qemu-action@v2,High,High
+24bbddf2d1a70438,unpinned-uses,639,docker/setup-buildx-action@v2,High,High
+24bbddf2d1a70438,unpinned-uses,641,docker/login-action@v2,High,High
+24bbddf2d1a70438,unpinned-uses,646,docker/build-push-action@v4,High,High
+24bbddf2d1a70438,unpinned-uses,652,docker/build-push-action@v4,High,High
+24bbddf2d1a70438,unpinned-uses,659,peter-evans/dockerhub-description@v3,High,High
+24bbddf2d1a70438,cache-poisoning,17,uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020,Low,High
+24bbddf2d1a70438,cache-poisoning,28,uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020,Low,High
+24bbddf2d1a70438,cache-poisoning,39,uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020,Low,High
+24bbddf2d1a70438,cache-poisoning,57,uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020,Low,High
+24bbddf2d1a70438,cache-poisoning,81,uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020,Low,High
+24bbddf2d1a70438,cache-poisoning,109,uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020,Low,High
+24bbddf2d1a70438,cache-poisoning,144,uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020,Low,High
+24bbddf2d1a70438,cache-poisoning,303,uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020,Low,High
+24bbddf2d1a70438,cache-poisoning,419,uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020,Low,High
+24bbddf2d1a70438,cache-poisoning,542,uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020,Low,High
+24bbddf2d1a70438,cache-poisoning,578,uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020,Low,High
+24bbddf2d1a70438,cache-poisoning,831,uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020,Low,High
+24bbddf2d1a70438,cache-poisoning,872,uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020,Low,High
+24bbddf2d1a70438,cache-poisoning,923,uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020,Low,High
+24bbddf2d1a70438,cache-poisoning,974,uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020,Low,High
+24bbddf2d1a70438,cache-poisoning,1035,uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020,Low,High
+2531bf5624838f5a,unpinned-uses,16,actions/checkout@v4,High,High
+2531bf5624838f5a,unpinned-uses,18,actions/setup-node@v4,High,High
+2539f82654386998,unpinned-uses,18,googleapis/release-please-action@v4,High,High
+2539f82654386998,unpinned-uses,30,actions/checkout@v4,High,High
+2539f82654386998,unpinned-uses,31,actions/setup-node@v4,High,High
+258c584c6ca899ca,unpinned-uses,16,googleapis/release-please-action@v4,High,High
+258c584c6ca899ca,unpinned-uses,21,actions/checkout@v4,High,High
+258c584c6ca899ca,unpinned-uses,25,actions/setup-node@v4,High,High
+258c584c6ca899ca,cache-poisoning,25,uses: actions/setup-node@v4,Low,High
+25a6ec7a792a65ca,unpinned-uses,10,sxzz/workflows/.github/workflows/release.yml@v1,High,High
+269270b28a01e3cb,unpinned-uses,34,actions/checkout@v6,High,High
+269270b28a01e3cb,unpinned-uses,40,actions/setup-node@v6,High,High
+269270b28a01e3cb,unpinned-uses,54,actions/github-script@v7,High,High
+269270b28a01e3cb,unpinned-uses,63,peter-evans/find-comment@v2,High,High
+269270b28a01e3cb,unpinned-uses,73,peter-evans/create-or-update-comment@v3,High,High
+269270b28a01e3cb,unpinned-uses,80,peter-evans/create-or-update-comment@v3,High,High
+269270b28a01e3cb,unpinned-uses,107,actions/checkout@v6,High,High
+269270b28a01e3cb,unpinned-uses,116,actions/setup-node@v6,High,High
+269270b28a01e3cb,unpinned-uses,129,peter-evans/create-or-update-comment@v3,High,High
+269270b28a01e3cb,unpinned-uses,155,LouisBrunner/checks-action@v1.6.0,High,High
+269270b28a01e3cb,unpinned-uses,192,LouisBrunner/checks-action@v1.6.0,High,High
+269270b28a01e3cb,unpinned-uses,211,actions/github-script@v7,High,High
+269270b28a01e3cb,unpinned-uses,229,peter-evans/create-or-update-comment@v3,High,High
+269270b28a01e3cb,unpinned-uses,268,peter-evans/find-comment@v2,High,High
+269270b28a01e3cb,unpinned-uses,277,actions/github-script@v7,High,High
+269270b28a01e3cb,unpinned-uses,297,peter-evans/create-or-update-comment@v3,High,High
+269270b28a01e3cb,cache-poisoning,40,uses: actions/setup-node@v6,Low,High
+269270b28a01e3cb,cache-poisoning,116,uses: actions/setup-node@v6,Low,High
+26dd0fec6076362f,unpinned-uses,17,actions/checkout@v4,High,High
+26dd0fec6076362f,unpinned-uses,18,actions/setup-node@v4,High,High
+26dd0fec6076362f,unpinned-uses,29,actions/checkout@v4,High,High
+26dd0fec6076362f,unpinned-uses,30,actions/setup-node@v4,High,High
+26dd0fec6076362f,cache-poisoning,18,uses: actions/setup-node@v4,Low,High
+26dd0fec6076362f,cache-poisoning,30,uses: actions/setup-node@v4,Low,High
+27716315ccc811cb,unpinned-uses,16,actions/checkout@v6,High,High
+27716315ccc811cb,unpinned-uses,19,actions/setup-node@v6,High,High
+27716315ccc811cb,cache-poisoning,19,uses: actions/setup-node@v6,Low,High
+283327e59f156ffc,unpinned-uses,15,actions/checkout@v4,High,High
+283327e59f156ffc,unpinned-uses,17,actions/setup-node@v4,High,High
+285da6b2ae0ba88f,unpinned-uses,70,actions/checkout@v6,High,High
+285da6b2ae0ba88f,unpinned-uses,113,actions/checkout@v6,High,High
+285da6b2ae0ba88f,unpinned-uses,169,actions/checkout@v6,High,High
+285da6b2ae0ba88f,unpinned-uses,195,actions/checkout@v6,High,High
+285da6b2ae0ba88f,unpinned-uses,214,actions/checkout@v6,High,High
+285da6b2ae0ba88f,unpinned-uses,246,actions/checkout@v6,High,High
+285da6b2ae0ba88f,unpinned-uses,252,actions/github-script@v8,High,High
+285da6b2ae0ba88f,unpinned-uses,262,actions/github-script@v8,High,High
+285da6b2ae0ba88f,unpinned-uses,277,actions/github-script@v8,High,High
+285da6b2ae0ba88f,unpinned-uses,286,actions/github-script@v8,High,High
+29578fa03322b93c,unpinned-uses,32,actions/checkout@v4,High,High
+29578fa03322b93c,unpinned-uses,35,actions/setup-node@v4,High,High
+29578fa03322b93c,unpinned-uses,53,actions/checkout@v4,High,High
+29578fa03322b93c,unpinned-uses,56,actions/setup-node@v4,High,High
+29578fa03322b93c,unpinned-uses,67,codecov/codecov-action@v3,High,High
+29578fa03322b93c,unpinned-uses,78,actions/checkout@v4,High,High
+29578fa03322b93c,unpinned-uses,81,actions/setup-node@v4,High,High
+29578fa03322b93c,unpinned-uses,93,cycjimmy/semantic-release-action@v5,High,High
+2b8af714d3c397a6,unpinned-uses,20,actions/checkout@v7,High,High
+2b8af714d3c397a6,unpinned-uses,22,actions/setup-node@v7,High,High
+2b8af714d3c397a6,unpinned-uses,41,actions/checkout@v7,High,High
+2b8af714d3c397a6,unpinned-uses,43,actions/setup-node@v7,High,High
+2b8af714d3c397a6,unpinned-uses,70,actions/checkout@v7,High,High
+2b8af714d3c397a6,unpinned-uses,72,actions/setup-node@v7,High,High
+2c0fe4a7bfd4823d,cache-poisoning,18,uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f,Low,High
+2c769eb528a8a364,unpinned-uses,19,actions/checkout@v4,High,High
+2c769eb528a8a364,unpinned-uses,25,actions/setup-node@v4,High,High
+2c769eb528a8a364,unpinned-uses,34,changesets/action@v1,High,High
+2ca1b4a1744f45c2,unpinned-uses,23,actions/checkout@v7,High,High
+2ca1b4a1744f45c2,unpinned-uses,28,actions/setup-node@v6,High,High
+2e8d7540fadc4983,unpinned-uses,49,actions/github-script@v9,High,High
+2e8d7540fadc4983,unpinned-uses,64,actions/checkout@v7,High,High
+2e8d7540fadc4983,unpinned-uses,69,actions/github-script@v9,High,High
+2e8d7540fadc4983,unpinned-uses,83,actions/cache@v6,High,High
+2e8d7540fadc4983,unpinned-uses,95,actions/setup-node@v7,High,High
+2e8d7540fadc4983,unpinned-uses,136,actions/upload-artifact@v4,High,High
+2e8d7540fadc4983,unpinned-uses,153,actions/checkout@v7,High,High
+2e8d7540fadc4983,unpinned-uses,156,actions/cache@v6,High,High
+2e8d7540fadc4983,unpinned-uses,168,actions/setup-node@v7,High,High
+2e8d7540fadc4983,unpinned-uses,173,actions/download-artifact@v5,High,High
+2e8d7540fadc4983,unpinned-uses,197,actions/checkout@v7,High,High
+2e8d7540fadc4983,unpinned-uses,200,actions/cache@v6,High,High
+2e8d7540fadc4983,unpinned-uses,212,actions/setup-node@v7,High,High
+2e8d7540fadc4983,unpinned-uses,217,actions/download-artifact@v5,High,High
+2e8d7540fadc4983,unpinned-uses,272,actions/checkout@v7,High,High
+2e8d7540fadc4983,unpinned-uses,275,actions/setup-node@v7,High,High
+2e8d7540fadc4983,unpinned-uses,280,actions/download-artifact@v5,High,High
+2e8d7540fadc4983,unpinned-uses,289,actions/upload-release-asset@v1,High,High
+2e8d7540fadc4983,unpinned-uses,311,actions/checkout@v7,High,High
+2e8d7540fadc4983,unpinned-uses,314,actions/cache@v6,High,High
+2e8d7540fadc4983,unpinned-uses,326,actions/setup-node@v7,High,High
+2e8d7540fadc4983,unpinned-uses,331,actions/download-artifact@v5,High,High
+2e8d7540fadc4983,unpinned-uses,374,actions/checkout@v7,High,High
+2e8d7540fadc4983,unpinned-uses,377,actions/cache@v6,High,High
+2e8d7540fadc4983,unpinned-uses,389,actions/setup-node@v7,High,High
+2e8d7540fadc4983,unpinned-uses,394,actions/download-artifact@v5,High,High
+2e8d7540fadc4983,unpinned-uses,452,actions/checkout@v7,High,High
+2e8d7540fadc4983,unpinned-uses,455,actions/cache@v6,High,High
+2e8d7540fadc4983,unpinned-uses,467,actions/setup-node@v7,High,High
+2e8d7540fadc4983,unpinned-uses,472,actions/download-artifact@v5,High,High
+2e8d7540fadc4983,cache-poisoning,83,uses: actions/cache@v6,Low,High
+2e8d7540fadc4983,cache-poisoning,95,uses: actions/setup-node@v7,Low,High
+2e8d7540fadc4983,cache-poisoning,156,uses: actions/cache@v6,Low,High
+2e8d7540fadc4983,cache-poisoning,168,uses: actions/setup-node@v7,Low,High
+2e8d7540fadc4983,cache-poisoning,200,uses: actions/cache@v6,Low,High
+2e8d7540fadc4983,cache-poisoning,212,uses: actions/setup-node@v7,Low,High
+2e8d7540fadc4983,cache-poisoning,275,uses: actions/setup-node@v7,Low,High
+2e8d7540fadc4983,cache-poisoning,314,uses: actions/cache@v6,Low,High
+2e8d7540fadc4983,cache-poisoning,326,uses: actions/setup-node@v7,Low,High
+2e8d7540fadc4983,cache-poisoning,377,uses: actions/cache@v6,Low,High
+2e8d7540fadc4983,cache-poisoning,389,uses: actions/setup-node@v7,Low,High
+2e8d7540fadc4983,cache-poisoning,455,uses: actions/cache@v6,Low,High
+2e8d7540fadc4983,cache-poisoning,467,uses: actions/setup-node@v7,Low,High
+2edf342f16ff4d65,unpinned-uses,23,actions/checkout@v6,High,High
+2edf342f16ff4d65,unpinned-uses,26,actions/setup-node@v6,High,High
+30b8cb7ab3f34562,unpinned-uses,37,actions/checkout@v7,High,High
+30b8cb7ab3f34562,unpinned-uses,40,trigensoftware/simple-release-action@latest,High,High
+30b8cb7ab3f34562,unpinned-uses,51,actions/checkout@v7,High,High
+30b8cb7ab3f34562,unpinned-uses,53,trigensoftware/simple-release-action@latest,High,High
+30b8cb7ab3f34562,unpinned-uses,71,actions/checkout@v7,High,High
+30b8cb7ab3f34562,unpinned-uses,73,pnpm/action-setup@v6,High,High
+30b8cb7ab3f34562,unpinned-uses,77,actions/setup-node@v7,High,High
+30b8cb7ab3f34562,unpinned-uses,84,trigensoftware/simple-release-action@latest,High,High
+30f13a61666ac302,unpinned-uses,10,sxzz/workflows/.github/workflows/release.yml@main,High,High
+3114ce2644a0aae5,cache-poisoning,16,uses: actions/setup-node@3235b876344d2a9aa001b8d1453c930bba69e610,Low,High
+3114ce2644a0aae5,cache-poisoning,78,uses: actions/setup-node@3235b876344d2a9aa001b8d1453c930bba69e610,Low,High
+3149b66e5e9d3838,unpinned-uses,22,actions/checkout@v7,High,High
+3149b66e5e9d3838,unpinned-uses,23,actions/setup-node@v7,High,High
+31a1d5f14a6dae25,unpinned-uses,28,actions/checkout@v4,High,High
+31a1d5f14a6dae25,unpinned-uses,34,actions/setup-node@v4,High,High
+31c941ddef2dce3f,unpinned-uses,16,actions/checkout@v6,High,High
+31c941ddef2dce3f,unpinned-uses,27,actions/checkout@v6,High,High
+31c941ddef2dce3f,unpinned-uses,31,actions/setup-node@v6,High,High
+31c941ddef2dce3f,unpinned-uses,78,actions/checkout@v6,High,High
+31c941ddef2dce3f,unpinned-uses,81,actions/setup-node@v6,High,High
+3242b65637deec50,unpinned-uses,21,actions/checkout@v7,High,High
+3242b65637deec50,unpinned-uses,29,actions/setup-node@v6,High,High
+3242b65637deec50,unpinned-uses,60,actions/checkout@v7,High,High
+3242b65637deec50,unpinned-uses,68,actions/setup-node@v6,High,High
+3259fd28eafa01a7,unpinned-uses,15,actions/checkout@v4,High,High
+3259fd28eafa01a7,unpinned-uses,17,oven-sh/setup-bun@v2,High,High
+32eacbc28c511e65,unpinned-uses,15,lewagon/wait-on-check-action@v1.4.1,High,High
+32eacbc28c511e65,unpinned-uses,20,actions/checkout@v5,High,High
+32eacbc28c511e65,unpinned-uses,21,actions/setup-node@v6,High,High
+32eacbc28c511e65,unpinned-uses,25,denoland/setup-deno@v2,High,High
+32eacbc28c511e65,cache-poisoning,21,uses: actions/setup-node@v6,Low,High
+337b7e13443acf31,unpinned-uses,17,actions/checkout@v6,High,High
+337b7e13443acf31,unpinned-uses,20,actions/setup-node@v6,High,High
+337b7e13443acf31,cache-poisoning,20,uses: actions/setup-node@v6,Low,High
+3392801252b20ae8,unpinned-uses,20,actions/checkout@v3,High,High
+3392801252b20ae8,unpinned-uses,22,actions/setup-node@v4,High,High
+3392801252b20ae8,cache-poisoning,22,uses: actions/setup-node@v4,Low,High
+343076996d7bf3c0,unpinned-uses,20,actions/checkout@v4,High,High
+343076996d7bf3c0,unpinned-uses,26,actions/setup-node@v3,High,High
+343076996d7bf3c0,unpinned-uses,35,changesets/action@v1,High,High
+34ee90298f89fd81,unpinned-uses,11,actions/checkout@v4,High,High
+34ee90298f89fd81,unpinned-uses,12,actions/setup-node@v4,High,High
+34ee90298f89fd81,unpinned-uses,25,actions/checkout@v4,High,High
+34ee90298f89fd81,unpinned-uses,26,actions/setup-node@v4,High,High
+34ee90298f89fd81,cache-poisoning,12,uses: actions/setup-node@v4,Low,High
+34ee90298f89fd81,cache-poisoning,26,uses: actions/setup-node@v4,Low,High
+35bcd37104c919d2,unpinned-uses,15,actions/checkout@v7,High,High
+35bcd37104c919d2,unpinned-uses,17,actions/setup-node@v7,High,High
+35bcd37104c919d2,cache-poisoning,17,uses: actions/setup-node@v7,Low,High
+3639c6f7ac1ba440,unpinned-uses,21,actions/checkout@v6,High,High
+3639c6f7ac1ba440,unpinned-uses,29,xyflow/changeset-action@v1,High,High
+3772f9371dbf4f22,unpinned-uses,14,actions/checkout@v6,High,High
+3772f9371dbf4f22,unpinned-uses,15,actions/setup-node@v6,High,High
+3772f9371dbf4f22,unpinned-uses,37,jaywcjlove/coverage-badges-cli@main,High,High
+3772f9371dbf4f22,unpinned-uses,43,jaywcjlove/github-action-contributors@main,High,High
+3772f9371dbf4f22,unpinned-uses,51,jaywcjlove/create-tag-action@main,High,High
+3772f9371dbf4f22,unpinned-uses,57,jaywcjlove/changelog-generator@main,High,High
+3772f9371dbf4f22,unpinned-uses,60,peaceiris/actions-gh-pages@v4,High,High
+3772f9371dbf4f22,unpinned-uses,69,jaywcjlove/changelog-generator@main,High,High
+3772f9371dbf4f22,unpinned-uses,76,jaywcjlove/create-tag-action@main,High,High
+379a2e6c65d1ae7a,unpinned-uses,20,googleapis/release-please-action@v4,High,High
+379a2e6c65d1ae7a,unpinned-uses,32,actions/checkout@v4,High,High
+379a2e6c65d1ae7a,unpinned-uses,33,actions/setup-node@v4,High,High
+37d8b5ae2175e31a,unpinned-uses,64,the-guild-org/shared-config/setup@v1,High,High
+37d8b5ae2175e31a,unpinned-uses,89,the-guild-org/shared-config/.github/workflows/release-stable.yml@v1,High,High
+37d8b5ae2175e31a,unpinned-uses,149,the-guild-org/shared-config/setup@v1,High,High
+37d8b5ae2175e31a,unpinned-uses,216,the-guild-org/shared-config/setup@v1,High,High
+37d8b5ae2175e31a,unpinned-uses,280,graphql-hive/gateway/.github/workflows/examples.yml@main,High,High
+37fe388080deb1fe,unpinned-uses,35,actions/checkout@v7,High,High
+37fe388080deb1fe,unpinned-uses,39,actions/setup-node@v7,High,High
+37fe388080deb1fe,cache-poisoning,39,uses: actions/setup-node@v7,Low,High
+38855a5b7fa8a8e7,unpinned-uses,16,actions/checkout@v7,High,High
+38855a5b7fa8a8e7,unpinned-uses,18,actions/setup-node@v7,High,High
+38855a5b7fa8a8e7,cache-poisoning,18,uses: actions/setup-node@v7,Low,High
+39129f3b152549f8,unpinned-uses,44,changesets/action@v1,High,High
+3979e9c907412884,unpinned-uses,20,actions/checkout@v7,High,High
+3979e9c907412884,unpinned-uses,21,actions/setup-node@v7,High,High
+3979e9c907412884,unpinned-uses,25,actions/cache@v6,High,High
+3979e9c907412884,cache-poisoning,21,uses: actions/setup-node@v7,Low,High
+3979e9c907412884,cache-poisoning,25,uses: actions/cache@v6,Low,High
+39bba222120540b7,unpinned-uses,18,actions/checkout@v6,High,High
+39bba222120540b7,unpinned-uses,21,actions/setup-node@v6,High,High
+39bba222120540b7,unpinned-uses,26,pnpm/action-setup@v4,High,High
+39bba222120540b7,unpinned-uses,35,changesets/action@v1,High,High
+39e3c3bbdfeac9b2,unpinned-uses,18,actions/checkout@v4,High,High
+39e3c3bbdfeac9b2,unpinned-uses,20,actions/setup-node@v4,High,High
+3a5aa1cc4e1cfeb1,unpinned-uses,22,actions/checkout@v4,High,High
+3a5aa1cc4e1cfeb1,unpinned-uses,24,actions/setup-node@v4,High,High
+3be1d6409082e464,cache-poisoning,32,uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238,Low,High
+3c566e308fb6d822,unpinned-uses,28,actions/checkout@v4,High,High
+3c566e308fb6d822,unpinned-uses,31,actions/setup-node@v4,High,High
+3c566e308fb6d822,unpinned-uses,38,actions/cache@v4,High,High
+3c566e308fb6d822,cache-poisoning,31,uses: actions/setup-node@v4,Low,High
+3c566e308fb6d822,cache-poisoning,38,uses: actions/cache@v4,Low,High
+3ce3bbb15fc554b3,unpinned-uses,21,actions/checkout@v7,High,High
+3ce3bbb15fc554b3,unpinned-uses,26,actions/setup-node@v6,High,High
+3cf1a68313518006,unpinned-uses,13,actions/checkout@v7,High,High
+3cf1a68313518006,unpinned-uses,14,actions/setup-node@v6,High,High
+3cf1a68313518006,cache-poisoning,14,uses: actions/setup-node@v6,Low,High
+3e5cc3cd8dbfe5b1,unpinned-uses,25,actions/checkout@v6,High,High
+3e5cc3cd8dbfe5b1,unpinned-uses,28,actions/setup-node@v6,High,High
+3e5cc3cd8dbfe5b1,unpinned-uses,34,actions/cache@v5,High,High
+3e5cc3cd8dbfe5b1,unpinned-uses,59,coverallsapp/github-action@master,High,High
+3e5cc3cd8dbfe5b1,unpinned-uses,75,actions/checkout@v6,High,High
+3e5cc3cd8dbfe5b1,unpinned-uses,78,actions/setup-node@v6,High,High
+3e67b1ee9e8fed23,cache-poisoning,130,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+3e7b6ddaafb9b38d,cache-poisoning,153,uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020,Low,High
+3eb4f321e5aa758c,unpinned-uses,16,actions/checkout@v7,High,High
+3eb4f321e5aa758c,unpinned-uses,17,actions/setup-node@v7,High,High
+3eb4f321e5aa758c,cache-poisoning,17,uses: actions/setup-node@v7,Low,High
+422bdd0e40fa4db0,unpinned-uses,42,actions/cache@v4,High,High
+422bdd0e40fa4db0,unpinned-uses,81,actions/checkout@v4,High,High
+422bdd0e40fa4db0,unpinned-uses,86,actions/setup-node@v4,High,High
+422bdd0e40fa4db0,unpinned-uses,91,pnpm/action-setup@v3,High,High
+422bdd0e40fa4db0,unpinned-uses,104,actions/cache@v4,High,High
+422bdd0e40fa4db0,unpinned-uses,117,changesets/action@v1.5.3,High,High
+422bdd0e40fa4db0,unpinned-uses,144,actions/checkout@v4,High,High
+422bdd0e40fa4db0,unpinned-uses,149,actions/setup-node@v4,High,High
+422bdd0e40fa4db0,unpinned-uses,154,pnpm/action-setup@v3,High,High
+422bdd0e40fa4db0,unpinned-uses,167,actions/cache@v4,High,High
+4259f126769bc2af,unpinned-uses,27,actions/checkout@v4,High,High
+4259f126769bc2af,unpinned-uses,33,pnpm/action-setup@v4,High,High
+4259f126769bc2af,unpinned-uses,35,actions/setup-node@v4,High,High
+42cf75cc37a7a849,unpinned-uses,22,actions/create-github-app-token@v3,High,High
+42cf75cc37a7a849,unpinned-uses,27,actions/checkout@v7,High,High
+42cf75cc37a7a849,unpinned-uses,28,actions/setup-node@v7,High,High
+43874e15affc2eb6,unpinned-uses,29,actions/checkout@v4,High,High
+43874e15affc2eb6,unpinned-uses,32,actions/cache@v4,High,High
+43874e15affc2eb6,unpinned-uses,42,actions/setup-node@v4,High,High
+43874e15affc2eb6,unpinned-uses,64,actions/checkout@v4,High,High
+43874e15affc2eb6,unpinned-uses,70,actions/cache@v4,High,High
+43874e15affc2eb6,unpinned-uses,80,actions/setup-node@v4,High,High
+43874e15affc2eb6,unpinned-uses,94,changesets/action@v1,High,High
+446c91628803bbe1,unpinned-uses,16,actions/checkout@v6,High,High
+446c91628803bbe1,unpinned-uses,17,denoland/setup-deno@v2,High,High
+446c91628803bbe1,unpinned-uses,20,actions/setup-node@v6,High,High
+446c91628803bbe1,cache-poisoning,20,uses: actions/setup-node@v6,Low,High
+4470507e3324a859,unpinned-uses,29,actions/checkout@v4,High,High
+4470507e3324a859,unpinned-uses,32,actions/cache@v4,High,High
+4470507e3324a859,unpinned-uses,42,actions/setup-node@v4,High,High
+4470507e3324a859,unpinned-uses,64,actions/checkout@v4,High,High
+4470507e3324a859,unpinned-uses,70,actions/cache@v4,High,High
+4470507e3324a859,unpinned-uses,80,actions/setup-node@v4,High,High
+4470507e3324a859,unpinned-uses,94,changesets/action@v1,High,High
+4476e92d08f99482,unpinned-uses,15,actions/checkout@v4,High,High
+4476e92d08f99482,unpinned-uses,17,actions/setup-node@v4,High,High
+4476e92d08f99482,cache-poisoning,17,uses: actions/setup-node@v4,Low,High
+4649f753d1f5910e,unpinned-uses,16,actions/checkout@v6,High,High
+4649f753d1f5910e,unpinned-uses,18,actions/setup-node@v6,High,High
+4649f753d1f5910e,unpinned-uses,34,actions/checkout@v6,High,High
+4649f753d1f5910e,unpinned-uses,35,actions/setup-node@v6,High,High
+471de35cd5d2b926,unpinned-uses,17,actions/checkout@v6,High,High
+471de35cd5d2b926,unpinned-uses,21,actions/setup-node@v6,High,High
+471de35cd5d2b926,unpinned-uses,28,changesets/action@v1,High,High
+4747e94f35206c7d,cache-poisoning,18,uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e,Low,High
+4747e94f35206c7d,cache-poisoning,42,uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e,Low,High
+48386a030e2b05f9,unpinned-uses,31,actions/checkout@v4,High,High
+48386a030e2b05f9,unpinned-uses,46,actions/setup-node@v3,High,High
+48386a030e2b05f9,unpinned-uses,52,pnpm/action-setup@v4,High,High
+48386a030e2b05f9,unpinned-uses,55,actions/cache@v3,High,High
+48e4981227ca42c6,unpinned-uses,46,changesets/action@v1,High,High
+496746a2e99c3284,unpinned-uses,20,actions/checkout@v6,High,High
+496746a2e99c3284,unpinned-uses,26,actions/setup-node@v6,High,High
+496746a2e99c3284,cache-poisoning,26,uses: actions/setup-node@v6,Low,High
+4a2a46f68d4999ce,cache-poisoning,29,uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38,Low,High
+4a90e113ee70390c,unpinned-uses,16,actions/checkout@v7,High,High
+4a90e113ee70390c,unpinned-uses,18,actions/setup-node@v7,High,High
+4a90e113ee70390c,cache-poisoning,18,uses: actions/setup-node@v7,Low,High
+4b3a495748c8ae97,unpinned-uses,26,actions/checkout@v4,High,High
+4b3a495748c8ae97,unpinned-uses,28,actions/setup-node@v4,High,High
+4b3a495748c8ae97,cache-poisoning,28,uses: actions/setup-node@v4,Low,High
+4b6ba58d375ffe01,unpinned-uses,17,actions/checkout@v6,High,High
+4b6ba58d375ffe01,unpinned-uses,19,actions/setup-node@v6,High,High
+4b6ba58d375ffe01,cache-poisoning,19,uses: actions/setup-node@v6,Low,High
+4b857c04e34d8205,unpinned-uses,26,actions/checkout@v4,High,High
+4b857c04e34d8205,unpinned-uses,32,actions/setup-node@v4,High,High
+4b857c04e34d8205,cache-poisoning,32,uses: actions/setup-node@v4,Low,High
+4baa8382ad71e959,cache-poisoning,22,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+4baa8382ad71e959,cache-poisoning,27,uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6,Low,High
+4baa8382ad71e959,cache-poisoning,60,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+4baa8382ad71e959,cache-poisoning,98,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+4baa8382ad71e959,cache-poisoning,123,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+4bd9a7184f057e60,unpinned-uses,16,actions/checkout@v4,High,High
+4bd9a7184f057e60,unpinned-uses,19,actions/setup-node@v4,High,High
+4bd9a7184f057e60,unpinned-uses,24,oven-sh/setup-bun@v2,High,High
+4bd9a7184f057e60,unpinned-uses,51,actions/checkout@v4,High,High
+4bd9a7184f057e60,unpinned-uses,54,actions/setup-node@v4,High,High
+4bd9a7184f057e60,unpinned-uses,59,oven-sh/setup-bun@v2,High,High
+4bd9a7184f057e60,unpinned-uses,83,actions/checkout@v4,High,High
+4bd9a7184f057e60,unpinned-uses,86,actions/setup-node@v4,High,High
+4bd9a7184f057e60,unpinned-uses,92,oven-sh/setup-bun@v2,High,High
+4c8aed8cd109247f,unpinned-uses,63,actions/checkout@v7,High,High
+4cd51a64422579b9,cache-poisoning,101,uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020,Low,High
+4d46812aa817e284,unpinned-uses,17,actions/checkout@v4,High,High
+4d46812aa817e284,unpinned-uses,23,actions/setup-node@v4,High,High
+4f03f65fab0b8469,unpinned-uses,19,actions/checkout@v4,High,High
+4f03f65fab0b8469,unpinned-uses,25,actions/setup-node@v4,High,High
+4f03f65fab0b8469,unpinned-uses,31,pnpm/action-setup@v4,High,High
+4f149eb47dded271,unpinned-uses,19,actions/checkout@v7,High,High
+4f149eb47dded271,unpinned-uses,20,actions/setup-node@v7,High,High
+4f149eb47dded271,cache-poisoning,20,uses: actions/setup-node@v7,Low,High
+4fa9f992a19a3af0,unpinned-uses,20,actions/checkout@v4,High,High
+4fa9f992a19a3af0,unpinned-uses,26,pnpm/action-setup@v4,High,High
+4fa9f992a19a3af0,unpinned-uses,31,actions/setup-node@v4,High,High
+4fa9f992a19a3af0,unpinned-uses,48,changesets/action@v1,High,High
+4fbb6c6f7828eece,unpinned-uses,21,actions/create-github-app-token@v3,High,High
+4fbb6c6f7828eece,unpinned-uses,27,actions/checkout@v7,High,High
+4fbb6c6f7828eece,unpinned-uses,28,actions/setup-node@v7,High,High
+51005488548e3ce0,unpinned-uses,41,actions/checkout@v7,High,High
+51005488548e3ce0,unpinned-uses,83,actions/checkout@v7,High,High
+51005488548e3ce0,unpinned-uses,90,pnpm/action-setup@v6.1.1,High,High
+51005488548e3ce0,unpinned-uses,93,actions/setup-node@v6,High,High
+51005488548e3ce0,unpinned-uses,116,actions/checkout@v7,High,High
+51005488548e3ce0,unpinned-uses,119,pnpm/action-setup@v6.1.1,High,High
+51005488548e3ce0,unpinned-uses,122,actions/setup-node@v6,High,High
+51005488548e3ce0,unpinned-uses,149,actions/checkout@v7,High,High
+51005488548e3ce0,unpinned-uses,154,pnpm/action-setup@v6.1.1,High,High
+51005488548e3ce0,unpinned-uses,157,actions/setup-node@v6,High,High
+51005488548e3ce0,unpinned-uses,179,actions/checkout@v7,High,High
+51005488548e3ce0,unpinned-uses,187,pnpm/action-setup@v6.1.1,High,High
+51005488548e3ce0,unpinned-uses,190,actions/setup-node@v6,High,High
+512e2067ee48c56e,unpinned-uses,22,the-guild-org/shared-config/.github/workflows/release-stable.yml@v1,High,High
+512e2067ee48c56e,unpinned-uses,32,the-guild-org/shared-config/.github/workflows/changesets-dependencies.yml@v1,High,High
+52dfeb5960b46852,unpinned-uses,65,actions/setup-node@v7.1.0,High,High
+52dfeb5960b46852,unpinned-uses,435,actions/setup-node@v7.1.0,High,High
+52dfeb5960b46852,unpinned-uses,470,actions/setup-node@v7.1.0,High,High
+52dfeb5960b46852,unpinned-uses,525,actions/setup-java@v6.2.0,High,High
+52dfeb5960b46852,unpinned-uses,529,actions/setup-node@v7.1.0,High,High
+52dfeb5960b46852,unpinned-uses,587,actions/setup-node@v7.1.0,High,High
+52dfeb5960b46852,unpinned-uses,591,actions/setup-python@v7.1.0,High,High
+52dfeb5960b46852,unpinned-uses,642,actions/setup-node@v7.1.0,High,High
+52dfeb5960b46852,unpinned-uses,646,actions/setup-dotnet@v6.1.0,High,High
+52dfeb5960b46852,unpinned-uses,698,actions/setup-node@v7.1.0,High,High
+52dfeb5960b46852,unpinned-uses,702,actions/setup-go@v7.0.0,High,High
+52dfeb5960b46852,unpinned-uses,780,actions/setup-node@v7.1.0,High,High
+52dfeb5960b46852,unpinned-uses,815,actions/setup-node@v7.1.0,High,High
+52dfeb5960b46852,unpinned-uses,868,actions/setup-node@v7.1.0,High,High
+52dfeb5960b46852,unpinned-uses,905,actions/setup-node@v7.1.0,High,High
+52dfeb5960b46852,unpinned-uses,958,actions/setup-node@v7.1.0,High,High
+52dfeb5960b46852,unpinned-uses,993,actions/setup-node@v7.1.0,High,High
+52dfeb5960b46852,unpinned-uses,1046,actions/setup-node@v7.1.0,High,High
+52dfeb5960b46852,unpinned-uses,1084,actions/setup-node@v7.1.0,High,High
+52dfeb5960b46852,unpinned-uses,1137,actions/setup-node@v7.1.0,High,High
+52dfeb5960b46852,unpinned-uses,1174,actions/setup-node@v7.1.0,High,High
+52dfeb5960b46852,unpinned-uses,1227,actions/setup-node@v7.1.0,High,High
+52dfeb5960b46852,unpinned-uses,1268,actions/setup-node@v7.1.0,High,High
+52dfeb5960b46852,unpinned-uses,1321,actions/setup-node@v7.1.0,High,High
+52dfeb5960b46852,unpinned-uses,1362,actions/setup-node@v7.1.0,High,High
+52dfeb5960b46852,unpinned-uses,1416,actions/setup-node@v7.1.0,High,High
+52dfeb5960b46852,unpinned-uses,1453,actions/setup-node@v7.1.0,High,High
+52dfeb5960b46852,unpinned-uses,1506,actions/setup-node@v7.1.0,High,High
+52dfeb5960b46852,unpinned-uses,1547,actions/setup-node@v7.1.0,High,High
+52dfeb5960b46852,unpinned-uses,1600,actions/setup-node@v7.1.0,High,High
+52dfeb5960b46852,unpinned-uses,1637,actions/setup-node@v7.1.0,High,High
+52dfeb5960b46852,unpinned-uses,1692,actions/setup-node@v7.1.0,High,High
+52dfeb5960b46852,unpinned-uses,1707,aws-actions/configure-aws-credentials@v6.3.0,High,High
+52dfeb5960b46852,unpinned-uses,1743,aws-actions/configure-aws-credentials@v6.3.0,High,High
+52dfeb5960b46852,unpinned-uses,1772,aws-actions/configure-aws-credentials@v6.3.0,High,High
+52dfeb5960b46852,unpinned-uses,1780,aws-actions/configure-aws-credentials@v6.3.0,High,High
+52dfeb5960b46852,unpinned-uses,1844,aws-actions/configure-aws-credentials@v6.3.0,High,High
+52dfeb5960b46852,unpinned-uses,1852,aws-actions/configure-aws-credentials@v6.3.0,High,High
+52f5fe5047ef6a77,unpinned-uses,16,actions/checkout@v6,High,High
+52f5fe5047ef6a77,unpinned-uses,18,actions/setup-node@v6,High,High
+52f5fe5047ef6a77,cache-poisoning,18,uses: actions/setup-node@v6,Low,High
+538851ec46cacc63,unpinned-uses,18,actions/checkout@v4,High,High
+538851ec46cacc63,unpinned-uses,20,actions/setup-node@v4,High,High
+538851ec46cacc63,cache-poisoning,20,uses: actions/setup-node@v4,Low,High
+543c86c1b83dffe5,cache-poisoning,26,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+543c86c1b83dffe5,cache-poisoning,64,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+5476ec601411d5a3,unpinned-uses,113,Datadog/action-prebuildify/.github/workflows/build.yml@main,High,High
+54b5b2269c2d851e,unpinned-uses,22,actions/checkout@v6,High,High
+54b5b2269c2d851e,unpinned-uses,24,actions/setup-node@v6,High,High
+54b6154b3be99555,unpinned-uses,17,actions/checkout@v4,High,High
+54b6154b3be99555,unpinned-uses,20,pnpm/action-setup@v4,High,High
+54b6154b3be99555,unpinned-uses,21,actions/setup-node@v4,High,High
+54b6154b3be99555,unpinned-uses,30,changesets/action@v1,High,High
+54c66783fe802406,cache-poisoning,45,uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020,Low,High
+554f8011f7e0ac7c,unpinned-uses,26,actions/checkout@v4,High,High
+554f8011f7e0ac7c,unpinned-uses,43,pnpm/action-setup@v4,High,High
+554f8011f7e0ac7c,unpinned-uses,46,actions/setup-node@v4,High,High
+554f8011f7e0ac7c,cache-poisoning,46,uses: actions/setup-node@v4,Low,High
+5554382c78a70da9,unpinned-uses,114,stripe/openapi/actions/notify-release@master,High,High
+555d716d4804d098,unpinned-uses,33,actions/checkout@v3,High,High
+555d716d4804d098,unpinned-uses,39,actions/setup-node@v3,High,High
+555d716d4804d098,unpinned-uses,57,actions/github-script@v6,High,High
+555d716d4804d098,unpinned-uses,66,peter-evans/find-comment@v2,High,High
+555d716d4804d098,unpinned-uses,76,peter-evans/create-or-update-comment@v3,High,High
+555d716d4804d098,unpinned-uses,83,peter-evans/create-or-update-comment@v3,High,High
+555d716d4804d098,unpinned-uses,110,actions/checkout@v3,High,High
+555d716d4804d098,unpinned-uses,119,actions/setup-node@v3,High,High
+555d716d4804d098,unpinned-uses,136,peter-evans/create-or-update-comment@v3,High,High
+555d716d4804d098,unpinned-uses,162,LouisBrunner/checks-action@v1.6.0,High,High
+555d716d4804d098,unpinned-uses,199,LouisBrunner/checks-action@v1.6.0,High,High
+555d716d4804d098,unpinned-uses,218,actions/github-script@v6,High,High
+555d716d4804d098,unpinned-uses,236,peter-evans/create-or-update-comment@v3,High,High
+555d716d4804d098,unpinned-uses,274,peter-evans/find-comment@v2,High,High
+555d716d4804d098,unpinned-uses,283,actions/github-script@v6,High,High
+555d716d4804d098,unpinned-uses,303,peter-evans/create-or-update-comment@v3,High,High
+55be40d0ddd81fca,cache-poisoning,24,uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020,Low,High
+564d4f3b64898f98,unpinned-uses,22,actions/checkout@v7,High,High
+564d4f3b64898f98,unpinned-uses,27,actions/setup-node@v6,High,High
+56e57d7f73248681,cache-poisoning,16,uses: actions/setup-node@3235b876344d2a9aa001b8d1453c930bba69e610,Low,High
+57c6f2bb84b8a43a,unpinned-uses,55,actions/upload-artifact@v4,High,High
+57c6f2bb84b8a43a,unpinned-uses,98,actions/download-artifact@v4,High,High
+58776fb326c1d34b,unpinned-uses,11,actions/checkout@v5,High,High
+58776fb326c1d34b,unpinned-uses,12,actions/setup-node@v4,High,High
+58776fb326c1d34b,unpinned-uses,25,actions/checkout@v5,High,High
+58776fb326c1d34b,unpinned-uses,26,actions/setup-node@v4,High,High
+58776fb326c1d34b,cache-poisoning,12,uses: actions/setup-node@v4,Low,High
+58776fb326c1d34b,cache-poisoning,26,uses: actions/setup-node@v4,Low,High
+588a20cdd71a2ddc,unpinned-uses,19,actions/checkout@v4,High,High
+588a20cdd71a2ddc,unpinned-uses,23,actions/setup-node@v4,High,High
+588a20cdd71a2ddc,unpinned-uses,29,actions/cache@v4,High,High
+588a20cdd71a2ddc,unpinned-uses,49,actions/checkout@v4,High,High
+588a20cdd71a2ddc,unpinned-uses,66,actions/checkout@v4,High,High
+588a20cdd71a2ddc,unpinned-uses,70,actions/setup-node@v4,High,High
+588a20cdd71a2ddc,cache-poisoning,23,uses: actions/setup-node@v4,Low,High
+588a20cdd71a2ddc,cache-poisoning,29,uses: actions/cache@v4,Low,High
+588a20cdd71a2ddc,cache-poisoning,70,uses: actions/setup-node@v4,Low,High
+58d7486d94b3f1ed,unpinned-uses,25,actions/setup-node@v7,High,High
+5af93d1c3b39913c,unpinned-uses,20,actions/checkout@v7,High,High
+5af93d1c3b39913c,unpinned-uses,27,actions/setup-node@v7,High,High
+5af93d1c3b39913c,unpinned-uses,37,actions/github-script@v9,High,High
+5b0f22f50a423d57,unpinned-uses,17,actions/checkout@v4,High,High
+5b0f22f50a423d57,unpinned-uses,19,actions/setup-node@v4,High,High
+5b0f22f50a423d57,unpinned-uses,24,pnpm/action-setup@v3,High,High
+5b0f22f50a423d57,unpinned-uses,37,actions/cache@v4,High,High
+5b0f22f50a423d57,unpinned-uses,118,actions/checkout@v4,High,High
+5b0f22f50a423d57,unpinned-uses,120,actions/setup-node@v4,High,High
+5b0f22f50a423d57,unpinned-uses,125,pnpm/action-setup@v3,High,High
+5b0f22f50a423d57,unpinned-uses,138,actions/cache@v4,High,High
+5b560c456bbe5d02,unpinned-uses,16,actions/checkout@v7,High,High
+5b560c456bbe5d02,unpinned-uses,19,actions/setup-node@v7,High,High
+5b560c456bbe5d02,unpinned-uses,23,pnpm/action-setup@v6,High,High
+5b560c456bbe5d02,cache-poisoning,19,uses: actions/setup-node@v7,Low,High
+5bdcf5ffcbb4504b,unpinned-uses,35,actions/checkout@v7,High,High
+5bdcf5ffcbb4504b,unpinned-uses,39,actions/setup-node@v7,High,High
+5bdcf5ffcbb4504b,cache-poisoning,39,uses: actions/setup-node@v7,Low,High
+5e19418c673d743c,unpinned-uses,19,actions/checkout@v7,High,High
+5e19418c673d743c,unpinned-uses,23,actions/setup-node@v6,High,High
+5e19418c673d743c,unpinned-uses,36,denoland/setup-deno@v2,High,High
+5e19418c673d743c,unpinned-uses,49,actions/cache@v5,High,High
+5e663417d58ca74b,unpinned-uses,24,googleapis/release-please-action@v4,High,High
+5e663417d58ca74b,unpinned-uses,33,actions/checkout@v4,High,High
+5e663417d58ca74b,unpinned-uses,35,pnpm/action-setup@v4,High,High
+5e663417d58ca74b,unpinned-uses,39,actions/setup-node@v4,High,High
+5f5528e1a17b6499,unpinned-uses,41,actions/checkout@v4,High,High
+5f5528e1a17b6499,unpinned-uses,42,actions/setup-node@v4,High,High
+5f5528e1a17b6499,unpinned-uses,61,actions/checkout@v4,High,High
+5f5528e1a17b6499,unpinned-uses,62,actions/cache@v4,High,High
+5f5528e1a17b6499,unpinned-uses,100,actions/upload-artifact@v4,High,High
+5f5528e1a17b6499,unpinned-uses,117,actions/checkout@v4,High,High
+5f5528e1a17b6499,unpinned-uses,118,actions/cache@v4,High,High
+5f5528e1a17b6499,unpinned-uses,160,actions/upload-artifact@v4,High,High
+5f5528e1a17b6499,unpinned-uses,191,actions/checkout@v4,High,High
+5f5528e1a17b6499,unpinned-uses,192,actions/download-artifact@v4,High,High
+5f5528e1a17b6499,unpinned-uses,196,actions/download-artifact@v4,High,High
+5f5528e1a17b6499,unpinned-uses,202,actions/setup-node@v4,High,High
+5f5528e1a17b6499,cache-poisoning,42,uses: actions/setup-node@v4,Low,High
+5f5528e1a17b6499,cache-poisoning,62,uses: actions/cache@v4,Low,High
+5f5528e1a17b6499,cache-poisoning,118,uses: actions/cache@v4,Low,High
+5f5528e1a17b6499,cache-poisoning,202,uses: actions/setup-node@v4,Low,High
+5f93c88bfed1f736,unpinned-uses,21,actions/checkout@v6,High,High
+5f93c88bfed1f736,unpinned-uses,22,actions/setup-node@v7,High,High
+5fc13ba7a44e563f,unpinned-uses,12,actions/checkout@v6,High,High
+5fc13ba7a44e563f,unpinned-uses,13,actions/setup-node@v6,High,High
+5fc13ba7a44e563f,cache-poisoning,13,uses: actions/setup-node@v6,Low,High
+60f666f4be0b19eb,unpinned-uses,17,actions/checkout@v6.0.2,High,High
+613284cd27479be1,cache-poisoning,23,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+613284cd27479be1,cache-poisoning,94,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+61829d884bf168c8,unpinned-uses,34,actions/checkout@v7,High,High
+61829d884bf168c8,unpinned-uses,56,actions/checkout@v7,High,High
+61829d884bf168c8,unpinned-uses,70,actions/checkout@v7,High,High
+61829d884bf168c8,unpinned-uses,95,actions/checkout@v7,High,High
+61829d884bf168c8,unpinned-uses,230,actions/checkout@v7,High,High
+61829d884bf168c8,unpinned-uses,250,mikepenz/release-changelog-builder-action@v6,High,High
+61acaaa25c5c52e2,cache-poisoning,24,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+61bb01ee6d3b2ee1,unpinned-uses,17,actions/checkout@v4,High,High
+61bb01ee6d3b2ee1,unpinned-uses,20,actions/setup-node@v4,High,High
+61bb01ee6d3b2ee1,cache-poisoning,20,uses: actions/setup-node@v4,Low,High
+63a98a7da721412f,unpinned-uses,45,actions/checkout@v6,High,High
+63a98a7da721412f,unpinned-uses,53,actions/setup-node@v6,High,High
+63a98a7da721412f,unpinned-uses,79,actions/upload-artifact@v7,High,High
+63a98a7da721412f,unpinned-uses,94,actions/setup-node@v6,High,High
+63a98a7da721412f,unpinned-uses,99,actions/download-artifact@v8,High,High
+63dfcf6fd22d3c2d,unpinned-uses,19,actions/checkout@v4,High,High
+63dfcf6fd22d3c2d,unpinned-uses,20,actions/setup-node@v4,High,High
+63dfcf6fd22d3c2d,unpinned-uses,37,actions/checkout@v4,High,High
+63dfcf6fd22d3c2d,unpinned-uses,38,actions/setup-node@v4,High,High
+63dfcf6fd22d3c2d,unpinned-uses,53,actions/checkout@v4,High,High
+63dfcf6fd22d3c2d,unpinned-uses,54,actions/setup-node@v4,High,High
+63dfcf6fd22d3c2d,unpinned-uses,73,actions/checkout@v4,High,High
+63dfcf6fd22d3c2d,unpinned-uses,74,actions/setup-node@v4,High,High
+63dfcf6fd22d3c2d,cache-poisoning,20,uses: actions/setup-node@v4,Low,High
+63dfcf6fd22d3c2d,cache-poisoning,38,uses: actions/setup-node@v4,Low,High
+63dfcf6fd22d3c2d,cache-poisoning,54,uses: actions/setup-node@v4,Low,High
+63dfcf6fd22d3c2d,cache-poisoning,74,uses: actions/setup-node@v4,Low,High
+6439119cfe93d429,unpinned-uses,36,actions/download-artifact@v4,High,High
+64ef9a9625f9bb45,unpinned-uses,29,actions/checkout@v7,High,High
+64ef9a9625f9bb45,unpinned-uses,45,actions/checkout@v7,High,High
+64ef9a9625f9bb45,unpinned-uses,47,actions/setup-node@v7,High,High
+64ef9a9625f9bb45,unpinned-uses,69,actions/checkout@v7,High,High
+64ef9a9625f9bb45,unpinned-uses,109,actions/checkout@v7,High,High
+64ef9a9625f9bb45,unpinned-uses,113,actions/setup-node@v7,High,High
+64ef9a9625f9bb45,unpinned-uses,163,actions/checkout@v7,High,High
+64ef9a9625f9bb45,unpinned-uses,169,babel/actions/ref-matches-branch@v2,High,High
+64ef9a9625f9bb45,unpinned-uses,179,babel/actions/get-release-tags@v2,High,High
+64ef9a9625f9bb45,unpinned-uses,185,babel/actions/generate-lerna-changelog@v2,High,High
+64ef9a9625f9bb45,unpinned-uses,194,babel/actions/publish-github-release@v2,High,High
+64ef9a9625f9bb45,unpinned-uses,216,actions/checkout@v7,High,High
+64ef9a9625f9bb45,unpinned-uses,224,babel/actions/update-changelog@v2,High,High
+64ef9a9625f9bb45,cache-poisoning,47,uses: actions/setup-node@v7,Low,High
+6611b378b507cc6e,unpinned-uses,23,actions/checkout@v7,High,High
+6611b378b507cc6e,unpinned-uses,25,Swatinem/rust-cache@v2,High,High
+6611b378b507cc6e,unpinned-uses,30,actions/setup-node@v6,High,High
+6611b378b507cc6e,cache-poisoning,25,uses: Swatinem/rust-cache@v2,Low,High
+6611b378b507cc6e,cache-poisoning,30,uses: actions/setup-node@v6,Low,High
+6669027898cee941,unpinned-uses,66,actions/checkout@v4,High,High
+6669027898cee941,unpinned-uses,70,pnpm/action-setup@v4,High,High
+6669027898cee941,unpinned-uses,72,actions/setup-node@v4,High,High
+6669027898cee941,unpinned-uses,123,actions/upload-artifact@v4,High,High
+6669027898cee941,unpinned-uses,129,codecov/codecov-action@v4,High,High
+6669027898cee941,unpinned-uses,144,actions/checkout@v4,High,High
+6669027898cee941,unpinned-uses,150,pnpm/action-setup@v4,High,High
+6669027898cee941,unpinned-uses,152,actions/setup-node@v4,High,High
+6669027898cee941,unpinned-uses,173,actions/checkout@v4,High,High
+6669027898cee941,unpinned-uses,175,pnpm/action-setup@v4,High,High
+6669027898cee941,unpinned-uses,177,actions/setup-node@v4,High,High
+6669027898cee941,unpinned-uses,196,NejcZdovc/comment-pr@v2,High,High
+6669027898cee941,unpinned-uses,212,actions/checkout@v4,High,High
+6669027898cee941,unpinned-uses,214,pnpm/action-setup@v4,High,High
+6669027898cee941,unpinned-uses,216,actions/setup-node@v4,High,High
+66874c9c035857f8,unpinned-uses,15,actions/checkout@v4,High,High
+66874c9c035857f8,unpinned-uses,17,actions/setup-node@v4,High,High
+66a91070f897aa78,unpinned-uses,25,actions/checkout@v6,High,High
+66a91070f897aa78,unpinned-uses,27,actions/setup-node@v6,High,High
+66ba5e0ec6273714,unpinned-uses,24,actions/checkout@v7,High,High
+66ba5e0ec6273714,unpinned-uses,27,bazel-contrib/setup-bazel@0.19.1,High,High
+66ba5e0ec6273714,unpinned-uses,137,actions/upload-artifact@v7,High,High
+66ba5e0ec6273714,unpinned-uses,145,actions/upload-artifact@v7,High,High
+66ba5e0ec6273714,unpinned-uses,153,actions/upload-artifact@v7,High,High
+66ba5e0ec6273714,unpinned-uses,161,actions/upload-artifact@v7,High,High
+66ba5e0ec6273714,unpinned-uses,169,actions/upload-artifact@v7,High,High
+66ba5e0ec6273714,unpinned-uses,177,actions/upload-artifact@v7,High,High
+66ba5e0ec6273714,unpinned-uses,191,actions/setup-node@v7,High,High
+66ba5e0ec6273714,unpinned-uses,196,actions/download-artifact@v8,High,High
+66ba5e0ec6273714,unpinned-uses,213,actions/setup-node@v7,High,High
+66ba5e0ec6273714,unpinned-uses,218,actions/download-artifact@v8,High,High
+66ba5e0ec6273714,unpinned-uses,246,actions/download-artifact@v8,High,High
+66ba5e0ec6273714,unpinned-uses,264,actions/checkout@v7,High,High
+66ba5e0ec6273714,unpinned-uses,265,actions/setup-node@v7,High,High
+66ba5e0ec6273714,unpinned-uses,269,actions/download-artifact@v8,High,High
+66ba5e0ec6273714,unpinned-uses,283,actions/checkout@v7,High,High
+66ba5e0ec6273714,unpinned-uses,284,actions/setup-node@v7,High,High
+66ba5e0ec6273714,unpinned-uses,288,actions/download-artifact@v8,High,High
+66ba5e0ec6273714,unpinned-uses,312,actions/checkout@v7,High,High
+66ba5e0ec6273714,unpinned-uses,315,bazel-contrib/setup-bazel@0.19.1,High,High
+66ba5e0ec6273714,unpinned-uses,322,pnpm/action-setup@v6,High,High
+66ba5e0ec6273714,unpinned-uses,327,actions/setup-node@v7,High,High
+66ba5e0ec6273714,unpinned-uses,359,actions/download-artifact@v8,High,High
+66ba5e0ec6273714,unpinned-uses,366,actions/download-artifact@v8,High,High
+66ba5e0ec6273714,unpinned-uses,373,actions/download-artifact@v8,High,High
+66ba5e0ec6273714,unpinned-uses,380,actions/download-artifact@v8,High,High
+66ba5e0ec6273714,unpinned-uses,387,actions/download-artifact@v8,High,High
+66ba5e0ec6273714,unpinned-uses,394,actions/download-artifact@v8,High,High
+67e0599a048f01d7,unpinned-uses,20,actions/checkout@v7,High,High
+67e0599a048f01d7,unpinned-uses,24,actions/setup-node@v6,High,High
+67e0599a048f01d7,unpinned-uses,30,actions/setup-python@v6,High,High
+6897b1cef7a2474e,unpinned-uses,34,actions/checkout@v6,High,High
+6897b1cef7a2474e,unpinned-uses,40,actions/setup-node@v6,High,High
+6897b1cef7a2474e,unpinned-uses,58,actions/github-script@v7,High,High
+6897b1cef7a2474e,unpinned-uses,67,peter-evans/find-comment@v2,High,High
+6897b1cef7a2474e,unpinned-uses,77,peter-evans/create-or-update-comment@v3,High,High
+6897b1cef7a2474e,unpinned-uses,84,peter-evans/create-or-update-comment@v3,High,High
+6897b1cef7a2474e,unpinned-uses,111,actions/checkout@v6,High,High
+6897b1cef7a2474e,unpinned-uses,120,actions/setup-node@v6,High,High
+6897b1cef7a2474e,unpinned-uses,137,peter-evans/create-or-update-comment@v3,High,High
+6897b1cef7a2474e,unpinned-uses,163,LouisBrunner/checks-action@v1.6.0,High,High
+6897b1cef7a2474e,unpinned-uses,200,LouisBrunner/checks-action@v1.6.0,High,High
+6897b1cef7a2474e,unpinned-uses,219,actions/github-script@v7,High,High
+6897b1cef7a2474e,unpinned-uses,237,peter-evans/create-or-update-comment@v3,High,High
+6897b1cef7a2474e,unpinned-uses,276,peter-evans/find-comment@v2,High,High
+6897b1cef7a2474e,unpinned-uses,285,actions/github-script@v7,High,High
+6897b1cef7a2474e,unpinned-uses,305,peter-evans/create-or-update-comment@v3,High,High
+6897b1cef7a2474e,cache-poisoning,40,uses: actions/setup-node@v6,Low,High
+6897b1cef7a2474e,cache-poisoning,120,uses: actions/setup-node@v6,Low,High
+68ddd7204d82f42e,unpinned-uses,17,actions/checkout@v4,High,High
+68ddd7204d82f42e,unpinned-uses,23,pnpm/action-setup@v4,High,High
+68ddd7204d82f42e,unpinned-uses,28,actions/setup-node@v4,High,High
+6a5eba93f87c6367,unpinned-uses,17,googleapis/release-please-action@v5,High,High
+6a5eba93f87c6367,unpinned-uses,29,actions/checkout@v7,High,High
+6a5eba93f87c6367,unpinned-uses,30,actions/setup-node@v7,High,High
+6ad42a95c55de91e,unpinned-uses,20,actions/checkout@v6,High,High
+6ad42a95c55de91e,unpinned-uses,22,actions/setup-node@v6,High,High
+6ad95daddc6625a6,unpinned-uses,15,maplibre/reusable-workflows/.github/workflows/npm-publish.yml@main,High,High
+6c56e893c3539d28,unpinned-uses,21,actions/checkout@v6,High,High
+6c56e893c3539d28,unpinned-uses,23,oven-sh/setup-bun@v2,High,High
+6c56e893c3539d28,unpinned-uses,43,actions/checkout@v6,High,High
+6c56e893c3539d28,unpinned-uses,47,oven-sh/setup-bun@v2,High,High
+6c56e893c3539d28,unpinned-uses,51,actions/setup-node@v6,High,High
+6c6b301d999f4823,unpinned-uses,15,maplibre/reusable-workflows/.github/workflows/npm-publish.yml@main,High,High
+6c751e8f5717d505,unpinned-uses,32,actions/checkout@v7,High,High
+6c751e8f5717d505,unpinned-uses,36,actions/setup-node@v7,High,High
+6c751e8f5717d505,unpinned-uses,54,actions/checkout@v7,High,High
+6c751e8f5717d505,unpinned-uses,61,actions/setup-node@v7,High,High
+6c751e8f5717d505,unpinned-uses,90,actions/checkout@v7,High,High
+6c751e8f5717d505,unpinned-uses,94,actions/setup-node@v7,High,High
+6c751e8f5717d505,unpinned-uses,119,actions/checkout@v7,High,High
+6c751e8f5717d505,unpinned-uses,123,actions/setup-node@v7,High,High
+6c751e8f5717d505,unpinned-uses,162,actions/checkout@v7,High,High
+6c751e8f5717d505,unpinned-uses,166,actions/setup-node@v7,High,High
+6ce69893aa632a1d,unpinned-uses,43,changesets/action@v1,High,High
+6d36d0b4e328271d,unpinned-uses,22,actions/checkout@v4,High,High
+6d36d0b4e328271d,unpinned-uses,33,actions/setup-node@v4,High,High
+6d36d0b4e328271d,unpinned-uses,51,changesets/action@v1,High,High
+6e0edf0d1a151c64,unpinned-uses,20,actions/checkout@v7,High,High
+6e0edf0d1a151c64,unpinned-uses,21,actions/setup-node@v7,High,High
+6e0edf0d1a151c64,cache-poisoning,21,uses: actions/setup-node@v7,Low,High
+6e5701541d6adc9f,unpinned-uses,29,actions/checkout@v4,High,High
+6e5701541d6adc9f,unpinned-uses,32,actions/setup-node@v4,High,High
+6e9c5d80aeedaf78,unpinned-uses,16,actions/checkout@v5,High,High
+6e9c5d80aeedaf78,unpinned-uses,17,denoland/setup-deno@v2,High,High
+6e9c5d80aeedaf78,unpinned-uses,20,actions/setup-node@v5,High,High
+6e9c5d80aeedaf78,cache-poisoning,20,uses: actions/setup-node@v5,Low,High
+6f2b3606267b5cc2,unpinned-uses,19,actions/checkout@v5,High,High
+6f2b3606267b5cc2,unpinned-uses,20,actions/setup-node@v6,High,High
+6f2b3606267b5cc2,unpinned-uses,30,actions/upload-artifact@v4,High,High
+703f455fa8d5f807,unpinned-uses,22,actions/checkout@v7,High,High
+703f455fa8d5f807,unpinned-uses,24,actions/setup-node@v7,High,High
+703f455fa8d5f807,unpinned-uses,37,changesets/action@v2.1.2,High,High
+7123611ca26e235c,unpinned-uses,28,actions/checkout@v7,High,High
+7123611ca26e235c,unpinned-uses,33,actions/setup-node@v7,High,High
+7123611ca26e235c,unpinned-uses,65,actions/checkout@v7,High,High
+7123611ca26e235c,unpinned-uses,156,actions/checkout@v7,High,High
+7123611ca26e235c,unpinned-uses,161,actions/setup-node@v7,High,High
+7123611ca26e235c,unpinned-uses,171,mlugg/setup-zig@v2,High,High
+7123611ca26e235c,unpinned-uses,176,taiki-e/install-action@v2,High,High
+7123611ca26e235c,unpinned-uses,184,ilammy/setup-nasm@v1,High,High
+7123611ca26e235c,unpinned-uses,212,tj-actions/docker-run@v2,High,High
+7123611ca26e235c,unpinned-uses,296,actions/upload-artifact@v7,High,High
+7123611ca26e235c,unpinned-uses,311,actions/checkout@v7,High,High
+7123611ca26e235c,unpinned-uses,316,jwlawson/actions-setup-cmake@v2,High,High
+7123611ca26e235c,unpinned-uses,321,actions/setup-node@v7,High,High
+7123611ca26e235c,unpinned-uses,403,actions/upload-artifact@v7,High,High
+7123611ca26e235c,unpinned-uses,426,actions/checkout@v7,High,High
+7123611ca26e235c,unpinned-uses,431,robinraju/release-downloader@v1,High,High
+7123611ca26e235c,unpinned-uses,440,actions/setup-node@v7,High,High
+7123611ca26e235c,unpinned-uses,448,actions/setup-node@v7,High,High
+7123611ca26e235c,unpinned-uses,459,actions/download-artifact@v8,High,High
+7123611ca26e235c,unpinned-uses,475,actions/upload-artifact@v7,High,High
+7123611ca26e235c,unpinned-uses,491,actions/checkout@v7,High,High
+7123611ca26e235c,unpinned-uses,496,robinraju/release-downloader@v1,High,High
+7123611ca26e235c,unpinned-uses,505,actions/setup-node@v7,High,High
+7123611ca26e235c,unpinned-uses,515,actions/download-artifact@v8,High,High
+7123611ca26e235c,unpinned-uses,528,actions/upload-artifact@v7,High,High
+7123611ca26e235c,unpinned-uses,544,actions/checkout@v7,High,High
+7123611ca26e235c,unpinned-uses,547,robinraju/release-downloader@v1,High,High
+7123611ca26e235c,unpinned-uses,556,actions/setup-node@v7,High,High
+7123611ca26e235c,unpinned-uses,565,actions/download-artifact@v8,High,High
+7123611ca26e235c,unpinned-uses,580,actions/upload-artifact@v7,High,High
+7123611ca26e235c,unpinned-uses,596,actions/checkout@v7,High,High
+7123611ca26e235c,unpinned-uses,599,robinraju/release-downloader@v1,High,High
+7123611ca26e235c,unpinned-uses,608,actions/setup-node@v7,High,High
+7123611ca26e235c,unpinned-uses,619,actions/download-artifact@v8,High,High
+7123611ca26e235c,unpinned-uses,634,actions/upload-artifact@v7,High,High
+7123611ca26e235c,unpinned-uses,650,actions/checkout@v7,High,High
+7123611ca26e235c,unpinned-uses,653,robinraju/release-downloader@v1,High,High
+7123611ca26e235c,unpinned-uses,662,actions/download-artifact@v8,High,High
+7123611ca26e235c,unpinned-uses,675,tj-actions/docker-run@v2,High,High
+7123611ca26e235c,unpinned-uses,685,actions/upload-artifact@v7,High,High
+7123611ca26e235c,unpinned-uses,698,actions/checkout@v7,High,High
+7123611ca26e235c,unpinned-uses,701,robinraju/release-downloader@v1,High,High
+7123611ca26e235c,unpinned-uses,710,actions/download-artifact@v8,High,High
+7123611ca26e235c,unpinned-uses,726,tj-actions/docker-run@v2,High,High
+7123611ca26e235c,unpinned-uses,736,actions/upload-artifact@v7,High,High
+7123611ca26e235c,unpinned-uses,756,actions/checkout@v7,High,High
+7123611ca26e235c,unpinned-uses,759,actions/setup-node@v7,High,High
+7123611ca26e235c,unpinned-uses,768,actions/download-artifact@v8,High,High
+7123611ca26e235c,unpinned-uses,802,actions/checkout@v7,High,High
+7123611ca26e235c,unpinned-uses,849,actions/checkout@v7,High,High
+7123611ca26e235c,unpinned-uses,854,actions/setup-node@v7,High,High
+7123611ca26e235c,unpinned-uses,863,actions/download-artifact@v8,High,High
+7123611ca26e235c,unpinned-uses,894,actions/attest@v4,High,High
+7123611ca26e235c,cache-poisoning,33,uses: actions/setup-node@v7,Low,High
+7123611ca26e235c,cache-poisoning,161,uses: actions/setup-node@v7,Low,High
+7123611ca26e235c,cache-poisoning,171,uses: mlugg/setup-zig@v2,Low,High
+7123611ca26e235c,cache-poisoning,321,uses: actions/setup-node@v7,Low,High
+7123611ca26e235c,cache-poisoning,440,uses: actions/setup-node@v7,Low,High
+7123611ca26e235c,cache-poisoning,448,uses: actions/setup-node@v7,Low,High
+7123611ca26e235c,cache-poisoning,505,uses: actions/setup-node@v7,Low,High
+7123611ca26e235c,cache-poisoning,556,uses: actions/setup-node@v7,Low,High
+7123611ca26e235c,cache-poisoning,608,uses: actions/setup-node@v7,Low,High
+7123611ca26e235c,cache-poisoning,759,uses: actions/setup-node@v7,Low,High
+7123611ca26e235c,cache-poisoning,854,uses: actions/setup-node@v7,Low,High
+718ddcc456c89acb,unpinned-uses,24,the-guild-org/shared-config/.github/workflows/release-stable.yml@v1,High,High
+718ddcc456c89acb,unpinned-uses,34,the-guild-org/shared-config/.github/workflows/changesets-dependencies.yml@v1,High,High
+71bef060af7c3304,cache-poisoning,35,uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9,Low,High
+72c195e4b0f7d1e0,unpinned-uses,29,actions/checkout@v7,High,High
+72c195e4b0f7d1e0,unpinned-uses,33,actions/setup-node@v7,High,High
+72c195e4b0f7d1e0,unpinned-uses,51,actions/checkout@v7,High,High
+72c195e4b0f7d1e0,unpinned-uses,58,actions/setup-node@v7,High,High
+72c195e4b0f7d1e0,unpinned-uses,85,actions/checkout@v7,High,High
+72c195e4b0f7d1e0,unpinned-uses,89,actions/setup-node@v7,High,High
+72c195e4b0f7d1e0,unpinned-uses,113,actions/checkout@v7,High,High
+72c195e4b0f7d1e0,unpinned-uses,117,actions/setup-node@v7,High,High
+72c195e4b0f7d1e0,unpinned-uses,155,actions/checkout@v7,High,High
+72c195e4b0f7d1e0,unpinned-uses,159,actions/setup-node@v7,High,High
+72c51dabe28819d3,cache-poisoning,24,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+72eef4ffcfcc487b,unpinned-uses,36,actions/checkout@v6,High,High
+72eef4ffcfcc487b,unpinned-uses,39,pnpm/action-setup@v5,High,High
+72eef4ffcfcc487b,unpinned-uses,40,actions/setup-node@v6,High,High
+72eef4ffcfcc487b,unpinned-uses,50,changesets/action@v1,High,High
+7334971f74b5aa22,unpinned-uses,19,actions/checkout@v3,High,High
+7334971f74b5aa22,unpinned-uses,22,actions/setup-node@v3,High,High
+736c22c41d2d6bad,unpinned-uses,25,actions/setup-node@v5,High,High
+73cb32efceaa7e30,unpinned-uses,16,actions/checkout@v7,High,High
+73cb32efceaa7e30,unpinned-uses,18,actions/setup-node@v7,High,High
+73cb32efceaa7e30,cache-poisoning,18,uses: actions/setup-node@v7,Low,High
+7422b1d96159d795,unpinned-uses,10,sxzz/workflows/.github/workflows/release.yml@v1,High,High
+7553e1cbcaf3fe55,unpinned-uses,21,JoshuaKGoldberg/release-it-action@v0.6.4,High,High
+7671723492c0eb35,unpinned-uses,44,actions/checkout@v6,High,High
+7671723492c0eb35,unpinned-uses,92,softprops/action-gh-release@v3,High,High
+76d385382e07f13e,cache-poisoning,111,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+76dddad82a662f50,unpinned-uses,33,actions/checkout@v7,High,High
+76dddad82a662f50,unpinned-uses,46,actions/checkout@v7,High,High
+76dddad82a662f50,unpinned-uses,78,actions/checkout@v7,High,High
+76f697e5374ed203,unpinned-uses,29,actions/checkout@v7,High,High
+76f697e5374ed203,unpinned-uses,45,actions/checkout@v7,High,High
+76f697e5374ed203,unpinned-uses,47,actions/setup-node@v7,High,High
+76f697e5374ed203,unpinned-uses,69,actions/checkout@v7,High,High
+76f697e5374ed203,unpinned-uses,109,actions/checkout@v7,High,High
+76f697e5374ed203,unpinned-uses,113,actions/setup-node@v7,High,High
+76f697e5374ed203,unpinned-uses,145,actions/upload-artifact@v7,High,High
+76f697e5374ed203,unpinned-uses,162,actions/checkout@v7,High,High
+76f697e5374ed203,unpinned-uses,168,babel/actions/ref-matches-branch@v2,High,High
+76f697e5374ed203,unpinned-uses,178,babel/actions/get-release-tags@v2,High,High
+76f697e5374ed203,unpinned-uses,184,babel/actions/generate-lerna-changelog@v2,High,High
+76f697e5374ed203,unpinned-uses,193,babel/actions/publish-github-release@v2,High,High
+76f697e5374ed203,unpinned-uses,215,actions/checkout@v7,High,High
+76f697e5374ed203,unpinned-uses,223,babel/actions/update-changelog@v2,High,High
+76f697e5374ed203,unpinned-uses,254,actions/checkout@v7,High,High
+76f697e5374ed203,unpinned-uses,260,actions/download-artifact@v8,High,High
+76f697e5374ed203,unpinned-uses,281,babel/actions/create-pull-request@v2,High,High
+76f697e5374ed203,cache-poisoning,47,uses: actions/setup-node@v7,Low,High
+77afaf79d2d71c1e,unpinned-uses,41,mongodb-labs/drivers-github-tools/node/setup@v3,High,High
+77c35ff179c0f56a,unpinned-uses,10,sxzz/workflows/.github/workflows/release.yml@v1,High,High
+77cfc2735849cae5,unpinned-uses,12,pnpm/action-setup@v4,High,High
+77cfc2735849cae5,unpinned-uses,16,actions/checkout@v6,High,High
+77cfc2735849cae5,unpinned-uses,20,actions/setup-node@v6,High,High
+78625d9b8d30f460,unpinned-uses,43,actions/checkout@v4,High,High
+78625d9b8d30f460,unpinned-uses,51,actions/setup-node@v6,High,High
+786cca057de9bc80,cache-poisoning,1606,uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f,Low,High
+786cca057de9bc80,cache-poisoning,1888,uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f,Low,High
+78e6dc2073a82bdb,unpinned-uses,30,actions/checkout@v7,High,High
+78e6dc2073a82bdb,unpinned-uses,32,actions/setup-node@v7,High,High
+78e6dc2073a82bdb,unpinned-uses,38,dtolnay/rust-toolchain@stable,High,High
+78e6dc2073a82bdb,unpinned-uses,55,taiki-e/install-action@v2,High,High
+78e6dc2073a82bdb,unpinned-uses,112,actions/checkout@v7,High,High
+78e6dc2073a82bdb,unpinned-uses,114,actions/setup-node@v7,High,High
+78e6dc2073a82bdb,unpinned-uses,119,dtolnay/rust-toolchain@stable,High,High
+78e6dc2073a82bdb,unpinned-uses,125,actions/cache@v6,High,High
+78e6dc2073a82bdb,unpinned-uses,137,goto-bus-stop/setup-zig@v2,High,High
+78e6dc2073a82bdb,unpinned-uses,142,taiki-e/install-action@v2,High,High
+78e6dc2073a82bdb,unpinned-uses,149,taiki-e/install-action@v2,High,High
+78e6dc2073a82bdb,unpinned-uses,165,actions/setup-node@v7,High,High
+78e6dc2073a82bdb,unpinned-uses,188,actions/upload-artifact@v7,High,High
+78e6dc2073a82bdb,unpinned-uses,197,actions/checkout@v7,High,High
+78e6dc2073a82bdb,unpinned-uses,200,cross-platform-actions/action@v1.6.0,High,High
+78e6dc2073a82bdb,unpinned-uses,238,actions/upload-artifact@v7,High,High
+78e6dc2073a82bdb,unpinned-uses,280,actions/download-artifact@v8,High,High
+78e6dc2073a82bdb,unpinned-uses,398,actions/upload-artifact@v7,High,High
+78e6dc2073a82bdb,unpinned-uses,406,actions/upload-artifact@v7,High,High
+78e6dc2073a82bdb,unpinned-uses,443,actions/checkout@v7,High,High
+78e6dc2073a82bdb,unpinned-uses,445,actions/setup-node@v7,High,High
+78e6dc2073a82bdb,unpinned-uses,450,actions/download-artifact@v8,High,High
+78e6dc2073a82bdb,unpinned-uses,483,actions/checkout@v7,High,High
+78e6dc2073a82bdb,unpinned-uses,485,actions/setup-node@v7,High,High
+78e6dc2073a82bdb,unpinned-uses,492,actions/download-artifact@v8,High,High
+78e6dc2073a82bdb,cache-poisoning,32,uses: actions/setup-node@v7,Low,High
+78e6dc2073a82bdb,cache-poisoning,114,uses: actions/setup-node@v7,Low,High
+78e6dc2073a82bdb,cache-poisoning,125,uses: actions/cache@v6,Low,High
+78e6dc2073a82bdb,cache-poisoning,165,uses: actions/setup-node@v7,Low,High
+78e6dc2073a82bdb,cache-poisoning,445,uses: actions/setup-node@v7,Low,High
+78e6dc2073a82bdb,cache-poisoning,485,uses: actions/setup-node@v7,Low,High
+79163ce917f3916d,unpinned-uses,17,actions/checkout@v4,High,High
+79163ce917f3916d,unpinned-uses,25,actions/setup-node@v4,High,High
+791abf3fa98b0ee4,unpinned-uses,129,actions/checkout@v4,High,High
+791abf3fa98b0ee4,unpinned-uses,132,actions/setup-node@v4,High,High
+791abf3fa98b0ee4,unpinned-uses,141,actions/cache@v4,High,High
+793d6e34f2dbdee3,unpinned-uses,29,actions/checkout@v7,High,High
+793d6e34f2dbdee3,unpinned-uses,45,actions/checkout@v7,High,High
+793d6e34f2dbdee3,unpinned-uses,47,actions/setup-node@v7,High,High
+793d6e34f2dbdee3,unpinned-uses,69,actions/checkout@v7,High,High
+793d6e34f2dbdee3,unpinned-uses,109,actions/checkout@v7,High,High
+793d6e34f2dbdee3,unpinned-uses,113,actions/setup-node@v7,High,High
+793d6e34f2dbdee3,unpinned-uses,163,actions/checkout@v7,High,High
+793d6e34f2dbdee3,unpinned-uses,169,babel/actions/ref-matches-branch@v2,High,High
+793d6e34f2dbdee3,unpinned-uses,179,babel/actions/get-release-tags@v2,High,High
+793d6e34f2dbdee3,unpinned-uses,185,babel/actions/generate-lerna-changelog@v2,High,High
+793d6e34f2dbdee3,unpinned-uses,194,babel/actions/publish-github-release@v2,High,High
+793d6e34f2dbdee3,unpinned-uses,216,actions/checkout@v7,High,High
+793d6e34f2dbdee3,unpinned-uses,224,babel/actions/update-changelog@v2,High,High
+793d6e34f2dbdee3,cache-poisoning,47,uses: actions/setup-node@v7,Low,High
+79cab252dd0261b0,unpinned-uses,20,actions/checkout@v7,High,High
+79cab252dd0261b0,unpinned-uses,21,pnpm/action-setup@v6,High,High
+79cab252dd0261b0,unpinned-uses,22,actions/setup-node@v7,High,High
+79cab252dd0261b0,cache-poisoning,22,uses: actions/setup-node@v7,Low,High
+7d6978bede2e8d86,unpinned-uses,43,actions/checkout@v7.0.1,High,High
+7d6978bede2e8d86,unpinned-uses,46,actions/download-artifact@v8,High,High
+7d6978bede2e8d86,unpinned-uses,73,actions/attest-build-provenance@v4,High,High
+7d6978bede2e8d86,unpinned-uses,108,actions/checkout@v7.0.1,High,High
+7d6978bede2e8d86,unpinned-uses,111,actions-rust-lang/setup-rust-toolchain@v1,High,High
+7d6978bede2e8d86,unpinned-uses,115,rust-lang/crates-io-auth-action@v1,High,High
+7d6978bede2e8d86,unpinned-uses,118,katyo/publish-crates@v2,High,High
+7d6978bede2e8d86,unpinned-uses,137,actions/checkout@v7.0.1,High,High
+7d6978bede2e8d86,unpinned-uses,140,actions/setup-node@v7.0.0,High,High
+7d6978bede2e8d86,unpinned-uses,146,actions-rust-lang/setup-rust-toolchain@v1,High,High
+7d6978bede2e8d86,cache-poisoning,111,uses: actions-rust-lang/setup-rust-toolchain@v1,Low,High
+7d6978bede2e8d86,cache-poisoning,140,uses: actions/setup-node@v7.0.0,Low,High
+7d6978bede2e8d86,cache-poisoning,146,uses: actions-rust-lang/setup-rust-toolchain@v1,Low,High
+7d955843d84f9c92,unpinned-uses,22,actions/checkout@v4,High,High
+7d955843d84f9c92,unpinned-uses,24,pnpm/action-setup@v6.1.0,High,High
+7d955843d84f9c92,unpinned-uses,27,actions/setup-node@v4,High,High
+7d955843d84f9c92,unpinned-uses,37,changesets/action@v1,High,High
+7d955843d84f9c92,unpinned-uses,52,actions/checkout@v4,High,High
+7d955843d84f9c92,unpinned-uses,56,pnpm/action-setup@v6.1.0,High,High
+7d955843d84f9c92,unpinned-uses,59,actions/setup-node@v4,High,High
+7e1d6ba0026aa320,unpinned-uses,16,actions/checkout@v6,High,High
+7e1d6ba0026aa320,unpinned-uses,18,actions/setup-node@v6,High,High
+7e1d6ba0026aa320,cache-poisoning,18,uses: actions/setup-node@v6,Low,High
+7e89f7360d3529cf,unpinned-uses,36,actions/github-script@v7,High,High
+7e89f7360d3529cf,unpinned-uses,60,actions/checkout@v4,High,High
+7e89f7360d3529cf,unpinned-uses,66,pnpm/action-setup@v4,High,High
+7e89f7360d3529cf,unpinned-uses,71,actions/setup-node@v4,High,High
+7e89f7360d3529cf,unpinned-uses,125,actions/upload-artifact@v4,High,High
+7e89f7360d3529cf,unpinned-uses,146,actions/checkout@v4,High,High
+7e89f7360d3529cf,unpinned-uses,151,pnpm/action-setup@v4,High,High
+7e89f7360d3529cf,unpinned-uses,156,actions/setup-node@v4,High,High
+7e89f7360d3529cf,unpinned-uses,175,crazy-max/ghaction-import-gpg@v6,High,High
+7e89f7360d3529cf,unpinned-uses,184,changesets/action@v1,High,High
+7f077e95e8f5d32d,unpinned-uses,20,actions/checkout@v4,High,High
+7f077e95e8f5d32d,unpinned-uses,23,actions/setup-node@v4,High,High
+7f077e95e8f5d32d,cache-poisoning,23,uses: actions/setup-node@v4,Low,High
+806e64961a5ae9dd,unpinned-uses,11,Datadog/action-prebuildify/.github/workflows/build.yml@main,High,High
+80b46e937e91825d,unpinned-uses,49,changesets/action@v1,High,High
+815784af309b928f,unpinned-uses,30,actions/checkout@v7,High,High
+815784af309b928f,unpinned-uses,44,actions/checkout@v7,High,High
+815784af309b928f,unpinned-uses,47,mukunku/tag-exists-action@v1.7.0,High,High
+815784af309b928f,unpinned-uses,61,actions/checkout@v7,High,High
+815784af309b928f,unpinned-uses,65,ncipollo/release-action@v1,High,High
+815784af309b928f,unpinned-uses,155,actions/checkout@v7,High,High
+815784af309b928f,unpinned-uses,160,actions/download-artifact@v8,High,High
+815784af309b928f,unpinned-uses,178,actions/upload-release-asset@v1,High,High
+815784af309b928f,unpinned-uses,189,actions/setup-node@v6,High,High
+815784af309b928f,unpinned-uses,210,actions/checkout@v7,High,High
+815784af309b928f,unpinned-uses,220,actions/download-artifact@v8,High,High
+815784af309b928f,unpinned-uses,241,actions/checkout@v7,High,High
+815784af309b928f,unpinned-uses,246,actions/setup-node@v6,High,High
+815784af309b928f,unpinned-uses,297,actions/checkout@v7,High,High
+815784af309b928f,unpinned-uses,301,actions/setup-node@v6,High,High
+816b55e3ca76053a,unpinned-uses,23,zachary95/github-actions-debounce@v0.1.0,High,High
+816b55e3ca76053a,unpinned-uses,27,actions/checkout@v4,High,High
+816b55e3ca76053a,unpinned-uses,36,actions/setup-node@v4,High,High
+816b55e3ca76053a,unpinned-uses,57,benc-uk/workflow-dispatch@v1,High,High
+816b55e3ca76053a,unpinned-uses,65,benc-uk/workflow-dispatch@v1,High,High
+816b55e3ca76053a,unpinned-uses,73,benc-uk/workflow-dispatch@v1,High,High
+816b55e3ca76053a,unpinned-uses,81,benc-uk/workflow-dispatch@v1,High,High
+816b55e3ca76053a,unpinned-uses,95,stefanzweifel/git-auto-commit-action@v5,High,High
+82ac90c21e46de2c,unpinned-uses,41,changesets/action@v1,High,High
+8351becbcafb72fb,unpinned-uses,15,actions/checkout@v4,High,High
+8351becbcafb72fb,unpinned-uses,16,actions/setup-node@v4,High,High
+8351becbcafb72fb,cache-poisoning,16,uses: actions/setup-node@v4,Low,High
+8475659bb5fbeb1c,unpinned-uses,19,actions/checkout@v3,High,High
+8475659bb5fbeb1c,unpinned-uses,45,actions/setup-go@v3,High,High
+8475659bb5fbeb1c,unpinned-uses,50,actions/setup-node@v3,High,High
+8475659bb5fbeb1c,unpinned-uses,80,actions/create-release@v1,High,High
+85a6d70e39b928a4,cache-poisoning,27,uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020,Low,High
+85dfd67b98fd816b,unpinned-uses,20,actions/checkout@v7,High,High
+85dfd67b98fd816b,unpinned-uses,24,pnpm/action-setup@v6,High,High
+85dfd67b98fd816b,unpinned-uses,25,actions/setup-node@v7,High,High
+85dfd67b98fd816b,unpinned-uses,31,changesets/action@v2,High,High
+865f1e5cd52f073f,unpinned-uses,29,actions/checkout@v6,High,High
+865f1e5cd52f073f,unpinned-uses,45,actions/checkout@v6,High,High
+865f1e5cd52f073f,unpinned-uses,47,actions/setup-node@v6,High,High
+865f1e5cd52f073f,unpinned-uses,69,actions/checkout@v6,High,High
+865f1e5cd52f073f,unpinned-uses,109,actions/checkout@v6,High,High
+865f1e5cd52f073f,unpinned-uses,113,actions/setup-node@v6,High,High
+865f1e5cd52f073f,unpinned-uses,164,actions/checkout@v6,High,High
+865f1e5cd52f073f,unpinned-uses,170,babel/actions/ref-matches-branch@v2,High,High
+865f1e5cd52f073f,unpinned-uses,180,babel/actions/get-release-tags@v2,High,High
+865f1e5cd52f073f,unpinned-uses,186,babel/actions/generate-lerna-changelog@v2,High,High
+865f1e5cd52f073f,unpinned-uses,195,babel/actions/publish-github-release@v2,High,High
+865f1e5cd52f073f,unpinned-uses,217,actions/checkout@v6,High,High
+865f1e5cd52f073f,unpinned-uses,225,babel/actions/update-changelog@v2,High,High
+865f1e5cd52f073f,cache-poisoning,47,uses: actions/setup-node@v6,Low,High
+867041a3be9e6aca,unpinned-uses,16,actions/checkout@v6,High,High
+867041a3be9e6aca,unpinned-uses,18,actions/setup-node@v6,High,High
+867041a3be9e6aca,cache-poisoning,18,uses: actions/setup-node@v6,Low,High
+868ffbe2b33e544f,unpinned-uses,17,GoogleCloudPlatform/release-please-action@v5,High,High
+868ffbe2b33e544f,unpinned-uses,27,actions/checkout@v7,High,High
+868ffbe2b33e544f,unpinned-uses,31,actions/setup-node@v7,High,High
+868ffbe2b33e544f,unpinned-uses,37,denoland/setup-deno@v2.0.5,High,High
+86c913b2bc95c5c9,unpinned-uses,33,actions/checkout@v6,High,High
+86c913b2bc95c5c9,unpinned-uses,39,actions/setup-node@v6,High,High
+86c913b2bc95c5c9,unpinned-uses,57,actions/github-script@v7,High,High
+86c913b2bc95c5c9,unpinned-uses,66,peter-evans/find-comment@v2,High,High
+86c913b2bc95c5c9,unpinned-uses,76,peter-evans/create-or-update-comment@v3,High,High
+86c913b2bc95c5c9,unpinned-uses,83,peter-evans/create-or-update-comment@v3,High,High
+86c913b2bc95c5c9,unpinned-uses,110,actions/checkout@v6,High,High
+86c913b2bc95c5c9,unpinned-uses,119,actions/setup-node@v6,High,High
+86c913b2bc95c5c9,unpinned-uses,136,peter-evans/create-or-update-comment@v3,High,High
+86c913b2bc95c5c9,unpinned-uses,162,LouisBrunner/checks-action@v1.6.0,High,High
+86c913b2bc95c5c9,unpinned-uses,199,LouisBrunner/checks-action@v1.6.0,High,High
+86c913b2bc95c5c9,unpinned-uses,218,actions/github-script@v7,High,High
+86c913b2bc95c5c9,unpinned-uses,236,peter-evans/create-or-update-comment@v3,High,High
+86c913b2bc95c5c9,unpinned-uses,275,peter-evans/find-comment@v2,High,High
+86c913b2bc95c5c9,unpinned-uses,284,actions/github-script@v7,High,High
+86c913b2bc95c5c9,unpinned-uses,304,peter-evans/create-or-update-comment@v3,High,High
+86dd9534446d744d,cache-poisoning,167,uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae,Low,High
+86dd9534446d744d,cache-poisoning,185,uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae,Low,High
+86dd9534446d744d,cache-poisoning,717,uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae,Low,High
+86ff4fa0d5b31198,unpinned-uses,14,actions/checkout@v4,High,High
+86ff4fa0d5b31198,unpinned-uses,28,actions/checkout@v4,High,High
+86ff4fa0d5b31198,unpinned-uses,30,actions/setup-node@v4,High,High
+8795eb395fe3ebef,cache-poisoning,29,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+88a6ec917826bf6b,unpinned-uses,23,googleapis/release-please-action@v5,High,High
+88a6ec917826bf6b,unpinned-uses,34,actions/checkout@v7,High,High
+88a6ec917826bf6b,unpinned-uses,35,actions/setup-node@v7,High,High
+88ca11755ee50c2e,unpinned-uses,206,erlef/setup-beam@v1.24.1,High,High
+88ca11755ee50c2e,unpinned-uses,294,shivammathur/setup-php@2.40.0,High,High
+88ca11755ee50c2e,unpinned-uses,395,dtolnay/rust-toolchain@stable,High,High
+88ca11755ee50c2e,unpinned-uses,400,actions/cache@v6.1.0,High,High
+88ca11755ee50c2e,unpinned-uses,482,actions/setup-dotnet@v6.1.0,High,High
+88ca11755ee50c2e,unpinned-uses,497,NuGet/login@v1.2.0,High,High
+88d2545a5d36efb5,unpinned-uses,20,actions/checkout@main,High,High
+88d2545a5d36efb5,unpinned-uses,27,pnpm/action-setup@v3,High,High
+88d2545a5d36efb5,unpinned-uses,30,actions/setup-node@main,High,High
+88d2545a5d36efb5,unpinned-uses,43,changesets/action@v1,High,High
+88d2545a5d36efb5,unpinned-uses,60,actions/checkout@main,High,High
+88d2545a5d36efb5,unpinned-uses,67,pnpm/action-setup@v3,High,High
+88d2545a5d36efb5,unpinned-uses,70,actions/setup-node@main,High,High
+88d2545a5d36efb5,unpinned-uses,83,seek-oss/changesets-snapshot@v0,High,High
+89195d74a5f24b01,unpinned-uses,21,actions/checkout@v5,High,High
+89195d74a5f24b01,unpinned-uses,22,actions/setup-node@v6,High,High
+89cf576e81a02efd,cache-poisoning,29,uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e,Low,High
+89cf576e81a02efd,cache-poisoning,57,uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e,Low,High
+8ac1f1fbee1f80ab,unpinned-uses,13,actions/checkout@v4,High,High
+8ac1f1fbee1f80ab,unpinned-uses,17,actions/setup-node@v4,High,High
+8aecdfe744bb0b1b,cache-poisoning,25,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+8b3e4375ec725ec9,unpinned-uses,16,actions/checkout@v4,High,High
+8b3e4375ec725ec9,unpinned-uses,21,actions/setup-node@v4,High,High
+8b6b1b14b4685b18,unpinned-uses,24,actions/checkout@v7,High,High
+8b6b1b14b4685b18,unpinned-uses,27,pnpm/action-setup@v4,High,High
+8b6b1b14b4685b18,unpinned-uses,29,actions/setup-node@v7,High,High
+8b6b1b14b4685b18,unpinned-uses,63,changesets/action@v1,High,High
+8bd3a50b126a3ec4,unpinned-uses,15,actions/checkout@v4,High,High
+8bd3a50b126a3ec4,unpinned-uses,16,actions/setup-node@v4,High,High
+8bd3a50b126a3ec4,cache-poisoning,16,uses: actions/setup-node@v4,Low,High
+8c0585270e4cb727,unpinned-uses,18,actions/create-github-app-token@v2,High,High
+8c0585270e4cb727,unpinned-uses,25,actions/setup-node@v4,High,High
+8c475576891f9425,unpinned-uses,38,actions/checkout@v6,High,High
+8c475576891f9425,unpinned-uses,80,actions/checkout@v6,High,High
+8c475576891f9425,unpinned-uses,87,pnpm/action-setup@v5,High,High
+8c475576891f9425,unpinned-uses,90,actions/setup-node@v6,High,High
+8c475576891f9425,unpinned-uses,113,actions/checkout@v6,High,High
+8c475576891f9425,unpinned-uses,116,pnpm/action-setup@v6,High,High
+8c475576891f9425,unpinned-uses,119,actions/setup-node@v6,High,High
+8c475576891f9425,unpinned-uses,146,actions/checkout@v6,High,High
+8c475576891f9425,unpinned-uses,151,pnpm/action-setup@v6,High,High
+8c475576891f9425,unpinned-uses,154,actions/setup-node@v6,High,High
+8c475576891f9425,unpinned-uses,176,actions/checkout@v6,High,High
+8c475576891f9425,unpinned-uses,184,pnpm/action-setup@v6,High,High
+8c475576891f9425,unpinned-uses,187,actions/setup-node@v6,High,High
+8c6377c3378121dd,unpinned-uses,43,actions/checkout@v7,High,High
+8c6377c3378121dd,unpinned-uses,47,actions/setup-node@v7,High,High
+8cff7a734154b489,cache-poisoning,21,uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020,Low,High
+8d2b98b3ec823142,unpinned-uses,17,actions/checkout@v4,High,High
+8d2b98b3ec823142,unpinned-uses,23,actions/setup-node@v4,High,High
+8e353ec4d6dbcf59,unpinned-uses,25,actions/checkout@v5,High,High
+8e353ec4d6dbcf59,unpinned-uses,80,actions/checkout@v5,High,High
+8e353ec4d6dbcf59,unpinned-uses,87,actions/checkout@v5,High,High
+8e353ec4d6dbcf59,unpinned-uses,89,actions/setup-node@v5,High,High
+8e353ec4d6dbcf59,unpinned-uses,102,actions/checkout@v5,High,High
+8e353ec4d6dbcf59,unpinned-uses,103,actions/checkout@v5,High,High
+8e353ec4d6dbcf59,unpinned-uses,107,actions/setup-node@v5,High,High
+8e353ec4d6dbcf59,cache-poisoning,89,uses: actions/setup-node@v5,Low,High
+8e353ec4d6dbcf59,cache-poisoning,107,uses: actions/setup-node@v5,Low,High
+8eec0b520f20163f,unpinned-uses,16,actions/checkout@v6,High,High
+8eec0b520f20163f,unpinned-uses,19,gjtorikian/actions/setup-languages@main,High,High
+8f7b86ea91613bea,unpinned-uses,19,actions/checkout@v3,High,High
+8f7b86ea91613bea,unpinned-uses,20,actions/setup-node@v3,High,High
+8fadfa01c1a0d1dc,unpinned-uses,39,changesets/action@v1,High,High
+8fdbc5417c6a43e1,unpinned-uses,29,actions/checkout@v4,High,High
+8fdbc5417c6a43e1,unpinned-uses,33,pnpm/action-setup@v4,High,High
+8fdbc5417c6a43e1,unpinned-uses,37,actions/setup-node@v4,High,High
+8ff391a2b1fd52a3,cache-poisoning,16,uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020,Low,High
+90703a9864ebcce9,unpinned-uses,21,actions/checkout@v7,High,High
+90703a9864ebcce9,unpinned-uses,22,actions/setup-node@v7,High,High
+90703a9864ebcce9,unpinned-uses,40,actions/checkout@v7,High,High
+90703a9864ebcce9,unpinned-uses,41,actions/setup-node@v7,High,High
+90703a9864ebcce9,unpinned-uses,72,actions/checkout@v7,High,High
+90703a9864ebcce9,unpinned-uses,73,actions/setup-node@v7,High,High
+90703a9864ebcce9,unpinned-uses,82,actions/upload-pages-artifact@v5,High,High
+90703a9864ebcce9,unpinned-uses,86,actions/deploy-pages@v5,High,High
+90703a9864ebcce9,cache-poisoning,22,uses: actions/setup-node@v7,Low,High
+90703a9864ebcce9,cache-poisoning,41,uses: actions/setup-node@v7,Low,High
+90703a9864ebcce9,cache-poisoning,73,uses: actions/setup-node@v7,Low,High
+90ded2090e2c5d57,unpinned-uses,33,actions/checkout@v3,High,High
+90ded2090e2c5d57,unpinned-uses,41,actions/setup-node@v3,High,High
+90ded2090e2c5d57,unpinned-uses,59,changesets/action@v1.5.1,High,High
+90ded2090e2c5d57,unpinned-uses,76,actions/checkout@v3,High,High
+91060de79b2bdfaa,unpinned-uses,23,actions/checkout@v4,High,High
+91060de79b2bdfaa,unpinned-uses,27,pnpm/action-setup@v4,High,High
+91060de79b2bdfaa,unpinned-uses,31,actions/setup-node@v4,High,High
+91060de79b2bdfaa,unpinned-uses,79,actions/upload-artifact@v4,High,High
+91060de79b2bdfaa,cache-poisoning,31,uses: actions/setup-node@v4,Low,High
+910b139337a30ce3,unpinned-uses,9,Datadog/action-prebuildify/.github/workflows/build.yml@main,High,High
+910b139337a30ce3,cache-poisoning,81,uses: actions/setup-node@3235b876344d2a9aa001b8d1453c930bba69e610,Low,High
+9174302df2e1ab43,unpinned-uses,19,actions/checkout@v3,High,High
+9174302df2e1ab43,unpinned-uses,42,actions/checkout@v3,High,High
+917c1359e8fc0fc5,cache-poisoning,98,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+919730e2f6f80f1b,unpinned-uses,27,actions/checkout@v6,High,High
+919730e2f6f80f1b,unpinned-uses,47,actions/checkout@v6,High,High
+919730e2f6f80f1b,unpinned-uses,65,actions/checkout@v6,High,High
+919730e2f6f80f1b,unpinned-uses,81,actions/checkout@v6,High,High
+92f12407fd29d4e8,unpinned-uses,14,actions/checkout@v4,High,High
+92f12407fd29d4e8,unpinned-uses,15,actions/setup-node@v4,High,High
+92f12407fd29d4e8,cache-poisoning,15,uses: actions/setup-node@v4,Low,High
+9397f6236c60d71f,unpinned-uses,25,actions/checkout@v4,High,High
+9397f6236c60d71f,unpinned-uses,30,actions/setup-node@v4,High,High
+9397f6236c60d71f,unpinned-uses,41,changesets/action@v2.1.2,High,High
+93c6b3ac719e8f02,unpinned-uses,14,googleapis/release-please-action@v4,High,High
+93c6b3ac719e8f02,unpinned-uses,19,actions/checkout@v6,High,High
+93c6b3ac719e8f02,unpinned-uses,20,actions/setup-node@v6,High,High
+93c6b3ac719e8f02,cache-poisoning,20,uses: actions/setup-node@v6,Low,High
+94cb0d5e24053900,unpinned-uses,16,actions/checkout@v7,High,High
+94cb0d5e24053900,unpinned-uses,17,actions/setup-node@v6,High,High
+94cb0d5e24053900,unpinned-uses,27,actions/upload-artifact@v7,High,High
+95c6cab75145df37,unpinned-uses,47,actions/checkout@v4,High,High
+95c6cab75145df37,unpinned-uses,66,actions/setup-node@v4,High,High
+95c6cab75145df37,unpinned-uses,118,actions/upload-artifact@v4,High,High
+95c6cab75145df37,unpinned-uses,124,actions/upload-artifact@v4,High,High
+95c6cab75145df37,unpinned-uses,146,actions/checkout@v4,High,High
+95c6cab75145df37,unpinned-uses,147,actions/setup-node@v4,High,High
+95c6cab75145df37,unpinned-uses,153,actions/download-artifact@v4,High,High
+95c6cab75145df37,unpinned-uses,166,actions/checkout@v4,High,High
+95c6cab75145df37,unpinned-uses,170,actions/setup-node@v4,High,High
+95c6cab75145df37,unpinned-uses,175,actions/download-artifact@v4,High,High
+95c6cab75145df37,unpinned-uses,179,actions/download-artifact@v4,High,High
+95e9007a00709e7c,unpinned-uses,29,actions/checkout@v7.0.1,High,High
+95e9007a00709e7c,unpinned-uses,34,actions/setup-node@v7.1.0,High,High
+95e9007a00709e7c,unpinned-uses,53,actions/checkout@v7.0.1,High,High
+95e9007a00709e7c,unpinned-uses,59,actions/setup-node@v7.1.0,High,High
+95e9007a00709e7c,unpinned-uses,81,codecov/codecov-action@v7.1.1,High,High
+95e9007a00709e7c,unpinned-uses,90,codecov/codecov-action@v7.1.1,High,High
+95e9007a00709e7c,unpinned-uses,99,codecov/codecov-action@v7.1.1,High,High
+95e9007a00709e7c,unpinned-uses,108,codecov/codecov-action@v7.1.1,High,High
+95e9007a00709e7c,unpinned-uses,117,codecov/codecov-action@v7.1.1,High,High
+95e9007a00709e7c,unpinned-uses,126,codecov/codecov-action@v7.1.1,High,High
+95e9007a00709e7c,unpinned-uses,143,tediousjs/setup-sqlserver@v4.1.1,High,High
+95e9007a00709e7c,unpinned-uses,148,actions/checkout@v7.0.1,High,High
+95e9007a00709e7c,unpinned-uses,154,actions/setup-node@v7.1.0,High,High
+95e9007a00709e7c,unpinned-uses,205,codecov/codecov-action@v7.1.1,High,High
+95e9007a00709e7c,unpinned-uses,214,codecov/codecov-action@v7.1.1,High,High
+95e9007a00709e7c,unpinned-uses,223,codecov/codecov-action@v7.1.1,High,High
+95e9007a00709e7c,unpinned-uses,232,codecov/codecov-action@v7.1.1,High,High
+95e9007a00709e7c,unpinned-uses,241,codecov/codecov-action@v7.1.1,High,High
+95e9007a00709e7c,unpinned-uses,250,codecov/codecov-action@v7.1.1,High,High
+95e9007a00709e7c,unpinned-uses,263,actions/checkout@v7.0.1,High,High
+95e9007a00709e7c,unpinned-uses,268,actions/setup-node@v7.1.0,High,High
+95e9007a00709e7c,unpinned-uses,286,codecov/codecov-action@v7.1.1,High,High
+95e9007a00709e7c,unpinned-uses,299,actions/checkout@v7.0.1,High,High
+95e9007a00709e7c,unpinned-uses,304,actions/setup-node@v7.1.0,High,High
+95e9007a00709e7c,unpinned-uses,324,codecov/codecov-action@v7.1.1,High,High
+95e9007a00709e7c,unpinned-uses,337,actions/checkout@v7.0.1,High,High
+95e9007a00709e7c,unpinned-uses,342,actions/setup-node@v7.1.0,High,High
+95e9007a00709e7c,unpinned-uses,362,codecov/codecov-action@v7.1.1,High,High
+95e9007a00709e7c,unpinned-uses,376,actions/checkout@v7.0.1,High,High
+95e9007a00709e7c,unpinned-uses,381,actions/setup-node@v7.1.0,High,High
+95e9007a00709e7c,unpinned-uses,400,codecov/codecov-action@v7.1.1,High,High
+95e9007a00709e7c,unpinned-uses,417,actions/checkout@v7.0.1,High,High
+95e9007a00709e7c,unpinned-uses,422,actions/setup-node@v7.1.0,High,High
+96504baea89edf8c,cache-poisoning,14,uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020,Low,High
+96504baea89edf8c,cache-poisoning,29,uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020,Low,High
+96bfcbd88d42138a,unpinned-uses,12,googleapis/release-please-action@v4,High,High
+96bfcbd88d42138a,unpinned-uses,27,actions/checkout@v6,High,High
+9749d84def30fd39,unpinned-uses,14,googleapis/release-please-action@v3,High,High
+9749d84def30fd39,unpinned-uses,41,actions/checkout@v6,High,High
+9749d84def30fd39,unpinned-uses,43,actions/setup-node@v6,High,High
+9749d84def30fd39,unpinned-uses,53,actions/attest-sbom@v3,High,High
+9749d84def30fd39,unpinned-uses,69,actions/checkout@v6,High,High
+9749d84def30fd39,unpinned-uses,71,actions/setup-node@v6,High,High
+9749d84def30fd39,unpinned-uses,95,JamesIves/github-pages-deploy-action@releases/v3,High,High
+9763bca50f0342df,unpinned-uses,15,actions/checkout@v7,High,High
+9763bca50f0342df,unpinned-uses,23,actions/setup-node@v6,High,High
+9763bca50f0342df,unpinned-uses,35,actions/upload-artifact@v7,High,High
+9763bca50f0342df,unpinned-uses,39,actions/upload-pages-artifact@v5,High,High
+9763bca50f0342df,unpinned-uses,53,ncipollo/release-action@v1,High,High
+9763bca50f0342df,unpinned-uses,78,actions/deploy-pages@v5,High,High
+9c04e78cd8fcf863,unpinned-uses,54,actions/checkout@v6.0.3,High,High
+9c04e78cd8fcf863,unpinned-uses,72,actions/attest-build-provenance@v4.1.1,High,High
+9c04e78cd8fcf863,unpinned-uses,76,actions/upload-artifact@v7.0.1,High,High
+9c04e78cd8fcf863,unpinned-uses,82,actions/upload-artifact@v7.0.1,High,High
+9c04e78cd8fcf863,unpinned-uses,88,actions/upload-artifact@v7.0.1,High,High
+9c04e78cd8fcf863,unpinned-uses,96,relative-ci/agent-action@v3.2.3,High,High
+9c04e78cd8fcf863,unpinned-uses,125,actions/checkout@v6.0.3,High,High
+9c04e78cd8fcf863,unpinned-uses,139,actions/checkout@v6.0.3,High,High
+9c04e78cd8fcf863,unpinned-uses,140,pnpm/action-setup@v5.0.0,High,High
+9c04e78cd8fcf863,unpinned-uses,142,actions/setup-node@v6.4.0,High,High
+9c04e78cd8fcf863,unpinned-uses,158,actions/checkout@v6.0.3,High,High
+9c04e78cd8fcf863,unpinned-uses,183,actions/checkout@v6.0.3,High,High
+9c04e78cd8fcf863,unpinned-uses,217,actions/checkout@v6.0.3,High,High
+9c04e78cd8fcf863,unpinned-uses,230,actions/checkout@v6.0.3,High,High
+9c04e78cd8fcf863,unpinned-uses,232,actions/setup-go@v6.5.0,High,High
+9c04e78cd8fcf863,unpinned-uses,246,actions/checkout@v6.0.3,High,High
+9c04e78cd8fcf863,unpinned-uses,273,actions/checkout@v6.0.3,High,High
+9c04e78cd8fcf863,unpinned-uses,297,actions/checkout@v6.0.3,High,High
+9c04e78cd8fcf863,unpinned-uses,323,actions/checkout@v6.0.3,High,High
+9c04e78cd8fcf863,unpinned-uses,448,actions/checkout@v6.0.3,High,High
+9c04e78cd8fcf863,unpinned-uses,453,actions/setup-python@v6.3.0,High,High
+9c04e78cd8fcf863,unpinned-uses,468,actions/upload-artifact@v7.0.1,High,High
+9c04e78cd8fcf863,unpinned-uses,488,actions/download-artifact@v8.0.1,High,High
+9c04e78cd8fcf863,unpinned-uses,494,pypa/gh-action-pypi-publish@v1.14.3,High,High
+9c04e78cd8fcf863,unpinned-uses,512,actions/checkout@v6.0.3,High,High
+9c04e78cd8fcf863,unpinned-uses,517,actions/setup-python@v6.3.0,High,High
+9c04e78cd8fcf863,unpinned-uses,532,actions/upload-artifact@v7.0.1,High,High
+9c04e78cd8fcf863,unpinned-uses,552,actions/download-artifact@v8.0.1,High,High
+9c04e78cd8fcf863,unpinned-uses,558,pypa/gh-action-pypi-publish@v1.14.3,High,High
+9c04e78cd8fcf863,unpinned-uses,589,actions/checkout@v6.0.3,High,High
+9c2a39f0225f40a7,unpinned-uses,10,sxzz/workflows/.github/workflows/release.yml@v1,High,High
+9e731b2ca6df68ec,unpinned-uses,19,actions/checkout@v7,High,High
+9e731b2ca6df68ec,unpinned-uses,23,pnpm/setup@v2,High,High
+9e731b2ca6df68ec,unpinned-uses,30,changesets/action@v1,High,High
+9f16c8d4458c2d67,cache-poisoning,28,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+9f16c8d4458c2d67,cache-poisoning,68,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+a1200582640d8cb8,unpinned-uses,15,actions/checkout@v4,High,High
+a1200582640d8cb8,unpinned-uses,32,actions/checkout@v4,High,High
+a1200582640d8cb8,unpinned-uses,40,gradle/actions/setup-gradle@v5,High,High
+a1200582640d8cb8,unpinned-uses,44,actions/upload-artifact@v4,High,High
+a1200582640d8cb8,unpinned-uses,55,actions/checkout@v4,High,High
+a1200582640d8cb8,unpinned-uses,64,actions/download-artifact@v4,High,High
+a1200582640d8cb8,unpinned-uses,69,changesets/action@v1,High,High
+a1408dfd3ef10880,unpinned-uses,22,actions/checkout@v7,High,High
+a1408dfd3ef10880,unpinned-uses,23,actions/setup-node@v7,High,High
+a27955b305ad07bf,unpinned-uses,22,actions/checkout@v4,High,High
+a27955b305ad07bf,unpinned-uses,24,pnpm/action-setup@v4,High,High
+a27955b305ad07bf,unpinned-uses,26,actions/setup-node@v4,High,High
+a27955b305ad07bf,unpinned-uses,42,changesets/action@v1,High,High
+a316b7bd135891f1,unpinned-uses,16,actions/checkout@v7,High,High
+a316b7bd135891f1,unpinned-uses,17,pnpm/action-setup@v4,High,High
+a316b7bd135891f1,unpinned-uses,18,actions/setup-node@v6,High,High
+a316b7bd135891f1,cache-poisoning,18,uses: actions/setup-node@v6,Low,High
+a333193faf9b24bf,unpinned-uses,21,actions/checkout@v4,High,High
+a333193faf9b24bf,unpinned-uses,22,actions/setup-node@v4,High,High
+a3a90fd6ea89d90a,unpinned-uses,22,actions/checkout@v5,High,High
+a3a90fd6ea89d90a,unpinned-uses,23,actions/setup-node@v7,High,High
+a4d23d2b95c4509c,unpinned-uses,19,actions/checkout@v4,High,High
+a4d23d2b95c4509c,unpinned-uses,20,denoland/setup-deno@v2,High,High
+a4d23d2b95c4509c,unpinned-uses,40,actions/checkout@v4,High,High
+a4d23d2b95c4509c,unpinned-uses,41,actions/setup-node@v4,High,High
+a4d23d2b95c4509c,unpinned-uses,44,denoland/setup-deno@v2,High,High
+a4d23d2b95c4509c,unpinned-uses,66,actions/checkout@v4,High,High
+a4d23d2b95c4509c,unpinned-uses,67,denoland/setup-deno@v2,High,High
+a4d23d2b95c4509c,unpinned-uses,78,actions/checkout@v4,High,High
+a4d23d2b95c4509c,unpinned-uses,79,denoland/setup-deno@v2,High,High
+a4d23d2b95c4509c,unpinned-uses,100,actions/checkout@v4,High,High
+a4d23d2b95c4509c,unpinned-uses,101,denoland/setup-deno@v2,High,High
+a4d23d2b95c4509c,unpinned-uses,104,actions/setup-node@v4,High,High
+a4d23d2b95c4509c,cache-poisoning,41,uses: actions/setup-node@v4,Low,High
+a4d23d2b95c4509c,cache-poisoning,104,uses: actions/setup-node@v4,Low,High
+a4fdc48321c458f3,unpinned-uses,13,actions/checkout@v5,High,High
+a4fdc48321c458f3,unpinned-uses,19,biomejs/setup-biome@v2,High,High
+a522391cf29794de,unpinned-uses,75,actions/checkout@v4,High,High
+a522391cf29794de,unpinned-uses,80,pnpm/action-setup@v4,High,High
+a522391cf29794de,unpinned-uses,82,actions/setup-node@v4,High,High
+a52e5a90ba10c31b,unpinned-uses,66,actions/checkout@v7,High,High
+a52e5a90ba10c31b,unpinned-uses,82,actions/upload-artifact@v7,High,High
+a52e5a90ba10c31b,unpinned-uses,106,actions/checkout@v7,High,High
+a52e5a90ba10c31b,unpinned-uses,116,pnpm/action-setup@v6,High,High
+a52e5a90ba10c31b,unpinned-uses,117,actions/setup-node@v7,High,High
+a52e5a90ba10c31b,unpinned-uses,122,actions/download-artifact@v8,High,High
+a55424a42b286f7b,cache-poisoning,18,uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f,Low,High
+a61254fa39a5dd4b,unpinned-uses,13,kurkle/configs/.github/workflows/shared-ci.yml@v1,High,High
+a61254fa39a5dd4b,unpinned-uses,37,actions/checkout@v7,High,High
+a61254fa39a5dd4b,unpinned-uses,42,actions/setup-node@v7,High,High
+a61254fa39a5dd4b,unpinned-uses,65,actions/checkout@v7,High,High
+a61254fa39a5dd4b,unpinned-uses,68,actions/setup-node@v7,High,High
+a61254fa39a5dd4b,unpinned-uses,82,JamesIves/github-pages-deploy-action@v4,High,High
+a6b92281245ec6ed,unpinned-uses,24,actions/checkout@v4,High,High
+a6b92281245ec6ed,unpinned-uses,28,pnpm/action-setup@v4,High,High
+a6b92281245ec6ed,unpinned-uses,31,actions/setup-node@v4,High,High
+a6b92281245ec6ed,unpinned-uses,44,dtolnay/rust-toolchain@stable,High,High
+a6b92281245ec6ed,unpinned-uses,45,Swatinem/rust-cache@v2,High,High
+a6b92281245ec6ed,unpinned-uses,54,changesets/action@v1,High,High
+a6b92281245ec6ed,unpinned-uses,73,actions/checkout@v4,High,High
+a6b92281245ec6ed,unpinned-uses,76,actions/setup-node@v4,High,High
+a80439a0286d8a6d,unpinned-uses,22,actions/checkout@v4,High,High
+a80439a0286d8a6d,unpinned-uses,27,pnpm/action-setup@v3,High,High
+a80439a0286d8a6d,unpinned-uses,33,actions/setup-node@v4,High,High
+a80439a0286d8a6d,unpinned-uses,47,changesets/action@v1.5.3,High,High
+a89c26a79d662160,cache-poisoning,22,uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e,Low,High
+a8adf2b66eaf687e,unpinned-uses,29,googleapis/release-please-action@v5,High,High
+a8adf2b66eaf687e,unpinned-uses,43,actions/checkout@v7,High,High
+a8adf2b66eaf687e,unpinned-uses,46,actions/setup-node@v7,High,High
+a8d92093f3170050,unpinned-uses,36,actions/checkout@v4,High,High
+a8d92093f3170050,unpinned-uses,102,actions/checkout@v4,High,High
+a8d92093f3170050,unpinned-uses,110,actions/download-artifact@v4,High,High
+a8d92093f3170050,unpinned-uses,115,actions/download-artifact@v4,High,High
+a8d92093f3170050,unpinned-uses,120,actions/download-artifact@v4,High,High
+a8d92093f3170050,unpinned-uses,125,actions/download-artifact@v4,High,High
+a8d92093f3170050,unpinned-uses,130,actions/download-artifact@v4,High,High
+a8d92093f3170050,unpinned-uses,135,actions/download-artifact@v4,High,High
+a8d92093f3170050,unpinned-uses,140,actions/download-artifact@v4,High,High
+a8d92093f3170050,unpinned-uses,145,actions/download-artifact@v4,High,High
+a8d92093f3170050,unpinned-uses,187,actions/upload-artifact@v4.3.4,High,High
+a8ea35c0badab230,unpinned-uses,21,actions/checkout@v7,High,High
+a9189795e5554d4c,unpinned-uses,22,actions/checkout@v4,High,High
+a9189795e5554d4c,unpinned-uses,23,actions/setup-node@v4,High,High
+a9189795e5554d4c,unpinned-uses,38,actions/checkout@v4,High,High
+a9189795e5554d4c,unpinned-uses,39,actions/setup-node@v4,High,High
+a96fa1086788a89d,unpinned-uses,15,actions/checkout@v6.0.2,High,High
+a96fa1086788a89d,unpinned-uses,16,actions/setup-node@v6.4.0,High,High
+a96fa1086788a89d,unpinned-uses,26,actions/checkout@v6.0.2,High,High
+a96fa1086788a89d,unpinned-uses,27,actions/setup-node@v6.4.0,High,High
+a96fa1086788a89d,cache-poisoning,16,uses: actions/setup-node@v6.4.0,Low,High
+a9dc6f3e0360fd90,unpinned-uses,29,actions/checkout@v4,High,High
+a9dc6f3e0360fd90,unpinned-uses,34,pnpm/action-setup@v4,High,High
+a9dc6f3e0360fd90,unpinned-uses,37,actions/setup-node@v4,High,High
+a9dc6f3e0360fd90,unpinned-uses,48,changesets/action@v1,High,High
+a9eee913bb8e74db,unpinned-uses,14,actions/checkout@v6,High,High
+a9eee913bb8e74db,unpinned-uses,15,actions/setup-node@v4,High,High
+a9eee913bb8e74db,unpinned-uses,20,oven-sh/setup-bun@v2,High,High
+a9eee913bb8e74db,unpinned-uses,25,ArnaudBarre/github-release@v1,High,High
+aa1111894e5d02d5,unpinned-uses,12,actions/checkout@v7,High,High
+aa1111894e5d02d5,unpinned-uses,17,actions/setup-node@v7,High,High
+aa1111894e5d02d5,cache-poisoning,17,uses: actions/setup-node@v7,Low,High
+aaf2538f52d44a6a,unpinned-uses,33,actions/checkout@v7,High,High
+aaf2538f52d44a6a,unpinned-uses,56,actions/checkout@v7,High,High
+aaf2538f52d44a6a,unpinned-uses,126,slackapi/slack-github-action@v4.0.0,High,High
+aaf2538f52d44a6a,unpinned-uses,146,slackapi/slack-github-action@v4.0.0,High,High
+aafe113080dd963d,unpinned-uses,32,actions/checkout@v4,High,High
+aafe113080dd963d,unpinned-uses,47,actions/setup-node@v3,High,High
+aafe113080dd963d,unpinned-uses,53,pnpm/action-setup@v4,High,High
+aafe113080dd963d,unpinned-uses,56,actions/cache@v3,High,High
+ab0fa1a2813b29be,unpinned-uses,13,actions/setup-node@v5,High,High
+ab0fa1a2813b29be,unpinned-uses,18,actions/checkout@v4,High,High
+ab0fa1a2813b29be,cache-poisoning,13,uses: actions/setup-node@v5,Low,High
+ab37edda74fcca89,unpinned-uses,15,actions/checkout@v6,High,High
+ab37edda74fcca89,unpinned-uses,18,actions/setup-node@v6,High,High
+ab37edda74fcca89,cache-poisoning,18,uses: actions/setup-node@v6,Low,High
+ac59c01f3d89bbc1,cache-poisoning,26,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+ac59c01f3d89bbc1,cache-poisoning,64,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+acc7292c308b6eec,unpinned-uses,18,actions/checkout@v7,High,High
+acc7292c308b6eec,unpinned-uses,20,actions/setup-node@v7,High,High
+acc7292c308b6eec,cache-poisoning,20,uses: actions/setup-node@v7,Low,High
+ad2900cdebaa02be,unpinned-uses,25,actions/checkout@v6,High,High
+ad2900cdebaa02be,unpinned-uses,26,actions/setup-node@v6,High,High
+ad680899fa889dfb,unpinned-uses,21,actions/checkout@v4,High,High
+ad680899fa889dfb,unpinned-uses,24,actions/setup-node@v2,High,High
+ad680899fa889dfb,unpinned-uses,39,changesets/action@v1,High,High
+ad69e9b169cfbae6,unpinned-uses,17,actions/checkout@v7,High,High
+ad69e9b169cfbae6,unpinned-uses,20,actions/setup-node@v7,High,High
+ad69e9b169cfbae6,cache-poisoning,20,uses: actions/setup-node@v7,Low,High
+ae4a6ad4f5b45ca8,cache-poisoning,28,uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020,Low,High
+ae7055c2659470e2,unpinned-uses,27,actions/checkout@v7,High,High
+ae7055c2659470e2,unpinned-uses,30,pnpm/setup@v2,High,High
+ae7055c2659470e2,unpinned-uses,93,actions/upload-artifact@v6,High,High
+ae7055c2659470e2,cache-poisoning,30,uses: pnpm/setup@v2,Low,High
+af03aab5aaa40c5b,unpinned-uses,10,sxzz/workflows/.github/workflows/release.yml@main,High,High
+af03aab5aaa40c5b,unpinned-uses,19,sxzz/workflows/.github/workflows/release-jsr.yml@main,High,High
+af1bb94cebbd380e,unpinned-uses,24,actions/checkout@v5,High,High
+af1bb94cebbd380e,unpinned-uses,26,actions/setup-node@v5,High,High
+af9b4b5ec73bec41,unpinned-uses,17,actions/checkout@v6,High,High
+af9b4b5ec73bec41,unpinned-uses,18,oven-sh/setup-bun@v2,High,High
+af9b4b5ec73bec41,unpinned-uses,21,actions/setup-node@v6,High,High
+af9b4b5ec73bec41,unpinned-uses,34,actions/checkout@v6,High,High
+af9b4b5ec73bec41,unpinned-uses,35,oven-sh/setup-bun@v2,High,High
+af9b4b5ec73bec41,unpinned-uses,38,actions/setup-node@v6,High,High
+af9b4b5ec73bec41,unpinned-uses,60,actions/checkout@v6,High,High
+af9b4b5ec73bec41,unpinned-uses,61,oven-sh/setup-bun@v2,High,High
+af9b4b5ec73bec41,unpinned-uses,64,actions/setup-node@v6,High,High
+af9b4b5ec73bec41,unpinned-uses,128,actions/checkout@v6,High,High
+af9b4b5ec73bec41,unpinned-uses,129,oven-sh/setup-bun@v2,High,High
+af9b4b5ec73bec41,unpinned-uses,132,actions/setup-node@v6,High,High
+af9b4b5ec73bec41,unpinned-uses,167,actions/checkout@v6,High,High
+af9b4b5ec73bec41,unpinned-uses,168,oven-sh/setup-bun@v2,High,High
+af9b4b5ec73bec41,unpinned-uses,171,actions/setup-node@v6,High,High
+af9b4b5ec73bec41,cache-poisoning,18,uses: oven-sh/setup-bun@v2,Low,High
+af9b4b5ec73bec41,cache-poisoning,21,uses: actions/setup-node@v6,Low,High
+af9b4b5ec73bec41,cache-poisoning,35,uses: oven-sh/setup-bun@v2,Low,High
+af9b4b5ec73bec41,cache-poisoning,38,uses: actions/setup-node@v6,Low,High
+af9b4b5ec73bec41,cache-poisoning,61,uses: oven-sh/setup-bun@v2,Low,High
+af9b4b5ec73bec41,cache-poisoning,64,uses: actions/setup-node@v6,Low,High
+af9b4b5ec73bec41,cache-poisoning,129,uses: oven-sh/setup-bun@v2,Low,High
+af9b4b5ec73bec41,cache-poisoning,132,uses: actions/setup-node@v6,Low,High
+af9b4b5ec73bec41,cache-poisoning,168,uses: oven-sh/setup-bun@v2,Low,High
+af9b4b5ec73bec41,cache-poisoning,171,uses: actions/setup-node@v6,Low,High
+b01d404cf1f5abce,unpinned-uses,17,actions/checkout@v4,High,High
+b01d404cf1f5abce,unpinned-uses,20,actions/setup-node@v4,High,High
+b025a9e9c82fb64b,unpinned-uses,20,the-guild-org/shared-config/.github/workflows/release-snapshot.yml@v1,High,High
+b025a9e9c82fb64b,unpinned-uses,30,the-guild-org/shared-config/.github/workflows/release-stable.yml@v1,High,High
+b032a1f7508b0769,unpinned-uses,23,actions/checkout@v4,High,High
+b032a1f7508b0769,unpinned-uses,27,changesets/action@v1,High,High
+b032b07b4eddbf47,unpinned-uses,25,actions/setup-node@v6,High,High
+b03d3b101a98613a,unpinned-uses,19,medikoo/github-actions-workflows/.github/workflows/publish.yml@main,High,High
+b072b6dce75607d4,unpinned-uses,21,actions/setup-node@v6,High,High
+b072b6dce75607d4,unpinned-uses,30,actions/upload-artifact@v7,High,High
+b072b6dce75607d4,unpinned-uses,35,actions/upload-artifact@v7,High,High
+b072b6dce75607d4,unpinned-uses,40,actions/upload-artifact@v7,High,High
+b072b6dce75607d4,unpinned-uses,59,actions/setup-node@v6,High,High
+b072b6dce75607d4,unpinned-uses,133,actions/setup-node@v6,High,High
+b072b6dce75607d4,unpinned-uses,154,actions/upload-artifact@v7,High,High
+b072b6dce75607d4,unpinned-uses,173,actions/setup-node@v6,High,High
+b09547765db593a4,unpinned-uses,23,actions/checkout@v4,High,High
+b09547765db593a4,unpinned-uses,26,pnpm/action-setup@v4,High,High
+b09547765db593a4,unpinned-uses,30,actions/setup-node@v4,High,High
+b09547765db593a4,unpinned-uses,59,actions/upload-artifact@v4,High,High
+b09547765db593a4,unpinned-uses,77,actions/download-artifact@v4,High,High
+b09547765db593a4,unpinned-uses,83,actions/setup-node@v4,High,High
+b09547765db593a4,cache-poisoning,30,uses: actions/setup-node@v4,Low,High
+b09547765db593a4,cache-poisoning,83,uses: actions/setup-node@v4,Low,High
+b0e1d7ad8ce2e10c,cache-poisoning,19,uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020,Low,High
+b0e1d7ad8ce2e10c,cache-poisoning,36,uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020,Low,High
+b0e27ee40a7a4d33,unpinned-uses,28,actions/checkout@v4,High,High
+b0e27ee40a7a4d33,unpinned-uses,31,actions/setup-node@v4,High,High
+b0e27ee40a7a4d33,unpinned-uses,36,bahmutov/npm-install@v1,High,High
+b0e27ee40a7a4d33,unpinned-uses,46,codecov/codecov-action@v4,High,High
+b0e27ee40a7a4d33,unpinned-uses,65,actions/checkout@v4,High,High
+b0e27ee40a7a4d33,unpinned-uses,68,actions/setup-node@v4,High,High
+b0e27ee40a7a4d33,unpinned-uses,73,bahmutov/npm-install@v1,High,High
+b0e27ee40a7a4d33,unpinned-uses,81,cycjimmy/semantic-release-action@v5,High,High
+b227d67657c08606,unpinned-uses,38,actions/checkout@v3,High,High
+b227d67657c08606,unpinned-uses,44,actions/setup-node@v3,High,High
+b227d67657c08606,unpinned-uses,61,actions/github-script@v6,High,High
+b227d67657c08606,unpinned-uses,92,actions/github-script@v6,High,High
+b227d67657c08606,unpinned-uses,125,LouisBrunner/checks-action@v1.6.0,High,High
+b227d67657c08606,unpinned-uses,148,actions/checkout@v3,High,High
+b227d67657c08606,unpinned-uses,157,actions/setup-node@v3,High,High
+b227d67657c08606,unpinned-uses,183,actions/github-script@v6,High,High
+b227d67657c08606,unpinned-uses,216,LouisBrunner/checks-action@v1.6.0,High,High
+b227d67657c08606,unpinned-uses,226,LouisBrunner/checks-action@v1.6.0,High,High
+b227d67657c08606,unpinned-uses,264,LouisBrunner/checks-action@v1.6.0,High,High
+b227d67657c08606,unpinned-uses,281,actions/github-script@v6,High,High
+b227d67657c08606,unpinned-uses,326,actions/checkout@v3,High,High
+b227d67657c08606,unpinned-uses,330,actions/setup-node@v3,High,High
+b227d67657c08606,unpinned-uses,363,actions/github-script@v6,High,High
+b2645494527d0755,unpinned-uses,43,actions/checkout@v4,High,High
+b2645494527d0755,unpinned-uses,50,actions/setup-node@v6,High,High
+b2f64a31ee356ae9,unpinned-uses,20,actions/checkout@v6,High,High
+b2f64a31ee356ae9,unpinned-uses,26,pnpm/action-setup@v6,High,High
+b2f64a31ee356ae9,unpinned-uses,31,actions/setup-node@v6,High,High
+b2f64a31ee356ae9,unpinned-uses,48,changesets/action@v1,High,High
+b345a27fda534a57,unpinned-uses,22,actions/checkout@v4,High,High
+b345a27fda534a57,unpinned-uses,28,actions/setup-node@v4,High,High
+b345a27fda534a57,unpinned-uses,43,changesets/action@v1,High,High
+b3a589a87ea50811,unpinned-uses,10,Datadog/action-prebuildify/.github/workflows/build.yml@main,High,High
+b3a589a87ea50811,unpinned-uses,31,actions/checkout@v7,High,High
+b3a589a87ea50811,unpinned-uses,32,actions/download-artifact@v7,High,High
+b3a589a87ea50811,unpinned-uses,36,actions/setup-node@v6,High,High
+b4a018e05f17e05f,unpinned-uses,15,actions/checkout@v5,High,High
+b4a018e05f17e05f,unpinned-uses,16,pnpm/action-setup@v4,High,High
+b4a018e05f17e05f,unpinned-uses,19,actions/setup-node@v4,High,High
+b4d0c9841fb8a69f,unpinned-uses,18,actions/checkout@v7,High,High
+b4d0c9841fb8a69f,unpinned-uses,22,voidzero-dev/setup-vp@v1,High,High
+b53e2b1850ddb2fc,unpinned-uses,15,actions/checkout@v6,High,High
+b53e2b1850ddb2fc,unpinned-uses,16,oven-sh/setup-bun@v2,High,High
+b53e2b1850ddb2fc,unpinned-uses,18,actions/setup-node@v6,High,High
+b53e2b1850ddb2fc,cache-poisoning,16,uses: oven-sh/setup-bun@v2,Low,High
+b53e2b1850ddb2fc,cache-poisoning,18,uses: actions/setup-node@v6,Low,High
+b6d4427aa2990a4e,unpinned-uses,16,googleapis/release-please-action@v5,High,High
+b6d4427aa2990a4e,unpinned-uses,21,actions/checkout@v7,High,High
+b6d4427aa2990a4e,unpinned-uses,25,actions/setup-node@v7,High,High
+b7418cca1206e361,unpinned-uses,20,actions/checkout@v6,High,High
+b7418cca1206e361,unpinned-uses,26,actions/setup-node@v6,High,High
+b7418cca1206e361,cache-poisoning,26,uses: actions/setup-node@v6,Low,High
+b75f28b85b2097d7,unpinned-uses,24,actions/checkout@v3,High,High
+b75f28b85b2097d7,unpinned-uses,37,changesets/action@v1,High,High
+b805ca34d1d87909,cache-poisoning,354,uses: jdx/mise-action@146a28175021df8ca24f8ee1828cc2a60f980bd5,Low,High
+b805ca34d1d87909,cache-poisoning,397,uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444,Low,High
+b805ca34d1d87909,cache-poisoning,660,uses: jdx/mise-action@146a28175021df8ca24f8ee1828cc2a60f980bd5,Low,High
+ba0053a45ee9ff55,unpinned-uses,33,actions/checkout@v4,High,High
+ba0053a45ee9ff55,unpinned-uses,39,actions/setup-node@v4,High,High
+ba0053a45ee9ff55,unpinned-uses,57,actions/github-script@v7,High,High
+ba0053a45ee9ff55,unpinned-uses,66,peter-evans/find-comment@v2,High,High
+ba0053a45ee9ff55,unpinned-uses,76,peter-evans/create-or-update-comment@v3,High,High
+ba0053a45ee9ff55,unpinned-uses,83,peter-evans/create-or-update-comment@v3,High,High
+ba0053a45ee9ff55,unpinned-uses,110,actions/checkout@v4,High,High
+ba0053a45ee9ff55,unpinned-uses,119,actions/setup-node@v4,High,High
+ba0053a45ee9ff55,unpinned-uses,136,peter-evans/create-or-update-comment@v3,High,High
+ba0053a45ee9ff55,unpinned-uses,162,LouisBrunner/checks-action@v1.6.0,High,High
+ba0053a45ee9ff55,unpinned-uses,199,LouisBrunner/checks-action@v1.6.0,High,High
+ba0053a45ee9ff55,unpinned-uses,218,actions/github-script@v7,High,High
+ba0053a45ee9ff55,unpinned-uses,236,peter-evans/create-or-update-comment@v3,High,High
+ba0053a45ee9ff55,unpinned-uses,274,peter-evans/find-comment@v2,High,High
+ba0053a45ee9ff55,unpinned-uses,283,actions/github-script@v7,High,High
+ba0053a45ee9ff55,unpinned-uses,303,peter-evans/create-or-update-comment@v3,High,High
+ba9f4cbda00e9683,unpinned-uses,32,actions/checkout@v7,High,High
+ba9f4cbda00e9683,unpinned-uses,35,actions/setup-node@v7,High,High
+ba9f4cbda00e9683,unpinned-uses,92,actions/checkout@v7,High,High
+ba9f4cbda00e9683,unpinned-uses,95,actions/setup-node@v7,High,High
+ba9f4cbda00e9683,unpinned-uses,119,codecov/codecov-action@v7,High,High
+ba9f4cbda00e9683,unpinned-uses,130,actions/checkout@v7,High,High
+ba9f4cbda00e9683,unpinned-uses,133,actions/setup-node@v7,High,High
+ba9f4cbda00e9683,unpinned-uses,148,cycjimmy/semantic-release-action@v6,High,High
+bac35de01b547849,unpinned-uses,14,actions/checkout@v5,High,High
+bac35de01b547849,unpinned-uses,15,actions/setup-node@v5,High,High
+bac35de01b547849,unpinned-uses,27,actions/checkout@v5,High,High
+bac35de01b547849,unpinned-uses,28,actions/setup-node@v5,High,High
+bac35de01b547849,unpinned-uses,41,actions/checkout@v5,High,High
+bac35de01b547849,unpinned-uses,42,actions/setup-node@v5,High,High
+bac35de01b547849,cache-poisoning,15,uses: actions/setup-node@v5,Low,High
+bac35de01b547849,cache-poisoning,28,uses: actions/setup-node@v5,Low,High
+bac35de01b547849,cache-poisoning,42,uses: actions/setup-node@v5,Low,High
+bcbc671c69bb78b9,unpinned-uses,29,googleapis/release-please-action@v5,High,High
+bcbc671c69bb78b9,unpinned-uses,36,actions/checkout@v7,High,High
+bcbc671c69bb78b9,unpinned-uses,38,actions/setup-node@v7,High,High
+bcbc671c69bb78b9,cache-poisoning,38,uses: actions/setup-node@v7,Low,High
+bd94ad7d844dbbc4,unpinned-uses,20,actions/checkout@v4,High,High
+bd94ad7d844dbbc4,unpinned-uses,23,actions/cache@v4,High,High
+bd94ad7d844dbbc4,unpinned-uses,33,actions/setup-node@v4,High,High
+bd94ad7d844dbbc4,cache-poisoning,23,uses: actions/cache@v4,Low,High
+bd94ad7d844dbbc4,cache-poisoning,33,uses: actions/setup-node@v4,Low,High
+bdaec4112cb3e86e,unpinned-uses,27,actions/checkout@v6,High,High
+bdaec4112cb3e86e,unpinned-uses,47,actions/checkout@v6,High,High
+bdaec4112cb3e86e,unpinned-uses,85,actions/checkout@v6,High,High
+bdaec4112cb3e86e,unpinned-uses,89,actions/setup-node@v6,High,High
+bdaec4112cb3e86e,unpinned-uses,125,actions/upload-artifact@v7,High,High
+bdaec4112cb3e86e,unpinned-uses,145,actions/checkout@v6,High,High
+bdaec4112cb3e86e,unpinned-uses,151,babel/actions/ref-matches-branch@v2,High,High
+bdaec4112cb3e86e,unpinned-uses,161,babel/actions/get-release-tags@v2,High,High
+bdaec4112cb3e86e,unpinned-uses,167,babel/actions/generate-lerna-changelog@v2,High,High
+bdaec4112cb3e86e,unpinned-uses,176,babel/actions/publish-github-release@v2,High,High
+bdaec4112cb3e86e,unpinned-uses,198,actions/checkout@v6,High,High
+bdaec4112cb3e86e,unpinned-uses,212,babel/actions/update-changelog@v2,High,High
+bdaec4112cb3e86e,unpinned-uses,243,actions/checkout@v6,High,High
+bdaec4112cb3e86e,unpinned-uses,249,actions/download-artifact@v8,High,High
+bdaec4112cb3e86e,unpinned-uses,270,babel/actions/create-pull-request@v2,High,High
+bdaec4112cb3e86e,cache-poisoning,89,uses: actions/setup-node@v6,Low,High
+bde595f5ba927efd,unpinned-uses,7,cto-af/workflows/.github/workflows/publish.yml@main,High,High
+be8f1551818acb1c,unpinned-uses,13,actions/checkout@v7,High,High
+be8f1551818acb1c,unpinned-uses,17,actions/setup-node@v7,High,High
+be9f7393b2f072ba,unpinned-uses,21,actions/checkout@v3,High,High
+be9f7393b2f072ba,unpinned-uses,25,actions/setup-node@v3,High,High
+bea57df889f216b6,unpinned-uses,20,actions/checkout@v4,High,High
+bea57df889f216b6,unpinned-uses,23,salesforcecli/github-workflows/.github/actions/getPreReleaseTag@main,High,High
+bea57df889f216b6,unpinned-uses,29,salesforcecli/github-workflows/.github/workflows/npmPublish.yml@main,High,High
+beeb82b91a60c09f,unpinned-uses,32,actions/checkout@v6,High,High
+beeb82b91a60c09f,unpinned-uses,45,actions/setup-node@v6,High,High
+beeb82b91a60c09f,unpinned-uses,77,actions/upload-artifact@v7,High,High
+beeb82b91a60c09f,unpinned-uses,97,actions/setup-node@v6,High,High
+beeb82b91a60c09f,unpinned-uses,103,actions/download-artifact@v8,High,High
+beeb82b91a60c09f,unpinned-uses,127,actions/setup-node@v6,High,High
+beeb82b91a60c09f,unpinned-uses,133,actions/download-artifact@v8,High,High
+beeb82b91a60c09f,unpinned-uses,146,actions/checkout@v6,High,High
+beeb82b91a60c09f,unpinned-uses,182,actions/setup-java@v5,High,High
+beeb82b91a60c09f,unpinned-uses,186,actions/setup-node@v6,High,High
+beeb82b91a60c09f,unpinned-uses,192,actions/download-artifact@v8,High,High
+beeb82b91a60c09f,unpinned-uses,205,actions/checkout@v6,High,High
+beeb82b91a60c09f,unpinned-uses,244,actions/setup-node@v6,High,High
+beeb82b91a60c09f,unpinned-uses,248,actions/setup-python@v6,High,High
+beeb82b91a60c09f,unpinned-uses,253,actions/download-artifact@v8,High,High
+beeb82b91a60c09f,unpinned-uses,266,actions/checkout@v6,High,High
+beeb82b91a60c09f,unpinned-uses,300,actions/setup-node@v6,High,High
+beeb82b91a60c09f,unpinned-uses,304,actions/setup-dotnet@v5,High,High
+beeb82b91a60c09f,unpinned-uses,310,actions/download-artifact@v8,High,High
+beeb82b91a60c09f,unpinned-uses,323,actions/checkout@v6,High,High
+beeb82b91a60c09f,unpinned-uses,357,actions/setup-node@v6,High,High
+beeb82b91a60c09f,unpinned-uses,361,actions/setup-go@v6,High,High
+beeb82b91a60c09f,unpinned-uses,367,actions/download-artifact@v8,High,High
+beeb82b91a60c09f,unpinned-uses,380,actions/checkout@v6,High,High
+bfb70878e0e87df0,unpinned-uses,30,actions/checkout@v6,High,High
+bfb70878e0e87df0,unpinned-uses,56,actions/checkout@v6,High,High
+bfb70878e0e87df0,unpinned-uses,62,pnpm/action-setup@v5,High,High
+bfb70878e0e87df0,unpinned-uses,65,actions/setup-node@v6,High,High
+bfb70878e0e87df0,unpinned-uses,88,actions/checkout@v6,High,High
+bfb70878e0e87df0,unpinned-uses,91,pnpm/action-setup@v6,High,High
+bfb70878e0e87df0,unpinned-uses,94,actions/setup-node@v6,High,High
+c1de0d601da3b130,unpinned-uses,28,actions/checkout@v6,High,High
+c1de0d601da3b130,unpinned-uses,32,actions/setup-node@v6,High,High
+c1de0d601da3b130,cache-poisoning,32,uses: actions/setup-node@v6,Low,High
+c21b231eaa8b2164,unpinned-uses,47,actions/checkout@v7,High,High
+c21b231eaa8b2164,unpinned-uses,50,actions/setup-node@v7,High,High
+c21b231eaa8b2164,unpinned-uses,74,actions/checkout@v7,High,High
+c21b231eaa8b2164,unpinned-uses,92,actions/checkout@v7,High,High
+c21b231eaa8b2164,unpinned-uses,116,actions/upload-artifact@v7,High,High
+c21b231eaa8b2164,unpinned-uses,132,JamesIves/github-pages-deploy-action@v4,High,High
+c21b231eaa8b2164,unpinned-uses,143,actions/checkout@v7,High,High
+c21b231eaa8b2164,unpinned-uses,147,actions/setup-node@v7,High,High
+c21b231eaa8b2164,unpinned-uses,171,actions/checkout@v7,High,High
+c21b231eaa8b2164,unpinned-uses,183,actions/upload-artifact@v7,High,High
+c21b231eaa8b2164,unpinned-uses,198,JamesIves/github-pages-deploy-action@v4,High,High
+c22862bca90e1ef7,unpinned-uses,15,actions/checkout@v5,High,High
+c22862bca90e1ef7,unpinned-uses,16,actions/setup-node@v6,High,High
+c22862bca90e1ef7,cache-poisoning,16,uses: actions/setup-node@v6,Low,High
+c23b9d80fd605841,unpinned-uses,21,actions/checkout@v4,High,High
+c23b9d80fd605841,unpinned-uses,25,pnpm/action-setup@v4,High,High
+c23b9d80fd605841,unpinned-uses,27,actions/setup-node@v4,High,High
+c23b9d80fd605841,unpinned-uses,37,changesets/action@v1,High,High
+c3a08c98287bfe11,cache-poisoning,24,uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e,Low,High
+c3a08c98287bfe11,cache-poisoning,28,uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6,Low,High
+c3a08c98287bfe11,cache-poisoning,35,uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e,Low,High
+c3a08c98287bfe11,cache-poisoning,73,uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e,Low,High
+c3a08c98287bfe11,cache-poisoning,77,uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6,Low,High
+c3a08c98287bfe11,cache-poisoning,84,uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e,Low,High
+c48065bef7a0ffdb,cache-poisoning,28,uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020,Low,High
+c72b3504dd6cbbdb,unpinned-uses,21,googleapis/release-please-action@v4,High,High
+c72b3504dd6cbbdb,unpinned-uses,35,actions/checkout@v4,High,High
+c72b3504dd6cbbdb,unpinned-uses,38,actions/setup-node@v4,High,High
+c7e039a52eafd0a8,unpinned-uses,22,actions/checkout@v7,High,High
+c7e039a52eafd0a8,unpinned-uses,23,actions/setup-node@v7,High,High
+c7f21db848e57b47,unpinned-uses,31,actions/checkout@v5,High,High
+c7f21db848e57b47,unpinned-uses,37,actions/setup-node@v5,High,High
+c7f21db848e57b47,unpinned-uses,58,actions/upload-artifact@v4,High,High
+c7f21db848e57b47,unpinned-uses,73,actions/setup-node@v5,High,High
+c7f21db848e57b47,unpinned-uses,78,actions/download-artifact@v4,High,High
+c858d8506cda8036,unpinned-uses,46,changesets/action@v1,High,High
+c8da5f64e4b5d044,unpinned-uses,34,actions/checkout@v3,High,High
+c8da5f64e4b5d044,unpinned-uses,40,actions/setup-node@v3,High,High
+c8da5f64e4b5d044,unpinned-uses,45,bahmutov/npm-install@v1,High,High
+c8da5f64e4b5d044,unpinned-uses,57,codecov/codecov-action@v4,High,High
+c8da5f64e4b5d044,unpinned-uses,77,actions/checkout@v3,High,High
+c8da5f64e4b5d044,unpinned-uses,80,actions/setup-node@v3,High,High
+c8da5f64e4b5d044,unpinned-uses,85,bahmutov/npm-install@v1,High,High
+c8da5f64e4b5d044,unpinned-uses,93,cycjimmy/semantic-release-action@v5,High,High
+ca3da9e83a5faf60,unpinned-uses,7,actions/checkout@v5,High,High
+ca3da9e83a5faf60,unpinned-uses,8,actions/setup-node@v5,High,High
+ca3da9e83a5faf60,unpinned-uses,12,coverallsapp/github-action@v2,High,High
+ca3da9e83a5faf60,unpinned-uses,19,litejs/.github/.github/workflows/release.yml@main,High,High
+cb38c878b4a28876,unpinned-uses,19,actions/checkout@v5,High,High
+cb38c878b4a28876,unpinned-uses,50,actions/setup-node@v6,High,High
+cb6a84e9e2aaafc7,unpinned-uses,15,googleapis/release-please-action@v4,High,High
+cb6a84e9e2aaafc7,unpinned-uses,21,actions/checkout@v4,High,High
+cb6a84e9e2aaafc7,unpinned-uses,23,actions/setup-node@v4,High,High
+cb6a84e9e2aaafc7,cache-poisoning,23,uses: actions/setup-node@v4,Low,High
+cbdfc4971e9442db,unpinned-uses,28,actions/checkout@v7,High,High
+cc3831153cbfdc47,unpinned-uses,30,actions/checkout@v6,High,High
+cc3831153cbfdc47,unpinned-uses,35,pnpm/action-setup@v6,High,High
+cc3831153cbfdc47,unpinned-uses,38,actions/setup-node@v6,High,High
+cc3831153cbfdc47,unpinned-uses,55,changesets/action@v1,High,High
+ccf17926c2fc7c95,cache-poisoning,57,uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e,Low,High
+cd31f8b32dbed2a1,unpinned-uses,24,actions/checkout@v7,High,High
+cd31f8b32dbed2a1,unpinned-uses,25,actions/setup-node@v7,High,High
+cd31f8b32dbed2a1,cache-poisoning,25,uses: actions/setup-node@v7,Low,High
+cdef786cab7e32c8,unpinned-uses,21,actions/checkout@v7,High,High
+cdef786cab7e32c8,unpinned-uses,22,actions/setup-node@v6,High,High
+ce4cda44ce66b180,unpinned-uses,70,actions/checkout@v4.4.0,High,High
+ce4cda44ce66b180,unpinned-uses,101,dawidd6/action-download-artifact@v21,High,High
+ce4cda44ce66b180,unpinned-uses,119,changesets/action@v1.8.0,High,High
+ce4cda44ce66b180,unpinned-uses,133,actions/github-script@v7.1.0,High,High
+ce4cda44ce66b180,unpinned-uses,181,actions/github-script@v7.1.0,High,High
+ce4cda44ce66b180,unpinned-uses,279,slackapi/slack-github-action@v1.27.1,High,High
+ce4cda44ce66b180,unpinned-uses,322,slackapi/slack-github-action@v1.27.1,High,High
+ce4cda44ce66b180,unpinned-uses,331,slackapi/slack-github-action@v1.27.1,High,High
+ce4cda44ce66b180,unpinned-uses,359,actions/checkout@v4.4.0,High,High
+ce4cda44ce66b180,unpinned-uses,396,actions/github-script@v7.1.0,High,High
+ce4cda44ce66b180,unpinned-uses,431,slackapi/slack-github-action@v1.27.1,High,High
+ce4cda44ce66b180,unpinned-uses,462,actions/github-script@v7.1.0,High,High
+ce4cda44ce66b180,unpinned-uses,483,actions/github-script@v7.1.0,High,High
+ce4cda44ce66b180,unpinned-uses,495,actions/github-script@v7.1.0,High,High
+ce4cda44ce66b180,unpinned-uses,545,peter-evans/create-or-update-comment@v3.1.0,High,High
+ce4cda44ce66b180,unpinned-uses,563,actions/github-script@v7.1.0,High,High
+ce4cda44ce66b180,unpinned-uses,578,actions/checkout@v4.4.0,High,High
+ce4cda44ce66b180,unpinned-uses,616,actions/github-script@v7.1.0,High,High
+ce4cda44ce66b180,unpinned-uses,645,peter-evans/create-or-update-comment@v3.1.0,High,High
+ce4cda44ce66b180,unpinned-uses,652,actions/github-script@v7.1.0,High,High
+ce4cda44ce66b180,unpinned-uses,683,peter-evans/create-or-update-comment@v3.1.0,High,High
+ce4cda44ce66b180,unpinned-uses,712,actions/checkout@v4.4.0,High,High
+cf06ee7007499fd4,unpinned-uses,22,actions/setup-node@v6,High,High
+d028015b2f09403e,cache-poisoning,18,uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f,Low,High
+d10fce05a4ab58e0,unpinned-uses,22,actions/checkout@v6,High,High
+d10fce05a4ab58e0,unpinned-uses,25,bazel-contrib/setup-bazel@0.18.0,High,High
+d10fce05a4ab58e0,unpinned-uses,32,pnpm/action-setup@v5,High,High
+d10fce05a4ab58e0,unpinned-uses,37,actions/setup-node@v6,High,High
+d1d93e90f43d7887,unpinned-uses,78,actions/checkout@v7,High,High
+d1d93e90f43d7887,unpinned-uses,92,actions/setup-node@v7,High,High
+d1e9100dec3f5d90,unpinned-uses,20,actions/checkout@v7,High,High
+d1e9100dec3f5d90,unpinned-uses,21,actions/setup-node@v7,High,High
+d1e9100dec3f5d90,cache-poisoning,21,uses: actions/setup-node@v7,Low,High
+d3102075bec08719,unpinned-uses,22,actions/checkout@v4,High,High
+d3102075bec08719,unpinned-uses,24,pnpm/action-setup@v4,High,High
+d3102075bec08719,unpinned-uses,29,actions/setup-node@v4,High,High
+d3102075bec08719,unpinned-uses,56,actions/checkout@v4,High,High
+d3102075bec08719,unpinned-uses,70,actions/checkout@v4,High,High
+d3102075bec08719,unpinned-uses,72,pnpm/action-setup@v4,High,High
+d3102075bec08719,unpinned-uses,77,actions/setup-node@v4,High,High
+d3102075bec08719,unpinned-uses,104,actions/checkout@v4,High,High
+d3102075bec08719,cache-poisoning,29,uses: actions/setup-node@v4,Low,High
+d3102075bec08719,cache-poisoning,77,uses: actions/setup-node@v4,Low,High
+d33b0268f4cb5608,unpinned-uses,14,googleapis/release-please-action@v4,High,High
+d33b0268f4cb5608,unpinned-uses,19,actions/checkout@v4,High,High
+d33b0268f4cb5608,unpinned-uses,22,actions/setup-node@v4,High,High
+d33b0268f4cb5608,cache-poisoning,22,uses: actions/setup-node@v4,Low,High
+d3d4c7f9d853935c,unpinned-uses,16,actions/checkout@v7.0.1,High,High
+d3d4c7f9d853935c,unpinned-uses,19,actions/setup-node@v7.1.0,High,High
+d3d4c7f9d853935c,cache-poisoning,19,uses: actions/setup-node@v7.1.0,Low,High
+d413373d1651304a,cache-poisoning,23,uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e,Low,High
+d45fd55f4c111f28,unpinned-uses,16,actions/checkout@v7,High,High
+d45fd55f4c111f28,unpinned-uses,18,actions/setup-node@v7,High,High
+d45fd55f4c111f28,cache-poisoning,18,uses: actions/setup-node@v7,Low,High
+d4e8cfbb54dab160,unpinned-uses,22,actions/checkout@v4,High,High
+d4e8cfbb54dab160,unpinned-uses,25,actions/setup-node@v4,High,High
+d4e8cfbb54dab160,cache-poisoning,25,uses: actions/setup-node@v4,Low,High
+d512a6e4f24d6f91,unpinned-uses,16,actions/checkout@v4,High,High
+d512a6e4f24d6f91,unpinned-uses,19,actions/setup-node@v4,High,High
+d512a6e4f24d6f91,cache-poisoning,19,uses: actions/setup-node@v4,Low,High
+d6099fc5ae58f603,unpinned-uses,21,actions/checkout@v4,High,High
+d6099fc5ae58f603,unpinned-uses,29,changesets/action@v1,High,High
+d6bc14d8df5a4d56,cache-poisoning,36,uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020,Low,High
+d6ed1c323b732962,unpinned-uses,33,actions/checkout@v7,High,High
+d6ed1c323b732962,unpinned-uses,36,actions/setup-node@v7,High,High
+d6ed1c323b732962,unpinned-uses,41,Brooooooklyn/script-jail@v0.2.11,High,High
+d6ed1c323b732962,unpinned-uses,50,actions/upload-artifact@v7,High,High
+d6ed1c323b732962,unpinned-uses,63,actions/checkout@v7,High,High
+d6ed1c323b732962,unpinned-uses,66,actions/setup-node@v7,High,High
+d6ed1c323b732962,unpinned-uses,72,dtolnay/rust-toolchain@stable,High,High
+d6ed1c323b732962,unpinned-uses,173,actions/checkout@v7,High,High
+d6ed1c323b732962,unpinned-uses,175,actions/setup-node@v7,High,High
+d6ed1c323b732962,unpinned-uses,181,dtolnay/rust-toolchain@stable,High,High
+d6ed1c323b732962,unpinned-uses,186,actions/cache@v6,High,High
+d6ed1c323b732962,unpinned-uses,199,mlugg/setup-zig@v2,High,High
+d6ed1c323b732962,unpinned-uses,204,taiki-e/install-action@v2,High,High
+d6ed1c323b732962,unpinned-uses,217,actions/setup-node@v7,High,High
+d6ed1c323b732962,unpinned-uses,227,actions/upload-artifact@v7,High,High
+d6ed1c323b732962,unpinned-uses,239,actions/checkout@v7,High,High
+d6ed1c323b732962,unpinned-uses,242,cross-platform-actions/action@v1.7.0,High,High
+d6ed1c323b732962,unpinned-uses,277,actions/upload-artifact@v7,High,High
+d6ed1c323b732962,unpinned-uses,308,actions/checkout@v7,High,High
+d6ed1c323b732962,unpinned-uses,310,actions/setup-node@v7,High,High
+d6ed1c323b732962,unpinned-uses,322,actions/download-artifact@v8,High,High
+d6ed1c323b732962,unpinned-uses,360,actions/checkout@v7,High,High
+d6ed1c323b732962,unpinned-uses,362,actions/setup-node@v7,High,High
+d6ed1c323b732962,unpinned-uses,395,actions/download-artifact@v8,High,High
+d6ed1c323b732962,unpinned-uses,407,docker/setup-qemu-action@v4,High,High
+d6ed1c323b732962,unpinned-uses,413,addnab/docker-run-action@v3,High,High
+d6ed1c323b732962,unpinned-uses,439,actions/checkout@v7,High,High
+d6ed1c323b732962,unpinned-uses,441,actions/setup-node@v7,High,High
+d6ed1c323b732962,unpinned-uses,448,actions/download-artifact@v8,High,High
+d6ed1c323b732962,cache-poisoning,36,uses: actions/setup-node@v7,Low,High
+d6ed1c323b732962,cache-poisoning,66,uses: actions/setup-node@v7,Low,High
+d6ed1c323b732962,cache-poisoning,175,uses: actions/setup-node@v7,Low,High
+d6ed1c323b732962,cache-poisoning,186,uses: actions/cache@v6,Low,High
+d6ed1c323b732962,cache-poisoning,199,uses: mlugg/setup-zig@v2,Low,High
+d6ed1c323b732962,cache-poisoning,217,uses: actions/setup-node@v7,Low,High
+d6ed1c323b732962,cache-poisoning,310,uses: actions/setup-node@v7,Low,High
+d6ed1c323b732962,cache-poisoning,362,uses: actions/setup-node@v7,Low,High
+d6ed1c323b732962,cache-poisoning,441,uses: actions/setup-node@v7,Low,High
+d72a5d05113a9999,unpinned-uses,88,actions/checkout@v7,High,High
+d72a5d05113a9999,unpinned-uses,116,actions/setup-node@v7,High,High
+d74a896bb2f051aa,cache-poisoning,403,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+d74a896bb2f051aa,cache-poisoning,519,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+d7cff983ced7ad54,unpinned-uses,18,actions/checkout@v7,High,High
+d7cff983ced7ad54,unpinned-uses,19,actions/setup-node@v7,High,High
+d7f594d0f310c7a2,unpinned-uses,21,actions/checkout@v7,High,High
+d7f594d0f310c7a2,unpinned-uses,22,actions/setup-node@v7,High,High
+d8808d44a6d6762c,unpinned-uses,32,actions/checkout@v7,High,High
+d8808d44a6d6762c,unpinned-uses,35,actions/setup-node@v7,High,High
+d8808d44a6d6762c,unpinned-uses,52,Brooooooklyn/script-jail@v0.2.11,High,High
+d8808d44a6d6762c,unpinned-uses,62,actions/upload-artifact@v7,High,High
+d8808d44a6d6762c,unpinned-uses,77,actions/checkout@v7,High,High
+d8808d44a6d6762c,unpinned-uses,80,actions/setup-node@v7,High,High
+d8808d44a6d6762c,unpinned-uses,86,dtolnay/rust-toolchain@stable,High,High
+d8808d44a6d6762c,unpinned-uses,92,actions/cache@v6,High,High
+d8808d44a6d6762c,unpinned-uses,138,actions/checkout@v7,High,High
+d8808d44a6d6762c,unpinned-uses,139,actions/setup-node@v7,High,High
+d8808d44a6d6762c,unpinned-uses,252,actions/checkout@v7,High,High
+d8808d44a6d6762c,unpinned-uses,255,actions/setup-node@v7,High,High
+d8808d44a6d6762c,unpinned-uses,278,dtolnay/rust-toolchain@stable,High,High
+d8808d44a6d6762c,unpinned-uses,285,actions/cache@v6,High,High
+d8808d44a6d6762c,unpinned-uses,310,actions/setup-node@v7,High,High
+d8808d44a6d6762c,unpinned-uses,354,actions/checkout@v7,High,High
+d8808d44a6d6762c,unpinned-uses,357,msys2/setup-msys2@v2,High,High
+d8808d44a6d6762c,unpinned-uses,417,actions/checkout@v7,High,High
+d8808d44a6d6762c,unpinned-uses,420,actions/setup-node@v7,High,High
+d8808d44a6d6762c,unpinned-uses,427,openharmony-rs/setup-ohos-sdk@v1.0,High,High
+d8808d44a6d6762c,unpinned-uses,430,dtolnay/rust-toolchain@stable,High,High
+d8808d44a6d6762c,unpinned-uses,436,actions/cache@v6,High,High
+d8808d44a6d6762c,unpinned-uses,471,actions/checkout@v7,High,High
+d8808d44a6d6762c,unpinned-uses,474,actions/setup-node@v7,High,High
+d8808d44a6d6762c,unpinned-uses,480,dtolnay/rust-toolchain@stable,High,High
+d8808d44a6d6762c,unpinned-uses,486,actions/cache@v6,High,High
+d8808d44a6d6762c,unpinned-uses,505,actions/upload-artifact@v7,High,High
+d8808d44a6d6762c,unpinned-uses,509,actions/upload-artifact@v7,High,High
+d8808d44a6d6762c,unpinned-uses,526,actions/checkout@v7,High,High
+d8808d44a6d6762c,unpinned-uses,529,actions/setup-node@v7,High,High
+d8808d44a6d6762c,unpinned-uses,535,dtolnay/rust-toolchain@stable,High,High
+d8808d44a6d6762c,unpinned-uses,543,mlugg/setup-zig@v2,High,High
+d8808d44a6d6762c,unpinned-uses,548,taiki-e/install-action@v2,High,High
+d8808d44a6d6762c,unpinned-uses,555,actions/cache@v6,High,High
+d8808d44a6d6762c,unpinned-uses,566,actions/upload-artifact@v7,High,High
+d8808d44a6d6762c,unpinned-uses,571,actions/upload-artifact@v7,High,High
+d8808d44a6d6762c,unpinned-uses,624,actions/checkout@v7,High,High
+d8808d44a6d6762c,unpinned-uses,627,actions/setup-node@v7,High,High
+d8808d44a6d6762c,unpinned-uses,631,actions/download-artifact@v8,High,High
+d8808d44a6d6762c,unpinned-uses,635,actions/download-artifact@v8,High,High
+d8808d44a6d6762c,unpinned-uses,652,docker/setup-qemu-action@v4,High,High
+d8808d44a6d6762c,unpinned-uses,681,actions/checkout@v7,High,High
+d8808d44a6d6762c,unpinned-uses,684,actions/setup-node@v7,High,High
+d8808d44a6d6762c,unpinned-uses,690,dtolnay/rust-toolchain@stable,High,High
+d8808d44a6d6762c,unpinned-uses,696,actions/cache@v6,High,High
+d8808d44a6d6762c,unpinned-uses,731,actions/checkout@v7,High,High
+d8808d44a6d6762c,unpinned-uses,734,actions/setup-node@v7,High,High
+d8808d44a6d6762c,unpinned-uses,740,dtolnay/rust-toolchain@stable,High,High
+d8808d44a6d6762c,unpinned-uses,745,actions/cache@v6,High,High
+d8808d44a6d6762c,unpinned-uses,792,actions/checkout@v7,High,High
+d8808d44a6d6762c,unpinned-uses,795,dtolnay/rust-toolchain@stable,High,High
+d8808d44a6d6762c,unpinned-uses,809,actions/checkout@v7,High,High
+d8808d44a6d6762c,unpinned-uses,811,mlugg/setup-zig@v2,High,High
+d8808d44a6d6762c,unpinned-uses,814,jaxxstorm/action-install-gh-release@v4.0.0,High,High
+d8808d44a6d6762c,unpinned-uses,818,actions/setup-node@v7,High,High
+d8808d44a6d6762c,unpinned-uses,824,dtolnay/rust-toolchain@stable,High,High
+d8808d44a6d6762c,unpinned-uses,830,actions/cache@v6,High,High
+d8808d44a6d6762c,unpinned-uses,851,cross-platform-actions/action@v1.7.0,High,High
+d8808d44a6d6762c,unpinned-uses,891,actions/checkout@v7,High,High
+d8808d44a6d6762c,unpinned-uses,893,actions/setup-node@v7,High,High
+d8808d44a6d6762c,unpinned-uses,904,cross-platform-actions/action@v1.7.0,High,High
+d8808d44a6d6762c,unpinned-uses,938,actions/checkout@v7,High,High
+d8808d44a6d6762c,unpinned-uses,942,dtolnay/rust-toolchain@stable,High,High
+d8808d44a6d6762c,unpinned-uses,946,actions/cache@v6,High,High
+d8808d44a6d6762c,unpinned-uses,1014,actions/checkout@v7,High,High
+d8808d44a6d6762c,unpinned-uses,1018,actions/setup-node@v7,High,High
+d8808d44a6d6762c,unpinned-uses,1024,dtolnay/rust-toolchain@stable,High,High
+d8808d44a6d6762c,unpinned-uses,1107,actions/checkout@v7,High,High
+d8808d44a6d6762c,unpinned-uses,1111,actions/setup-node@v7,High,High
+d8808d44a6d6762c,unpinned-uses,1117,dtolnay/rust-toolchain@stable,High,High
+d8808d44a6d6762c,unpinned-uses,1147,actions/checkout@v7,High,High
+d8808d44a6d6762c,unpinned-uses,1151,actions/setup-node@v7,High,High
+d8808d44a6d6762c,unpinned-uses,1157,dtolnay/rust-toolchain@stable,High,High
+d8808d44a6d6762c,unpinned-uses,1209,actions/checkout@v7,High,High
+d8808d44a6d6762c,unpinned-uses,1213,actions/setup-node@v7,High,High
+d8808d44a6d6762c,unpinned-uses,1219,dtolnay/rust-toolchain@stable,High,High
+d8808d44a6d6762c,unpinned-uses,1245,actions/checkout@v7,High,High
+d8808d44a6d6762c,unpinned-uses,1247,actions/setup-node@v7,High,High
+d8808d44a6d6762c,unpinned-uses,1253,dtolnay/rust-toolchain@stable,High,High
+d8808d44a6d6762c,unpinned-uses,1317,actions/checkout@v7,High,High
+d8808d44a6d6762c,unpinned-uses,1319,actions/setup-node@v7,High,High
+d8808d44a6d6762c,unpinned-uses,1325,dtolnay/rust-toolchain@stable,High,High
+d8808d44a6d6762c,unpinned-uses,1382,actions/checkout@v7,High,High
+d8808d44a6d6762c,unpinned-uses,1383,oven-sh/setup-bun@v2,High,High
+d8808d44a6d6762c,unpinned-uses,1387,actions/setup-node@v7,High,High
+d8808d44a6d6762c,unpinned-uses,1392,dtolnay/rust-toolchain@stable,High,High
+d8808d44a6d6762c,unpinned-uses,1397,actions/cache@v6,High,High
+d8808d44a6d6762c,unpinned-uses,1426,actions/checkout@v7,High,High
+d8808d44a6d6762c,unpinned-uses,1427,actions/setup-node@v7,High,High
+d973b8b0398262f5,unpinned-uses,20,actions/setup-node@v4,High,High
+d995185ca2d8f525,unpinned-uses,36,actions/checkout@v4,High,High
+d995185ca2d8f525,unpinned-uses,39,actions/setup-node@v4,High,High
+d995185ca2d8f525,unpinned-uses,44,bahmutov/npm-install@v1,High,High
+d995185ca2d8f525,unpinned-uses,67,codecov/codecov-action@v5,High,High
+d995185ca2d8f525,unpinned-uses,88,actions/checkout@v4,High,High
+d995185ca2d8f525,unpinned-uses,91,actions/setup-node@v4,High,High
+d995185ca2d8f525,unpinned-uses,96,bahmutov/npm-install@v1,High,High
+d995185ca2d8f525,unpinned-uses,104,cycjimmy/semantic-release-action@v5,High,High
+d99d29d4fe351796,unpinned-uses,21,actions/checkout@v6,High,High
+d99d29d4fe351796,unpinned-uses,22,actions/setup-node@v6,High,High
+d99d29d4fe351796,unpinned-uses,40,actions/checkout@v6,High,High
+d99d29d4fe351796,unpinned-uses,41,actions/setup-node@v6,High,High
+d99d29d4fe351796,unpinned-uses,72,actions/checkout@v6,High,High
+d99d29d4fe351796,unpinned-uses,73,actions/setup-node@v6,High,High
+d99d29d4fe351796,unpinned-uses,82,actions/upload-pages-artifact@v4,High,High
+d99d29d4fe351796,unpinned-uses,86,actions/deploy-pages@v4,High,High
+d99d29d4fe351796,cache-poisoning,22,uses: actions/setup-node@v6,Low,High
+d99d29d4fe351796,cache-poisoning,41,uses: actions/setup-node@v6,Low,High
+d99d29d4fe351796,cache-poisoning,73,uses: actions/setup-node@v6,Low,High
+d9d625e168d89b7c,unpinned-uses,22,actions/checkout@v7,High,High
+d9d625e168d89b7c,unpinned-uses,23,actions/setup-node@v7,High,High
+d9d625e168d89b7c,cache-poisoning,23,uses: actions/setup-node@v7,Low,High
+db521bcf0a295bf5,cache-poisoning,42,uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e,Low,High
+dbf017f53bb7cf1e,unpinned-uses,15,google-github-actions/release-please-action@v3,High,High
+dbf017f53bb7cf1e,unpinned-uses,23,actions/checkout@v4,High,High
+dbf017f53bb7cf1e,unpinned-uses,26,actions/setup-node@v4,High,High
+de5058a6c55a0538,unpinned-uses,13,actions/checkout@v4,High,High
+de5058a6c55a0538,unpinned-uses,17,actions/setup-node@v4,High,High
+de6999d52a98321c,cache-poisoning,131,uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e,Low,High
+df0eb869a54b4ced,unpinned-uses,14,actions/checkout@v3,High,High
+df0eb869a54b4ced,unpinned-uses,15,actions/setup-node@v3,High,High
+df0eb869a54b4ced,unpinned-uses,18,actions/upload-artifact@v4,High,High
+df0eb869a54b4ced,unpinned-uses,25,Datadog/action-prebuildify/.github/workflows/build.yml@main,High,High
+df0eb869a54b4ced,unpinned-uses,40,actions/checkout@v3,High,High
+df0eb869a54b4ced,unpinned-uses,41,actions/download-artifact@v4,High,High
+df0eb869a54b4ced,unpinned-uses,43,codex-team/action-nodejs-package-info@v1.1,High,High
+df0eb869a54b4ced,unpinned-uses,45,actions/upload-artifact@v4,High,High
+df0eb869a54b4ced,unpinned-uses,57,actions/checkout@v3,High,High
+df0eb869a54b4ced,unpinned-uses,58,codex-team/action-nodejs-package-info@v1.1,High,High
+df0eb869a54b4ced,unpinned-uses,60,actions/download-artifact@v4,High,High
+df0eb869a54b4ced,unpinned-uses,63,actions/create-release@v1,High,High
+df0eb869a54b4ced,unpinned-uses,72,actions/upload-release-asset@v1,High,High
+df0eb869a54b4ced,unpinned-uses,90,actions/checkout@v3,High,High
+df0eb869a54b4ced,unpinned-uses,91,codex-team/action-nodejs-package-info@v1.1,High,High
+df0eb869a54b4ced,unpinned-uses,93,actions/download-artifact@v4,High,High
+df0eb869a54b4ced,unpinned-uses,96,actions/setup-node@v3,High,High
+df0eb869a54b4ced,cache-poisoning,15,uses: actions/setup-node@v3,Low,High
+df0eb869a54b4ced,cache-poisoning,96,uses: actions/setup-node@v3,Low,High
+e020a3d61c921a5c,cache-poisoning,36,uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e,Low,High
+e08e5cc7520f0554,unpinned-uses,18,actions/checkout@v4,High,High
+e08e5cc7520f0554,unpinned-uses,21,actions/setup-node@v4,High,High
+e08e5cc7520f0554,cache-poisoning,21,uses: actions/setup-node@v4,Low,High
+e0a7da2ab342c77f,unpinned-uses,16,holepunchto/actions/node-base@v1,High,High
+e0a7da2ab342c77f,unpinned-uses,17,holepunchto/actions/publish@v1,High,High
+e193acd1834d698e,unpinned-uses,29,actions/checkout@v4,High,High
+e193acd1834d698e,unpinned-uses,35,actions/setup-node@v6,High,High
+e193acd1834d698e,unpinned-uses,59,actions/checkout@v4,High,High
+e193acd1834d698e,unpinned-uses,66,actions/setup-node@v6,High,High
+e193acd1834d698e,unpinned-uses,73,oven-sh/setup-bun@v1,High,High
+e193acd1834d698e,unpinned-uses,76,actions/cache@v4,High,High
+e193acd1834d698e,unpinned-uses,115,actions/checkout@v4,High,High
+e193acd1834d698e,unpinned-uses,121,actions/setup-node@v6,High,High
+e193acd1834d698e,unpinned-uses,135,actions/create-release@v1,High,High
+e1dbbcd0018ca81d,unpinned-uses,40,actions/checkout@v4,High,High
+e1dbbcd0018ca81d,unpinned-uses,49,pnpm/action-setup@v4,High,High
+e1dbbcd0018ca81d,unpinned-uses,51,actions/setup-node@v4,High,High
+e3630e9958195165,unpinned-uses,16,actions/checkout@v7,High,High
+e3630e9958195165,unpinned-uses,18,actions/setup-node@v7,High,High
+e3630e9958195165,cache-poisoning,18,uses: actions/setup-node@v7,Low,High
+e3b57564faaebe02,cache-poisoning,26,uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e,Low,High
+e3bff8a93f311edd,unpinned-uses,19,actions/checkout@v6,High,High
+e3bff8a93f311edd,unpinned-uses,23,actions/setup-node@v6,High,High
+e3fe7317b4294f86,cache-poisoning,24,uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e,Low,High
+e4376f5e689ca6a4,unpinned-uses,21,googleapis/release-please-action@v4,High,High
+e4376f5e689ca6a4,unpinned-uses,34,actions/checkout@v6,High,High
+e4376f5e689ca6a4,unpinned-uses,36,actions/setup-node@v6,High,High
+e4376f5e689ca6a4,unpinned-uses,44,actions/cache@v5,High,High
+e4376f5e689ca6a4,unpinned-uses,62,actions/checkout@v6,High,High
+e4376f5e689ca6a4,unpinned-uses,91,actions/setup-node@v6,High,High
+e4376f5e689ca6a4,unpinned-uses,100,actions/cache@v5,High,High
+e48e3df4d6d28274,unpinned-uses,15,maplibre/reusable-workflows/.github/workflows/npm-publish.yml@main,High,High
+e4a959d8ff22e8c5,unpinned-uses,25,actions/checkout@v4,High,High
+e4a959d8ff22e8c5,unpinned-uses,28,pnpm/action-setup@v4,High,High
+e4a959d8ff22e8c5,unpinned-uses,29,actions/setup-node@v4,High,High
+e4a959d8ff22e8c5,unpinned-uses,42,changesets/action@v2,High,High
+e593e1b8f019fe55,unpinned-uses,16,actions/checkout@v6,High,High
+e593e1b8f019fe55,unpinned-uses,18,actions/setup-node@v6,High,High
+e593e1b8f019fe55,cache-poisoning,18,uses: actions/setup-node@v6,Low,High
+e5ce92744d6fcf95,unpinned-uses,33,actions/checkout@v5,High,High
+e5ce92744d6fcf95,unpinned-uses,43,pnpm/action-setup@v4,High,High
+e5ce92744d6fcf95,unpinned-uses,46,actions/setup-node@v5,High,High
+e5ce92744d6fcf95,unpinned-uses,62,denoland/setup-deno@v2,High,High
+e5ce92744d6fcf95,unpinned-uses,71,changesets/action@v1,High,High
+e5de9efe9528f578,cache-poisoning,27,uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e,Low,High
+e5e7f8e5e01198f4,unpinned-uses,16,actions/checkout@v7,High,High
+e5e7f8e5e01198f4,unpinned-uses,17,actions/setup-node@v7,High,High
+e5e7f8e5e01198f4,cache-poisoning,17,uses: actions/setup-node@v7,Low,High
+e6d2207760547105,unpinned-uses,12,actions/checkout@v4,High,High
+e6d2207760547105,unpinned-uses,14,actions/setup-node@v4,High,High
+e6d2207760547105,unpinned-uses,32,actions/checkout@v4,High,High
+e6d2207760547105,unpinned-uses,33,actions/setup-node@v4,High,High
+e6d2207760547105,cache-poisoning,14,uses: actions/setup-node@v4,Low,High
+e6d2207760547105,cache-poisoning,33,uses: actions/setup-node@v4,Low,High
+e77855fbd09cbb6c,unpinned-uses,33,actions/checkout@v6,High,High
+e77855fbd09cbb6c,unpinned-uses,39,actions/setup-node@v6,High,High
+e77855fbd09cbb6c,unpinned-uses,53,actions/github-script@v7,High,High
+e77855fbd09cbb6c,unpinned-uses,62,peter-evans/find-comment@v2,High,High
+e77855fbd09cbb6c,unpinned-uses,72,peter-evans/create-or-update-comment@v3,High,High
+e77855fbd09cbb6c,unpinned-uses,79,peter-evans/create-or-update-comment@v3,High,High
+e77855fbd09cbb6c,unpinned-uses,106,actions/checkout@v6,High,High
+e77855fbd09cbb6c,unpinned-uses,115,actions/setup-node@v6,High,High
+e77855fbd09cbb6c,unpinned-uses,128,peter-evans/create-or-update-comment@v3,High,High
+e77855fbd09cbb6c,unpinned-uses,154,LouisBrunner/checks-action@v1.6.0,High,High
+e77855fbd09cbb6c,unpinned-uses,191,LouisBrunner/checks-action@v1.6.0,High,High
+e77855fbd09cbb6c,unpinned-uses,210,actions/github-script@v7,High,High
+e77855fbd09cbb6c,unpinned-uses,228,peter-evans/create-or-update-comment@v3,High,High
+e77855fbd09cbb6c,unpinned-uses,267,peter-evans/find-comment@v2,High,High
+e77855fbd09cbb6c,unpinned-uses,276,actions/github-script@v7,High,High
+e77855fbd09cbb6c,unpinned-uses,296,peter-evans/create-or-update-comment@v3,High,High
+e7807dd72f26c364,unpinned-uses,16,actions/checkout@v7,High,High
+e7807dd72f26c364,unpinned-uses,17,pnpm/action-setup@v6,High,High
+e7807dd72f26c364,unpinned-uses,20,actions/setup-node@v7,High,High
+e7807dd72f26c364,cache-poisoning,20,uses: actions/setup-node@v7,Low,High
+e7d56c5f12b5715c,unpinned-uses,20,actions/checkout@v7,High,High
+e7d56c5f12b5715c,unpinned-uses,37,changesets/action@v2,High,High
+e90dd292c41d9494,unpinned-uses,22,actions/checkout@v4,High,High
+e90dd292c41d9494,unpinned-uses,27,oven-sh/setup-bun@v2,High,High
+e90dd292c41d9494,unpinned-uses,30,actions/setup-node@v4,High,High
+e90dd292c41d9494,unpinned-uses,92,softprops/action-gh-release@v2,High,High
+e90dd292c41d9494,cache-poisoning,27,uses: oven-sh/setup-bun@v2,Low,High
+e90dd292c41d9494,cache-poisoning,30,uses: actions/setup-node@v4,Low,High
+ea1b3d08baf61ac7,unpinned-uses,28,actions/checkout@v5,High,High
+ea1b3d08baf61ac7,unpinned-uses,30,pnpm/action-setup@v4,High,High
+ea1b3d08baf61ac7,unpinned-uses,32,actions/setup-node@v4,High,High
+ea1b3d08baf61ac7,unpinned-uses,38,dtolnay/rust-toolchain@stable,High,High
+ea1b3d08baf61ac7,unpinned-uses,118,actions/checkout@v5,High,High
+ea1b3d08baf61ac7,unpinned-uses,120,pnpm/action-setup@v4,High,High
+ea1b3d08baf61ac7,unpinned-uses,122,actions/setup-node@v4,High,High
+ea1b3d08baf61ac7,unpinned-uses,127,dtolnay/rust-toolchain@stable,High,High
+ea1b3d08baf61ac7,unpinned-uses,132,actions/cache@v4,High,High
+ea1b3d08baf61ac7,unpinned-uses,142,mlugg/setup-zig@v2,High,High
+ea1b3d08baf61ac7,unpinned-uses,147,taiki-e/install-action@v2,High,High
+ea1b3d08baf61ac7,unpinned-uses,155,openharmony-rs/setup-ohos-sdk@v0.2,High,High
+ea1b3d08baf61ac7,unpinned-uses,166,actions/upload-artifact@v4,High,High
+ea1b3d08baf61ac7,unpinned-uses,177,actions/checkout@v5,High,High
+ea1b3d08baf61ac7,unpinned-uses,180,cross-platform-actions/action@v0.29.0,High,High
+ea1b3d08baf61ac7,unpinned-uses,215,actions/upload-artifact@v4,High,High
+ea1b3d08baf61ac7,unpinned-uses,243,actions/checkout@v5,High,High
+ea1b3d08baf61ac7,unpinned-uses,245,pnpm/action-setup@v4,High,High
+ea1b3d08baf61ac7,unpinned-uses,247,actions/setup-node@v4,High,High
+ea1b3d08baf61ac7,unpinned-uses,255,actions/download-artifact@v5,High,High
+ea1b3d08baf61ac7,unpinned-uses,289,actions/checkout@v5,High,High
+ea1b3d08baf61ac7,unpinned-uses,291,pnpm/action-setup@v4,High,High
+ea1b3d08baf61ac7,unpinned-uses,293,actions/setup-node@v4,High,High
+ea1b3d08baf61ac7,unpinned-uses,325,actions/download-artifact@v5,High,High
+ea1b3d08baf61ac7,unpinned-uses,333,docker/setup-qemu-action@v3,High,High
+ea1b3d08baf61ac7,unpinned-uses,338,addnab/docker-run-action@v3,High,High
+ea1b3d08baf61ac7,unpinned-uses,357,actions/checkout@v5,High,High
+ea1b3d08baf61ac7,unpinned-uses,359,pnpm/action-setup@v4,High,High
+ea1b3d08baf61ac7,unpinned-uses,361,actions/setup-node@v4,High,High
+ea1b3d08baf61ac7,unpinned-uses,368,actions/download-artifact@v5,High,High
+ea1b3d08baf61ac7,cache-poisoning,32,uses: actions/setup-node@v4,Low,High
+ea1b3d08baf61ac7,cache-poisoning,122,uses: actions/setup-node@v4,Low,High
+ea1b3d08baf61ac7,cache-poisoning,132,uses: actions/cache@v4,Low,High
+ea1b3d08baf61ac7,cache-poisoning,142,uses: mlugg/setup-zig@v2,Low,High
+ea1b3d08baf61ac7,cache-poisoning,247,uses: actions/setup-node@v4,Low,High
+ea1b3d08baf61ac7,cache-poisoning,293,uses: actions/setup-node@v4,Low,High
+ea1b3d08baf61ac7,cache-poisoning,361,uses: actions/setup-node@v4,Low,High
+ea534fec1f236271,cache-poisoning,22,uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020,Low,High
+eba895e24846c413,unpinned-uses,21,actions/checkout@v4,High,High
+eba895e24846c413,unpinned-uses,23,actions/setup-node@v4,High,High
+eba895e24846c413,unpinned-uses,34,actions/upload-artifact@v4,High,High
+eba895e24846c413,unpinned-uses,49,actions/checkout@v4,High,High
+eba895e24846c413,unpinned-uses,51,actions/setup-node@v4,High,High
+eba895e24846c413,unpinned-uses,57,actions/download-artifact@v4,High,High
+eba895e24846c413,cache-poisoning,23,uses: actions/setup-node@v4,Low,High
+eba895e24846c413,cache-poisoning,51,uses: actions/setup-node@v4,Low,High
+ebd0d986e58efdd8,unpinned-uses,49,RomanHotsiy/changesets-action@v1,High,High
+ebdd23649bb9b2c3,cache-poisoning,23,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+ebdd23649bb9b2c3,cache-poisoning,74,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+ec343a8bcc3f6338,cache-poisoning,29,uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e,Low,High
+ec343a8bcc3f6338,cache-poisoning,50,uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e,Low,High
+ec343a8bcc3f6338,cache-poisoning,67,uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e,Low,High
+ec343a8bcc3f6338,cache-poisoning,86,uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e,Low,High
+ec343a8bcc3f6338,cache-poisoning,108,uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e,Low,High
+ec343a8bcc3f6338,cache-poisoning,424,uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e,Low,High
+ec343a8bcc3f6338,cache-poisoning,451,uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e,Low,High
+ec343a8bcc3f6338,cache-poisoning,502,uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e,Low,High
+ec343a8bcc3f6338,cache-poisoning,597,uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e,Low,High
+ec4a22df8147cef4,unpinned-uses,23,actions/checkout@v3,High,High
+ec4a22df8147cef4,unpinned-uses,27,actions/setup-node@v3,High,High
+ec4a22df8147cef4,unpinned-uses,56,actions/checkout@v3,High,High
+ec4a22df8147cef4,unpinned-uses,60,actions/setup-node@v3,High,High
+ec4e05b5de906fa8,unpinned-uses,22,actions/setup-node@v4,High,High
+ec906815b71a47f0,unpinned-uses,20,googleapis/release-please-action@v4,High,High
+ec906815b71a47f0,unpinned-uses,32,actions/checkout@v6,High,High
+ec906815b71a47f0,unpinned-uses,33,actions/setup-node@v6,High,High
+ed7914f26232246c,unpinned-uses,10,actions/checkout@v6,High,High
+ed7914f26232246c,unpinned-uses,15,kaisugi/action-regex-match@v1.0.2,High,High
+ed7914f26232246c,unpinned-uses,44,actions/upload-pages-artifact@v4,High,High
+ed7914f26232246c,unpinned-uses,51,actions/deploy-pages@v4,High,High
+ed7b412e162dd09f,unpinned-uses,23,actions/checkout@v4,High,High
+ed7b412e162dd09f,unpinned-uses,28,pnpm/action-setup@v4,High,High
+ed7b412e162dd09f,unpinned-uses,31,actions/setup-node@v4,High,High
+ed7b412e162dd09f,cache-poisoning,31,uses: actions/setup-node@v4,Low,High
+edf0a8e6fc493434,unpinned-uses,18,actions/checkout@v7,High,High
+edf0a8e6fc493434,unpinned-uses,20,actions/setup-node@v7,High,High
+edf0a8e6fc493434,cache-poisoning,20,uses: actions/setup-node@v7,Low,High
+ee81bacf6149535f,cache-poisoning,18,uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f,Low,High
+ef111ff15dec47d7,unpinned-uses,13,actions/checkout@v7,High,High
+ef111ff15dec47d7,unpinned-uses,18,actions/setup-node@v7,High,High
+ef5132c07e5d6812,unpinned-uses,19,actions/checkout@v4,High,High
+ef5132c07e5d6812,unpinned-uses,21,actions/setup-node@v4,High,High
+ef5132c07e5d6812,unpinned-uses,47,guybedford/chomp-action@v1,High,High
+f05370ee279e33f0,unpinned-uses,61,the-guild-org/shared-config/setup@v1,High,High
+f05370ee279e33f0,unpinned-uses,86,the-guild-org/shared-config/.github/workflows/release-stable.yml@v1,High,High
+f0ce073b6720891d,cache-poisoning,48,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+f0ce073b6720891d,cache-poisoning,119,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+f0ce073b6720891d,cache-poisoning,139,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+f0ece32548a210e2,unpinned-uses,19,googleapis/release-please-action@v5,High,High
+f0ece32548a210e2,unpinned-uses,30,actions/checkout@v7,High,High
+f0ece32548a210e2,unpinned-uses,31,actions/setup-node@v7,High,High
+f10dd6b9a97593c0,unpinned-uses,14,actions/checkout@v4,High,High
+f10dd6b9a97593c0,unpinned-uses,18,actions/setup-node@v4,High,High
+f181047fd759e5a0,cache-poisoning,35,uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e,Low,High
+f1b4c4fe3fa6e24e,unpinned-uses,35,actions/checkout@v7,High,High
+f1b4c4fe3fa6e24e,unpinned-uses,39,actions/setup-node@v6,High,High
+f1b4c4fe3fa6e24e,cache-poisoning,39,uses: actions/setup-node@v6,Low,High
+f4343abdbf3ce8af,unpinned-uses,24,actions/checkout@v7,High,High
+f4343abdbf3ce8af,unpinned-uses,27,bazel-contrib/setup-bazel@0.19.2,High,High
+f4343abdbf3ce8af,unpinned-uses,137,actions/upload-artifact@v7,High,High
+f4343abdbf3ce8af,unpinned-uses,145,actions/upload-artifact@v7,High,High
+f4343abdbf3ce8af,unpinned-uses,153,actions/upload-artifact@v7,High,High
+f4343abdbf3ce8af,unpinned-uses,161,actions/upload-artifact@v7,High,High
+f4343abdbf3ce8af,unpinned-uses,169,actions/upload-artifact@v7,High,High
+f4343abdbf3ce8af,unpinned-uses,177,actions/upload-artifact@v7,High,High
+f4343abdbf3ce8af,unpinned-uses,191,actions/setup-node@v7,High,High
+f4343abdbf3ce8af,unpinned-uses,196,actions/download-artifact@v8,High,High
+f4343abdbf3ce8af,unpinned-uses,213,actions/setup-node@v7,High,High
+f4343abdbf3ce8af,unpinned-uses,218,actions/download-artifact@v8,High,High
+f4343abdbf3ce8af,unpinned-uses,246,actions/download-artifact@v8,High,High
+f4343abdbf3ce8af,unpinned-uses,264,actions/checkout@v7,High,High
+f4343abdbf3ce8af,unpinned-uses,265,actions/setup-node@v7,High,High
+f4343abdbf3ce8af,unpinned-uses,269,actions/download-artifact@v8,High,High
+f4343abdbf3ce8af,unpinned-uses,283,actions/checkout@v7,High,High
+f4343abdbf3ce8af,unpinned-uses,284,actions/setup-node@v7,High,High
+f4343abdbf3ce8af,unpinned-uses,288,actions/download-artifact@v8,High,High
+f4343abdbf3ce8af,unpinned-uses,312,actions/checkout@v7,High,High
+f4343abdbf3ce8af,unpinned-uses,315,bazel-contrib/setup-bazel@0.19.2,High,High
+f4343abdbf3ce8af,unpinned-uses,322,pnpm/action-setup@v6,High,High
+f4343abdbf3ce8af,unpinned-uses,327,actions/setup-node@v7,High,High
+f4343abdbf3ce8af,unpinned-uses,359,actions/download-artifact@v8,High,High
+f4343abdbf3ce8af,unpinned-uses,366,actions/download-artifact@v8,High,High
+f4343abdbf3ce8af,unpinned-uses,373,actions/download-artifact@v8,High,High
+f4343abdbf3ce8af,unpinned-uses,380,actions/download-artifact@v8,High,High
+f4343abdbf3ce8af,unpinned-uses,387,actions/download-artifact@v8,High,High
+f4343abdbf3ce8af,unpinned-uses,394,actions/download-artifact@v8,High,High
+f48c28f410e367ce,cache-poisoning,36,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+f48c28f410e367ce,cache-poisoning,218,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+f48c28f410e367ce,cache-poisoning,565,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+f48c28f410e367ce,cache-poisoning,600,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+f48c28f410e367ce,cache-poisoning,683,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+f514d07bd1026978,cache-poisoning,21,uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020,Low,High
+f555ed537670bb86,unpinned-uses,10,actions/checkout@v6,High,High
+f555ed537670bb86,unpinned-uses,14,actions/setup-node@v6,High,High
+f555ed537670bb86,unpinned-uses,34,actions/checkout@v6,High,High
+f555ed537670bb86,unpinned-uses,38,actions/setup-node@v6,High,High
+f63bd069a33e2724,cache-poisoning,20,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+f64c4a01eace73aa,cache-poisoning,34,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+f64c4a01eace73aa,cache-poisoning,92,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+f69dd36a2d0ef1a1,cache-poisoning,62,uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f,Low,High
+f69dd36a2d0ef1a1,cache-poisoning,108,uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f,Low,High
+f69dd36a2d0ef1a1,cache-poisoning,271,uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f,Low,High
+f69dd36a2d0ef1a1,cache-poisoning,320,uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f,Low,High
+f69dd36a2d0ef1a1,cache-poisoning,366,uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f,Low,High
+f69dd36a2d0ef1a1,cache-poisoning,448,uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f,Low,High
+f69dd36a2d0ef1a1,cache-poisoning,476,uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f,Low,High
+f7745d698b47c671,unpinned-uses,35,actions/checkout@v6,High,High
+f7745d698b47c671,unpinned-uses,39,actions/setup-node@v6,High,High
+f7745d698b47c671,cache-poisoning,39,uses: actions/setup-node@v6,Low,High
+f7b3c5161b0b51ae,unpinned-uses,81,actions/checkout@v6,High,High
+f7b3c5161b0b51ae,unpinned-uses,84,pnpm/action-setup@v5,High,High
+f7b3c5161b0b51ae,unpinned-uses,86,actions/setup-node@v6,High,High
+f7b3c5161b0b51ae,unpinned-uses,111,changesets/action@v2,High,High
+f807b2ed773a1fbd,unpinned-uses,16,actions/checkout@v6,High,High
+f807b2ed773a1fbd,unpinned-uses,18,actions/setup-node@v6,High,High
+f807b2ed773a1fbd,cache-poisoning,18,uses: actions/setup-node@v6,Low,High
+f82cdf8fee72be6c,unpinned-uses,14,actions/checkout@v5,High,High
+f82cdf8fee72be6c,unpinned-uses,15,pnpm/action-setup@v4,High,High
+f82cdf8fee72be6c,unpinned-uses,16,actions/setup-node@v6,High,High
+f82cdf8fee72be6c,cache-poisoning,16,uses: actions/setup-node@v6,Low,High
+f8a532169fe59b54,unpinned-uses,15,actions/checkout@v6,High,High
+f8a532169fe59b54,unpinned-uses,19,actions/setup-node@v6,High,High
+f8a532169fe59b54,unpinned-uses,28,actions/cache@v4.3.0,High,High
+f8bc2ac97251a679,unpinned-uses,22,actions/checkout@v7,High,High
+f8bc2ac97251a679,unpinned-uses,26,actions/setup-node@v6,High,High
+f8c0c8cccbfb58d2,unpinned-uses,37,the-guild-org/shared-config/.github/workflows/changesets-dependencies.yml@v1,High,High
+f9d7617cfe2bb03c,unpinned-uses,14,actions/checkout@v3,High,High
+f9d7617cfe2bb03c,unpinned-uses,15,actions/setup-node@v3,High,High
+fa196a581db60960,unpinned-uses,17,actions/checkout@v4,High,High
+fa196a581db60960,unpinned-uses,19,actions/setup-node@v4,High,High
+fa196a581db60960,cache-poisoning,19,uses: actions/setup-node@v4,Low,High
+fa37a2312da4b02e,cache-poisoning,36,uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444,Low,High
+fb6ed06245e8aaa1,cache-poisoning,27,uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1,Low,High
+fc24b80437bba41a,unpinned-uses,12,actions/checkout@v7,High,High
+fc24b80437bba41a,unpinned-uses,13,actions/setup-node@v7,High,High
+fc24b80437bba41a,cache-poisoning,13,uses: actions/setup-node@v7,Low,High
+fc37c0325ee47278,unpinned-uses,18,googleapis/release-please-action@v5,High,High
+fc37c0325ee47278,unpinned-uses,21,actions/checkout@v7,High,High
+fc37c0325ee47278,unpinned-uses,27,actions/setup-node@v7,High,High
+fdf26588c683130d,unpinned-uses,21,actions/checkout@v6,High,High
+fdf26588c683130d,unpinned-uses,22,actions/setup-node@v6,High,High
+fdf487abe5d31d21,unpinned-uses,29,actions/checkout@v6,High,High
+fdf487abe5d31d21,unpinned-uses,45,actions/checkout@v6,High,High
+fdf487abe5d31d21,unpinned-uses,47,actions/setup-node@v6,High,High
+fdf487abe5d31d21,unpinned-uses,69,actions/checkout@v6,High,High
+fdf487abe5d31d21,unpinned-uses,109,actions/checkout@v6,High,High
+fdf487abe5d31d21,unpinned-uses,113,actions/setup-node@v6,High,High
+fdf487abe5d31d21,unpinned-uses,163,actions/checkout@v6,High,High
+fdf487abe5d31d21,unpinned-uses,169,babel/actions/ref-matches-branch@v2,High,High
+fdf487abe5d31d21,unpinned-uses,179,babel/actions/get-release-tags@v2,High,High
+fdf487abe5d31d21,unpinned-uses,185,babel/actions/generate-lerna-changelog@v2,High,High
+fdf487abe5d31d21,unpinned-uses,194,babel/actions/publish-github-release@v2,High,High
+fdf487abe5d31d21,unpinned-uses,216,actions/checkout@v6,High,High
+fdf487abe5d31d21,unpinned-uses,224,babel/actions/update-changelog@v2,High,High
+fdf487abe5d31d21,cache-poisoning,47,uses: actions/setup-node@v6,Low,High
+fed91610b96aa8b7,unpinned-uses,41,changesets/action@v1,High,High
+ff9ba0bcd92293d0,unpinned-uses,27,actions/checkout@v6,High,High
+ff9ba0bcd92293d0,unpinned-uses,47,actions/checkout@v6,High,High
+ff9ba0bcd92293d0,unpinned-uses,65,actions/checkout@v6,High,High
+ff9ba0bcd92293d0,unpinned-uses,81,actions/checkout@v6,High,High
+ffa81fc68d32df9f,unpinned-uses,15,actions/checkout@v6.0.2,High,High
+ffa81fc68d32df9f,unpinned-uses,16,actions/setup-node@v6.4.0,High,High
+ffa81fc68d32df9f,unpinned-uses,26,actions/checkout@v6.0.2,High,High
+ffa81fc68d32df9f,unpinned-uses,27,actions/setup-node@v6.4.0,High,High
+ffa81fc68d32df9f,cache-poisoning,16,uses: actions/setup-node@v6.4.0,Low,High
+fff89755a86bed29,unpinned-uses,19,googleapis/release-please-action@v5,High,High

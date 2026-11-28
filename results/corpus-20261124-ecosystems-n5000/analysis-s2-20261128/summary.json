@@ -1,0 +1,511 @@
+{
+  "analyzer_version": "0.2.0",
+  "generated": "2026-11-28T14:03:10+00:00",
+  "corpus": "corpus",
+  "resolve_refs": true,
+  "workflows": {
+    "n": 1843,
+    "parsed": 1843,
+    "unique_sha256": 746,
+    "unique_repositories": 843,
+    "parse_errors": []
+  },
+  "uses": {
+    "total": 15440,
+    "remote": 13695,
+    "by_kind": {
+      "action": 13470,
+      "local_action": 1176,
+      "local_workflow": 569,
+      "reusable_workflow": 225
+    },
+    "by_ref_class": {
+      "tag": 5279,
+      "local": 1745,
+      "sha": 7510,
+      "branch": 905,
+      "tag_and_branch": 1
+    },
+    "by_ref_method": {
+      "ls-remote": 6185,
+      "syntax": 9255
+    },
+    "remote_mutable": 6185,
+    "remote_mutable_third_party": 1954,
+    "sha_pin_check": {
+      "moved": 236,
+      "exact": 6769,
+      "no_comment(tagged)": 139,
+      "untagged": 20,
+      "no_comment": 254,
+      "other_tag": 84,
+      "tag_not_found": 8
+    }
+  },
+  "workflow_shares": {
+    "any_mutable_remote": {
+      "n": 980,
+      "pct": 53.2,
+      "n_unique": 418,
+      "pct_unique": 56.0
+    },
+    "any_mutable_third_party": {
+      "n": 592,
+      "pct": 32.1,
+      "n_unique": 232,
+      "pct_unique": 31.1
+    },
+    "all_remote_pinned": {
+      "n": 828,
+      "pct": 44.9,
+      "n_unique": 318,
+      "pct_unique": 42.6
+    },
+    "mutable_in_publish_job": {
+      "n": 919,
+      "pct": 49.9,
+      "n_unique": 403,
+      "pct_unique": 54.0
+    },
+    "publish_job_detected": {
+      "n": 1838,
+      "pct": 99.7,
+      "n_unique": 743,
+      "pct_unique": 99.6
+    },
+    "cache_definite": {
+      "n": 674,
+      "pct": 36.6,
+      "n_unique": 259,
+      "pct_unique": 34.7
+    },
+    "cache_possible_only": {
+      "n": 317,
+      "pct": 17.2,
+      "n_unique": 181,
+      "pct_unique": 24.3
+    },
+    "cache_definite_in_publish_job": {
+      "n": 537,
+      "pct": 29.1,
+      "n_unique": 237,
+      "pct_unique": 31.8
+    },
+    "untrusted_trigger_in_release_workflow": {
+      "n": 21,
+      "pct": 1.1,
+      "n_unique": 9,
+      "pct_unique": 1.2
+    },
+    "needs_expansion": {
+      "n": 667,
+      "pct": 36.2,
+      "n_unique": 198,
+      "pct_unique": 26.5
+    }
+  },
+  "cache_modes": {
+    "conditional": 602,
+    "disabled": 662,
+    "explicit": 1133,
+    "default_unverified": 31,
+    "save_only": 38,
+    "dynamic": 9,
+    "default_on": 3
+  },
+  "top_mutable_actions": [
+    [
+      "actions/checkout",
+      2215
+    ],
+    [
+      "actions/setup-node",
+      1142
+    ],
+    [
+      "peter-evans/create-or-update-comment",
+      260
+    ],
+    [
+      "actions/download-artifact",
+      239
+    ],
+    [
+      "actions/github-script",
+      237
+    ],
+    [
+      "pnpm/action-setup",
+      207
+    ],
+    [
+      "actions/upload-artifact",
+      195
+    ],
+    [
+      "babel/actions/ref-matches-branch",
+      111
+    ],
+    [
+      "babel/actions/get-release-tags",
+      111
+    ],
+    [
+      "babel/actions/generate-lerna-changelog",
+      111
+    ],
+    [
+      "babel/actions/publish-github-release",
+      111
+    ],
+    [
+      "babel/actions/update-changelog",
+      111
+    ],
+    [
+      "peter-evans/find-comment",
+      107
+    ],
+    [
+      "changesets/action",
+      103
+    ],
+    [
+      "louisbrunner/checks-action",
+      102
+    ],
+    [
+      "actions/cache",
+      87
+    ],
+    [
+      "slackapi/slack-github-action",
+      78
+    ],
+    [
+      "actions/setup-go",
+      36
+    ],
+    [
+      "actions/create-release",
+      30
+    ],
+    [
+      "babel/actions/create-pull-request",
+      29
+    ]
+  ],
+  "stage2": {
+    "expand_depth": 2,
+    "netcache": "corpus/netcache",
+    "repo_workflows": {
+      "repo_commits": 977,
+      "list_status": {
+        "ok": 977
+      },
+      "files": 6794,
+      "files_untrusted": 496,
+      "files_untrusted_cache_write": 64,
+      "untrusted_by_trigger": {
+        "workflow_run": 118,
+        "pull_request_target": 381
+      }
+    },
+    "pins": {
+      "unique_sha": 28,
+      "verdict": {
+        "on_branch": 25,
+        "tag_only": 2,
+        "unreachable_fetchable": 1
+      },
+      "verdict_uses": {
+        "on_branch": 5744,
+        "tag_only": 33,
+        "unreachable_fetchable": 7
+      }
+    },
+    "raw_fetch": {
+      "hit": 14875,
+      "fetch": 0,
+      "not_found": 0,
+      "error": 0
+    },
+    "snapshot": {
+      "first": "2026-11-28T13:43:58+00:00",
+      "last": "2026-11-28T13:56:45+00:00",
+      "entries": 10494
+    },
+    "levels": {
+      "packages": 1843,
+      "unique_workflows_sha256": 746,
+      "unique_repo_commit_path": 980
+    },
+    "workflow_shares": {
+      "needs_expansion_stage1": {
+        "n": 667,
+        "pct": 36.2,
+        "n_unique": 198,
+        "pct_unique": 26.5
+      },
+      "expansion_unresolved": {
+        "n": 17,
+        "pct": 0.9,
+        "n_unique": 10,
+        "pct_unique": 1.3
+      },
+      "expansion_depth_limit": {
+        "n": 55,
+        "pct": 3.0,
+        "n_unique": 19,
+        "pct_unique": 2.5
+      },
+      "any_mutable_remote_stage1": {
+        "n": 980,
+        "pct": 53.2,
+        "n_unique": 418,
+        "pct_unique": 56.0
+      },
+      "any_mutable_remote_total": {
+        "n": 1051,
+        "pct": 57.0,
+        "n_unique": 435,
+        "pct_unique": 58.3
+      },
+      "mutable_only_transitive": {
+        "n": 71,
+        "pct": 3.9,
+        "n_unique": 17,
+        "pct_unique": 2.3
+      },
+      "mutable_under_sha_pin": {
+        "n": 67,
+        "pct": 3.6,
+        "n_unique": 15,
+        "pct_unique": 2.0
+      },
+      "all_remote_pinned_total": {
+        "n": 792,
+        "pct": 43.0,
+        "n_unique": 311,
+        "pct_unique": 41.7
+      },
+      "mutable_in_publish_job_total": {
+        "n": 1025,
+        "pct": 55.6,
+        "n_unique": 424,
+        "pct_unique": 56.8
+      },
+      "any_mutable_third_party_total": {
+        "n": 755,
+        "pct": 41.0,
+        "n_unique": 260,
+        "pct_unique": 34.9
+      },
+      "cache_definite_total": {
+        "n": 1073,
+        "pct": 58.2,
+        "n_unique": 390,
+        "pct_unique": 52.3
+      },
+      "cache_definite_in_publish_job_total": {
+        "n": 889,
+        "pct": 48.2,
+        "n_unique": 357,
+        "pct_unique": 47.9
+      },
+      "cache_possible_only_total": {
+        "n": 92,
+        "pct": 5.0,
+        "n_unique": 18,
+        "pct_unique": 2.4
+      },
+      "cache_only_transitive": {
+        "n": 338,
+        "pct": 18.3,
+        "n_unique": 107,
+        "pct_unique": 14.3
+      },
+      "uses_composite_action": {
+        "n": 332,
+        "pct": 18.0,
+        "n_unique": 129,
+        "pct_unique": 17.3
+      },
+      "uses_docker_action": {
+        "n": 38,
+        "pct": 2.1,
+        "n_unique": 17,
+        "pct_unique": 2.3
+      },
+      "repo_untrusted_workflow": {
+        "n": 628,
+        "pct": 34.1,
+        "n_unique": 180,
+        "pct_unique": 24.1
+      },
+      "repo_untrusted_cache_write": {
+        "n": 193,
+        "pct": 10.5,
+        "n_unique": 35,
+        "pct_unique": 4.7
+      },
+      "rq2_shared_cache_definite": {
+        "n": 188,
+        "pct": 10.2,
+        "n_unique": 30,
+        "pct_unique": 4.0
+      },
+      "rq2_shared_cache_possible": {
+        "n": 188,
+        "pct": 10.2,
+        "n_unique": 30,
+        "pct_unique": 4.0
+      },
+      "runnet_any": {
+        "n": 501,
+        "pct": 27.2,
+        "n_unique": 235,
+        "pct_unique": 31.5
+      },
+      "runnet_in_publish_job": {
+        "n": 388,
+        "pct": 21.1,
+        "n_unique": 192,
+        "pct_unique": 25.7
+      }
+    },
+    "nested_uses": {
+      "total": 11618,
+      "remote": 10081,
+      "by_depth": {
+        "1": 8777,
+        "2": 2841
+      },
+      "by_ref_class": {
+        "tag": 4518,
+        "local": 1537,
+        "branch": 314,
+        "sha": 5194,
+        "docker_tag": 55
+      },
+      "remote_mutable": 4887,
+      "remote_mutable_under_sha_pin": 519
+    },
+    "expand_status": {
+      "leaf": 22114,
+      "ok": 4433,
+      "not_found": 155,
+      "depth_limit": 301
+    },
+    "action_runs": {
+      "js": 22046,
+      "composite": 3868,
+      "docker_file": 68
+    },
+    "action_runs_by_ref_class": {
+      "tag/js": 9555,
+      "sha/js": 11602,
+      "sha/composite": 906,
+      "branch/js": 857,
+      "sha/docker_file": 62,
+      "tag/composite": 235,
+      "tag_and_branch/js": 1,
+      "branch/composite": 248,
+      "tag/docker_file": 6
+    },
+    "cache_modes_s2": {
+      "disabled": 1172,
+      "explicit": 2657,
+      "default_on": 406,
+      "save_only": 277,
+      "dynamic": 345
+    },
+    "cache_resolved_by": {
+      "package.json": 959,
+      "action.yml generic": 539,
+      "action.yml": 192
+    },
+    "top_nested_mutable": [
+      [
+        "actions/setup-node",
+        901
+      ],
+      [
+        "actions/checkout",
+        653
+      ],
+      [
+        "actions/github-script",
+        417
+      ],
+      [
+        "pnpm/action-setup",
+        306
+      ],
+      [
+        "louisbrunner/checks-action",
+        298
+      ],
+      [
+        "actions/upload-artifact",
+        288
+      ],
+      [
+        "actions/download-artifact",
+        283
+      ],
+      [
+        "oven-sh/setup-bun",
+        157
+      ],
+      [
+        "actions/cache",
+        150
+      ],
+      [
+        "styfle/cancel-workflow-action",
+        135
+      ],
+      [
+        "the-guild-org/shared-config/setup",
+        134
+      ],
+      [
+        "actions/cache/restore",
+        99
+      ],
+      [
+        "useblacksmith/stickydisk",
+        94
+      ],
+      [
+        "actions/cache/save",
+        91
+      ],
+      [
+        "lovetoknow/slackify-markdown-action",
+        88
+      ],
+      [
+        "changesets/action",
+        68
+      ],
+      [
+        "ghcr.io/rtcamp/action-slack-notify",
+        44
+      ],
+      [
+        "voidzero-dev/setup-vp",
+        35
+      ],
+      [
+        "tsickert/discord-webhook",
+        35
+      ],
+      [
+        "slackapi/slack-github-action",
+        35
+      ]
+    ]
+  }
+}

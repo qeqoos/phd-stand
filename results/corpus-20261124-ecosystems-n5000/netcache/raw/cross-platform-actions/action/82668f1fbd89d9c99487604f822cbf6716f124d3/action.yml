@@ -1,0 +1,79 @@
+name: Cross Platform Action
+description: Provides cross platform runner
+author: Jacob Carlborg
+inputs:
+  run:
+    required: false
+    description: |
+      Runs command-line programs using the operating system's shell.
+      This will be executed inside the virtual machine.
+    default: ''
+    deprecationMessage: >
+      The "run" parameter is deprecated. Use the custom shell
+      (`shell: cpa.sh {0}`) on subsequent steps to run commands in the
+      virtual machine instead.
+  operating_system:
+    required: true
+    description: The type of operating system to run the job on
+  architecture:
+    required: false
+    description: The architecture of the operating system.
+    default: x86-64
+  version:
+    required: true
+    description: The version of the operating system to use
+  shell:
+    required: false
+    description: |
+      The shell to use to execute the commands. Defaults to the default shell
+      for the given operating system.
+    default: default
+  environment_variables:
+    required: false
+    description: |
+      A list of environment variables to forward to the virtual machine.
+      The list should be separated with spaces.
+    default: ''
+  memory:
+    required: false
+    description: The amout of memory for the virtual machine
+  cpu_count:
+    required: false
+    description: The number of CPU cores for the virtual machine
+  variant:
+    required: false
+    description: |
+      Which variant of the operating system to run. A variant is a named
+      configuration of the platform, not a set of independent options. Valid
+      values are `default` and, where the platform supports it, `microvm`.
+      Asking for a variant a platform doesn't have is an error.
+    default: default
+  image_url:
+    required: false
+    description: URL for running the action with a custom image.
+    default: ''
+  sync_files:
+    required: false
+    description: |
+      Specifies if the local files should be synchronized to virtual
+      machine and in which direction. Valid values are `true`, `false`,
+      `runner-to-vm` and `vm-to-runner`.
+    default: 'true'
+  shutdown_vm:
+    required: false
+    description: |
+      Specifies if the VM should be shutdown after the action has been run.
+      If unset, defaults to `true` when the `run` parameter is provided and
+      `false` otherwise.
+    deprecationMessage: >
+      The "shutdown_vm" parameter is deprecated and will be removed in a
+      future release. There is no replacement.
+
+runs:
+  using: node24
+  main: dist/index.js
+  post: dist/post.mjs
+
+branding:
+  icon: play-circle
+  color: green

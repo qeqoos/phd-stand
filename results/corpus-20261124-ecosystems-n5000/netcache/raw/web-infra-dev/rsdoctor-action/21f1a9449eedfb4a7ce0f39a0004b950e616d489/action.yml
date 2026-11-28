@@ -1,0 +1,34 @@
+name: '@yifancong/bundle-action'
+description: 'A simple demo for checking compressed size differences, with optional AI-assisted analysis.'
+branding:
+  icon: 'archive'
+  color: 'purple'
+inputs:
+  github_token:
+    description: 'The GITHUB_TOKEN secret'
+    required: false
+    default: ${{ github.token }}
+  file_path:
+    description: 'Path to the file to upload (relative to project root)'
+    required: true
+  target_branch:
+    description: 'The target branch to compare against (defaults to the repository default branch)'
+    required: false
+  dispatch_target_branch:
+    description: 'Override target branch when triggered by workflow_dispatch'
+    required: false
+    default: ''
+    type: string
+  enable_ai_analysis:
+    description: 'Enable AI-assisted degradation analysis. Set to false to disable it.'
+    required: false
+    default: 'true'
+  ai_model:
+    description: 'AI model to use for degradation analysis (e.g. claude-3-5-haiku-latest, gpt-4o-mini). Provider is auto-detected from the model name prefix. Set AI_TOKEN as a GitHub Actions secret and pass it to the action step for AI-assisted analysis.'
+    required: false
+    default: 'claude-3-5-haiku-latest'
+    type: string
+
+runs:
+  using: 'node24'
+  main: 'dist/index.js'

@@ -127,6 +127,60 @@ class AnalyzeText(unittest.TestCase):
         self.assertEqual(r["n_docker_digest"], 1)
 
 
+class PublishHeuristics(unittest.TestCase):
+    """Випадки з розбіжностей V1 (28.11.2026)."""
+
+    def test_run(self):
+        yes = ["npm publish --provenance", "pnpm changeset publish", "node scripts/publish.mjs",
+               "bash ./scripts/publish-packages.sh", "npx -p publib@latest publib-maven",
+               "twine upload dist/*", "docker push ghcr.io/a/b:1", "docker buildx build --push .",
+               "./mvnw -B deploy", "./gradlew publishToMavenCentral", "dotnet nuget push x.nupkg",
+               "npx jsr publish", "cargo publish", "uv publish",
+               'pnpm -r publish --tag latest --publish-branch "$B"',           # W24
+               "pn publish --filter=!pnpm --access=public",                    # W02
+               "npm --workspace=remeda run publish:jsr -- --set-version 1",    # W31 publish-jsr
+               "pnpm run experimental:publish",                                 # W17
+               "node scripts/publish-packages.mts '{}'",                       # W33
+               "npx '-p' 'publib@latest' 'publib-npm'",                        # V1b W25
+               "bash packaging/scripts/publish npm",                           # V1b W23
+               "pnpm exec nx release publish --tag canary", "pnpm nx release -y",  # V1b W03, W26
+               'npm i -g npm@11 && pnpm run ci-publish "$TAG"']                # V1b W12
+        no = ["pnpm exec changeset publish-plan --output x",           # W43 stable-mode
+              "node .github/scripts/has-unpublished-packages.mjs",     # W22 release
+              "node .github/scripts/resolve-publish-config.mjs",       # W26 resolve-config
+              "npm --workspace=remeda run publish:jsr -- --dry-run --set-version 0.0.0",  # W31 slow-types
+              "npm view react-router@1 version",
+              "echo 'Already on npm, nothing to publish'", 'log "on npm, so nothing to publish"',
+              "pnpm --dir publish install", "pnpm run release --tag next > publish", "npm run docs:publish", "npm pack --dry-run", "echo hi"]
+        for t in yes:
+            self.assertTrue(aw.publish_in_run(t), t)
+        for t in no:
+            self.assertFalse(aw.publish_in_run(t), t)
+
+    def test_uses(self):
+        P = aw.parse_uses
+        self.assertFalse(aw.publish_in_uses(P("changesets/action@v1"), {"version": "x"}))  # лише version-PR
+        self.assertTrue(aw.publish_in_uses(P("changesets/action@v1"), {"publish": "pnpm release"}))
+        self.assertTrue(aw.publish_in_uses(P("changesets/action@v2"), {"publish-script": "pnpm release"}))
+        self.assertTrue(aw.publish_in_uses(P("docker/build-push-action@v6"), {"push": True}))
+        self.assertTrue(aw.publish_in_uses(P("docker/build-push-action@v6"),
+                                           {"push": "${{ github.event_name != 'pull_request' }}"}))
+        self.assertFalse(aw.publish_in_uses(P("docker/build-push-action@v6"), {"push": False}))
+        self.assertFalse(aw.publish_in_uses(P("docker/build-push-action@v6"), {}))
+        self.assertTrue(aw.publish_in_uses(P("pypa/gh-action-pypi-publish@release/v1"), {}))
+        self.assertTrue(aw.publish_in_uses(P("JS-DevTools/npm-publish@v3"), {}))
+        self.assertTrue(aw.publish_in_uses(P("changesets/action/publish@v2"), {}))           # W40
+        self.assertFalse(aw.publish_in_uses(P("changesets/action/version@v2"), {}))
+        self.assertTrue(aw.publish_in_uses(P("JoshuaKGoldberg/release-it-action@v1"), {}))   # W27
+        self.assertTrue(aw.publish_in_uses(P("electron/semantic-trusted-release@v1"), {}))   # W30
+        self.assertTrue(aw.publish_in_uses(P("danielroe/uppt/publish@v1"), {}))              # V1b W19
+
+
+class CacheExtra(unittest.TestCase):
+    def test_bahmutov(self):  # V1 W31: кеш у release через bahmutov/npm-install
+        self.assertEqual(aw.cache_mode(aw.parse_uses("bahmutov/npm-install@v1"), {})[0], "default_on")
+
+
 class PinCheck(unittest.TestCase):
     tags = {"v4": "bbb", "v4.4.0": "aaa", "v4.4.1": "bbb", "v1.0.0": "ccc"}
 

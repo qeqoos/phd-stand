@@ -1,0 +1,91 @@
+# Note: this is a shared pipeline used by other repositories.
+# Docs: https://docs.github.com/en/actions/using-workflows/reusing-workflows
+
+on:
+  workflow_call:
+    inputs:
+      # Changesets inputs
+      buildScript:
+        required: false
+        type: string
+      npmTag:
+        required: false
+        type: string
+        default: npmTag
+      exitPre:
+        required: false
+        type: boolean
+        default: false
+      restoreDeletedChangesets:
+        required: false
+        type: boolean
+        default: false
+
+      # must match setup/actions.yml
+      node-version:
+        type: string
+        description: Node.js version to use.
+        required: false
+      node-version-file:
+        type: string
+        description: File containing the version to use.
+        required: false
+
+    secrets:
+      githubToken:
+        required: true
+      npmToken:
+        required: false
+
+    outputs:
+      published:
+        description: A boolean value to indicate whether a publishing is happened or not
+        value: ${{ jobs.snapshot.outputs.published }}
+      publishedPackages:
+        description:
+          'A JSON array to present the published packages. The format is [{"name": "@xx/xx",
+          "version": "1.2.0"}, {"name": "@xx/xy", "version": "0.8.9"}]'
+        value: ${{ jobs.snapshot.outputs.publishedPackages }}
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    outputs:
+      published: ${{ steps.changesets.outputs.published }}
+      publishedPackages: ${{ steps.changesets.outputs.publishedPackages }}
+    steps:
+      - name: checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - uses: the-guild-org/shared-config/setup@v1
+        id: env
+        name: setup env
+        with:
+          node-version: ${{inputs.node-version}}
+          node-version-file: ${{inputs.node-version-file}}
+
+      - if: inputs.exitPre
+        name: Exit Prerelease Mode
+        run: ${{steps.env.outputs.package-manager}} run changeset pre exit
+
+      - if: inputs.restoreDeletedChangesets
+        name: restore deleted changesets
+        run: git checkout HEAD~1 -- .
+
+      - name: ${{ inputs.npmTag }} release
+        id: changesets
+        uses: ardatan/changesets-action@ee1128dc0ae3296e1f26217c258ae34d7cd71e1d # fix: parse @changesets/cli v3 publish output
+        with:
+          tag: ${{ inputs.npmTag }}
+          prepareScript: ${{ inputs.buildScript == '' && '' || format('{0} run {1}', steps.env.outputs.package-manager, inputs.buildScript) }}
+        env:
+          NPM_TOKEN: ${{ secrets.npmToken }}
+          GITHUB_TOKEN: ${{ secrets.githubToken }}
+          NPM_CONFIG_PROVENANCE: true
+          # starting pnpm v11 pnpm no longer reads npm_config_* environment
+          # variables and we should use pnpm_config_* instead
+          PNPM_CONFIG_PROVENANCE: true
