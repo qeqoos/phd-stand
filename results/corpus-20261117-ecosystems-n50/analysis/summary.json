@@ -1,0 +1,151 @@
+{
+  "analyzer_version": "0.1.0",
+  "generated": "2026-11-24T19:46:31+00:00",
+  "corpus": "results/corpus-20261117-ecosystems-n50",
+  "resolve_refs": true,
+  "workflows": {
+    "n": 13,
+    "parsed": 13,
+    "unique_sha256": 13,
+    "unique_repositories": 13,
+    "parse_errors": []
+  },
+  "uses": {
+    "total": 88,
+    "remote": 76,
+    "by_kind": {
+      "action": 76,
+      "local_action": 8,
+      "local_workflow": 4
+    },
+    "by_ref_class": {
+      "tag": 56,
+      "local": 12,
+      "sha": 20
+    },
+    "by_ref_method": {
+      "ls-remote": 56,
+      "syntax": 32
+    },
+    "remote_mutable": 56,
+    "remote_mutable_third_party": 20,
+    "sha_pin_check": {
+      "moved": 6,
+      "exact": 12,
+      "no_comment(tagged)": 2
+    }
+  },
+  "workflow_shares": {
+    "any_mutable_remote": {
+      "n": 10,
+      "pct": 76.9,
+      "n_unique": 10,
+      "pct_unique": 76.9
+    },
+    "any_mutable_third_party": {
+      "n": 4,
+      "pct": 30.8,
+      "n_unique": 4,
+      "pct_unique": 30.8
+    },
+    "all_remote_pinned": {
+      "n": 3,
+      "pct": 23.1,
+      "n_unique": 3,
+      "pct_unique": 23.1
+    },
+    "mutable_in_publish_job": {
+      "n": 8,
+      "pct": 61.5,
+      "n_unique": 8,
+      "pct_unique": 61.5
+    },
+    "publish_job_detected": {
+      "n": 13,
+      "pct": 100.0,
+      "n_unique": 13,
+      "pct_unique": 100.0
+    },
+    "cache_definite": {
+      "n": 1,
+      "pct": 7.7,
+      "n_unique": 1,
+      "pct_unique": 7.7
+    },
+    "cache_possible_only": {
+      "n": 7,
+      "pct": 53.8,
+      "n_unique": 7,
+      "pct_unique": 53.8
+    },
+    "cache_definite_in_publish_job": {
+      "n": 1,
+      "pct": 7.7,
+      "n_unique": 1,
+      "pct_unique": 7.7
+    },
+    "untrusted_trigger_in_release_workflow": {
+      "n": 0,
+      "pct": 0.0,
+      "n_unique": 0,
+      "pct_unique": 0.0
+    },
+    "needs_expansion": {
+      "n": 2,
+      "pct": 15.4,
+      "n_unique": 2,
+      "pct_unique": 15.4
+    }
+  },
+  "cache_modes": {
+    "conditional": 9,
+    "disabled": 3,
+    "explicit": 1
+  },
+  "top_mutable_actions": [
+    [
+      "actions/checkout",
+      16
+    ],
+    [
+      "actions/setup-node",
+      11
+    ],
+    [
+      "peter-evans/create-or-update-comment",
+      10
+    ],
+    [
+      "actions/github-script",
+      6
+    ],
+    [
+      "peter-evans/find-comment",
+      4
+    ],
+    [
+      "louisbrunner/checks-action",
+      4
+    ],
+    [
+      "actions/cache",
+      1
+    ],
+    [
+      "mikepenz/release-changelog-builder-action",
+      1
+    ],
+    [
+      "actions/setup-go",
+      1
+    ],
+    [
+      "actions/create-release",
+      1
+    ],
+    [
+      "googleapis/release-please-action",
+      1
+    ]
+  ]
+}

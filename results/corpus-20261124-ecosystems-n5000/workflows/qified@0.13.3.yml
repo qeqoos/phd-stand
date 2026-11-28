@@ -1,0 +1,119 @@
+name: release
+
+on:
+  workflow_dispatch:
+  release:
+    types: [released]
+
+# OIDC trusted publishing to npm requires id-token: write so the job can mint
+# the OIDC token that npm exchanges for a short-lived credential. CI only
+# stages (`pnpm stage publish`); a maintainer promotes with 2FA. No long-lived
+# NPM_TOKEN is needed and provenance attestations are generated.
+permissions:
+  contents: read
+
+jobs:
+  aikido-gate:
+    name: Aikido release gate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Install Socket Firewall
+        uses: SocketDev/action@ba6de6cc0565af1f42295590380973573297e31f # v1.3.2
+        with:
+          mode: firewall-free
+          firewall-version: "1.16.0"
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install Aikido CI client
+        run: sfw npm install --global @aikidosec/ci-api-client@1.0.17
+      - name: Run Aikido release scan
+        env:
+          REPO_NAME: ${{ github.event.repository.name }}
+          AIKIDO_CLIENT_API_KEY: ${{ secrets.AIKIDO_CLIENT_API_KEY }}
+        run: >
+          aikido-api-client scan-release
+          "$REPO_NAME" "$GITHUB_SHA"
+          --apikey "$AIKIDO_CLIENT_API_KEY"
+          --fail-on-sast-scan --fail-on-iac-scan --fail-on-secrets-scan
+
+  build:
+
+    needs: [aikido-gate]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+    - name: Install Socket Firewall
+      uses: SocketDev/action@ba6de6cc0565af1f42295590380973573297e31f # v1.3.2
+      with:
+        mode: firewall-free
+        firewall-version: "1.16.0"
+    - name: Enable corepack
+      run: corepack enable
+    - name: Use Node.js
+      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        node-version: 24
+        package-manager-cache: false
+
+    - name: Install Dependencies
+      run: sfw pnpm install --frozen-lockfile
+
+    - name: Build
+      run: pnpm build
+
+    - name: Test Services
+      run: pnpm test:services:start
+
+    - name: Wait for Services
+      run: sleep 5
+
+    - name: Testing
+      run: pnpm test
+
+    # Pack and stage stay in CI, not in published package.json scripts.
+    # Those scripts ship in the tarball; Drydock (correctly) treats a changed
+    # `pnpm stage publish` / `npm publish` line as a high-risk pipeline delta.
+    - name: Pack
+      run: |
+        pnpm pack:packages
+        ls -la packed
+        shopt -s nullglob
+        tarballs=(./packed/*.tgz)
+        if [ ${#tarballs[@]} -eq 0 ]; then
+          echo "No tarballs in packed/" >&2
+          exit 1
+        fi
+        for tgz in "${tarballs[@]}"; do
+          if ! tar -tzf "$tgz" | grep -Eq '(^|/)LICENSE$'; then
+            echo "LICENSE missing from $tgz" >&2
+            tar -tzf "$tgz" >&2
+            exit 1
+          fi
+        done
+
+    - name: Stage publish
+      # Pack with pnpm first so workspace: ranges become real semver, then
+      # stage the exact tarballs. Prefix with ./ so a bare packed/*.tgz path
+      # is not parsed as GitHub owner/repo shorthand. Keep this command here
+      # (OIDC + provenance), never in package.json.
+      run: |
+        shopt -s nullglob
+        tarballs=(./packed/*.tgz)
+        if [ ${#tarballs[@]} -eq 0 ]; then
+          echo "No tarballs in packed/" >&2
+          exit 1
+        fi
+        for tgz in "${tarballs[@]}"; do
+          pnpm stage publish "$tgz" --access public --provenance --no-git-checks
+        done

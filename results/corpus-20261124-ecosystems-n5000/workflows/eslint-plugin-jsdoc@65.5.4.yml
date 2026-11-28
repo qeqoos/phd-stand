@@ -1,0 +1,36 @@
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: release
+    name: Release
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      id-token: write
+    steps:
+      - uses: pnpm/action-setup@v4
+        with:
+          version: latest
+      - name: setup repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: setup node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24.15.0'
+          registry-url: 'https://registry.npmjs.org/'
+      - run: pnpm install
+      - run: pnpm build
+      - run: npx semantic-release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+name: Build and release
+on:
+  # Once a day, so that the changes merged since the previous run go out
+  #   together in one release; can also be started by hand. Not on the hour,
+  #   as GitHub may delay or drop scheduled runs at the start of an hour
+  schedule:
+    - cron: '17 0 * * *'
+  workflow_dispatch:

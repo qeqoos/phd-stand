@@ -1,0 +1,39 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+permissions:
+  contents: read # for checkout
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # to push version commits, git tags and GitHub releases
+      pull-requests: write # to open the "Version Packages" pull request
+      id-token: write # for npm trusted publishing (OIDC) and provenance
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: voidzero-dev/setup-vp@cab1ab9eaff52d4857875f4f2c016e36af8f2c76 # v1.22.0
+        with:
+          node-version: lts
+          cache: true
+      # Changesets runs `pnpm exec oxfmt`. Vite+ owns that binary, and `vp migrate`
+      # removes it as a direct dependency. Put it on PATH, and set VP_VERSION so
+      # oxfmt reads the fmt block in vite.config.ts the way `vp check` does.
+      - name: Expose oxfmt for Changesets
+        run: |
+          oxfmt_bin="$(dirname "$(node -p "require.resolve('oxfmt/package.json', { paths: [require.resolve('vite-plus/package.json')] })")")/bin"
+          echo "$oxfmt_bin" >> "$GITHUB_PATH"
+          echo "VP_VERSION=$(node -p "require('./node_modules/vite-plus/package.json').version")" >> "$GITHUB_ENV"
+      - name: Create Release Pull Request or Publish to npm
+        uses: changesets/action@v2
+        with:
+          publish-script: pnpm release

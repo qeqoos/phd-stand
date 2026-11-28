@@ -1,0 +1,71 @@
+{
+  "collected_at": "2026-11-24T18:32:21+00:00",
+  "frame": "ecosyste.ms packages?sort=downloads (pages 1..50)",
+  "top": 5000,
+  "fetch_workflow": true,
+  "downloads": true,
+  "n_packages": 5000,
+  "status": {
+    "provenance": 1845,
+    "no_attestations": 3154,
+    "attestations_404": 1
+  },
+  "n_provenance": 1845,
+  "share_provenance": 0.369,
+  "predicate_type": {
+    "https://slsa.dev/provenance/v1": 1843,
+    "https://slsa.dev/provenance/v0.2": 2
+  },
+  "build_type": {
+    "https://slsa-framework.github.io/github-actions-buildtypes/workflow/v1": 1843,
+    "https://github.com/npm/cli/gitlab/v0alpha1": 1,
+    "https://github.com/npm/cli/gha@v1": 1
+  },
+  "runner_environment": {
+    "github-hosted": 1839,
+    "?": 6
+  },
+  "event_name": {
+    "push": 1226,
+    "workflow_dispatch": 380,
+    "release": 143,
+    "workflow_run": 10,
+    "schedule": 18,
+    "pull_request": 65,
+    "?": 1,
+    "repository_dispatch": 1,
+    "milestone": 1
+  },
+  "builder_id": {
+    "https://github.com/actions/runner/github-hosted": 1839,
+    "https://github.com/actions/runner/undefined": 4,
+    "https://gitlab.com/catamphetamine/libphonenumber-js/-/runners/54907241": 1,
+    "https://github.com/npm/cli@9.5.1": 1
+  },
+  "resolved_deps_n": {
+    "1": 1845
+  },
+  "workflow_path_top": {
+    ".github/workflows/release.yml": 809,
+    ".github/workflows/publish.yml": 427,
+    ".github/workflows/release-please.yml": 83,
+    ".github/workflows/publish-packages.yml": 61,
+    ".github/workflows/release-npm-packages.yml": 52,
+    ".github/workflows/publish-to-npm.yml": 40,
+    ".github/workflows/ci.yml": 37,
+    ".github/workflows/release.yaml": 25,
+    ".github/workflows/publish-npm.yml": 20,
+    ".github/workflows/npm-publish.yml": 19,
+    ".github/workflows/pre-release.yml": 19,
+    ".github/workflows/build-test-and-deploy.yml": 15,
+    ".github/workflows/changesets.yml": 13,
+    ".github/workflows/main.yml": 11,
+    ".github/workflows/push.yml": 10
+  },
+  "workflow_fetch": {
+    "ok": 1843,
+    "skip": 1,
+    "404": 1
+  },
+  "non_github_repo": 1
+}

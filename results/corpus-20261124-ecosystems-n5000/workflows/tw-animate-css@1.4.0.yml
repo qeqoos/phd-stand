@@ -1,0 +1,77 @@
+name: Publish to npm with pnpm
+
+on:
+  release:
+    types:
+      - published
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  id-token: write
+
+jobs:
+  publish:
+    name: Publish
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: latest
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build package
+        run: pnpm build
+
+      - name: Prepare main package README
+        run: sed -i 's/\[!NOTE\]/ℹ️ **NOTE**  /g' README.md
+
+      - name: Publish main package to npm
+        run: pnpm publish --provenance --access public --no-git-checks
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Create and publish alias package
+        run: |
+          # Modify README for the alias package
+          perl -i -pe 's/(?<!\/)tw-animate-css/tailwindcss-animate-x/g' README.md
+
+          # Add alias note after the first --- line
+          awk '
+          BEGIN {p=1}
+          /^---$/ {
+            if(p) {
+              print $0
+              print "\n> ℹ️ **NOTE**  \n> This package is an alias of [tw-animate-css](https://www.npmjs.com/package/tw-animate-css). Both packages provide identical functionality, so you can use whichever name you prefer.\n"
+              p=0
+            } else {
+              print $0
+            }
+            next
+          }
+          {print}' README.md > README.tmp && mv README.tmp README.md
+
+          # Update package.json for alias package
+          jq '.name = "tailwindcss-animate-x"' package.json > temp.json && mv temp.json package.json
+
+          # Publish alias package
+          pnpm publish --provenance --access public --no-git-checks
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

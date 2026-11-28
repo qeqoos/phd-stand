@@ -1,0 +1,82 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  id-token: write  # Required for OIDC
+  contents: read
+
+jobs:
+  release:
+    name: Release
+    runs-on: ubuntu-latest
+    permissions: write-all
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Enforce stable releases target main
+        if: ${{ !github.event.release.prerelease && github.event.release.target_commitish != 'main' }}
+        uses: actions/github-script@v9
+        with:
+          script: "core.setFailed('Non-prerelease releases must target the main branch (got: ${{ github.event.release.target_commitish }}).')"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: 'npm'
+          registry-url: https://registry.npmjs.org
+
+      - name: Update npm
+        run: npm install -g npm@11.11.0
+
+      - name: Get package.json version
+        id: package-json-version
+        run: echo "version=v$(cat package.json | jq '.version' --raw-output)" >> $GITHUB_OUTPUT
+
+      - name: Check package.json version against tag name
+        if: steps.package-json-version.outputs.version != github.event.release.tag_name
+        uses: actions/github-script@v9
+        with:
+          script: core.setFailed('Release tag does not match package.json version!')
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: xvfb-run npm test
+
+      # Building the docs also builds the core library
+      - name: Build everything
+        run: npm run docs:build
+
+      - name: Upload build artifacts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: >
+          gh release upload ${{ github.event.release.tag_name }}
+          dist/bundles/mediabunny.cjs
+          dist/bundles/mediabunny.min.cjs
+          dist/bundles/mediabunny.mjs
+          dist/bundles/mediabunny.min.mjs
+          dist/bundles/mediabunny.worker.js
+          dist/mediabunny.d.ts
+          packages/*/dist/bundles/*
+          packages/*/dist/*.d.ts
+
+      - name: Publish workspace packages to npm
+        run: npm publish --access public --workspaces ${{ github.event.release.prerelease && '--tag beta' || '' }}
+
+      - name: Merge main into release branch
+        if: ${{ !github.event.release.prerelease }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout release
+          git merge origin/main --no-ff -m "Merge main into release for tag ${{ github.event.release.tag_name }}"
+          git push origin release

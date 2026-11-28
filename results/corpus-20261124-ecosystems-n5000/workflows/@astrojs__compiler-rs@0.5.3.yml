@@ -1,0 +1,120 @@
+name: Release
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write
+
+jobs:
+  release:
+    name: Release
+    runs-on: ubuntu-latest
+    if: github.event.workflow_run.conclusion == 'success'
+    env:
+      APP_NAME: astro
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # stable
+
+      - name: Ensure WASM target is installed
+        run: rustup target add wasm32-wasip1-threads
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: latest
+          cache: pnpm
+          registry-url: https://registry.npmjs.org/
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Download artifacts from CI
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          path: crates/astro_napi/artifacts
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create npm dirs
+        run: pnpm napi create-npm-dirs
+        working-directory: crates/astro_napi
+
+      - name: Move artifacts
+        run: pnpm artifacts
+        working-directory: crates/astro_napi
+
+      - name: List packages
+        run: ls -R ./npm
+        shell: bash
+        working-directory: crates/astro_napi
+
+      - name: Build @astrojs/compiler-rs
+        run: pnpm run build:compiler
+
+      - name: Build @astrojs/astro2tsx
+        run: pnpm --filter @astrojs/astro2tsx run build
+
+      # Check if this is a version PR merge by looking at the commit message.
+      # The changesets action creates PRs titled "Version Packages", so the
+      # merge commit will contain that string.
+      - name: Check if version PR merge
+        id: check
+        run: |
+          COMMIT_MSG=$(git log -1 --pretty=%s)
+          echo "commit_message=$COMMIT_MSG"
+          if echo "$COMMIT_MSG" | grep -q "Version Packages"; then
+            echo "is_release=true" >> $GITHUB_OUTPUT
+          else
+            echo "is_release=false" >> $GITHUB_OUTPUT
+          fi
+
+      # NAPI platform packages (e.g. @astrojs/compiler-binding-darwin-arm64)
+      # live under crates/astro_napi/npm/ and are NOT pnpm workspace packages.
+      # They must be published before the main @astrojs/compiler-binding
+      # package, since it lists them as optionalDependencies.
+      # We use `napi version` to stamp the current version into all platform
+      # package.json files before publishing them.
+      - name: Publish NAPI platform packages
+        if: steps.check.outputs.is_release == 'true'
+        run: |
+          pnpm napi version
+          for dir in ./npm/*/; do
+            if [ -f "$dir/package.json" ]; then
+              echo "Publishing $(basename "$dir")..."
+              npm publish "$dir" --access public --provenance || echo "Skipped (may already exist)"
+            fi
+          done
+        working-directory: crates/astro_napi
+
+      - name: Create Release PR or Publish
+        id: changesets
+        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        with:
+          version-script: pnpm changeset version
+          publish-script: pnpm run release
+
+      - name: Get published compiler version
+        if: steps.changesets.outputs.published == 'true'
+        id: compiler
+        run: echo "version=$(node -p 'require("./crates/astro_napi/package.json").version')" >> "$GITHUB_OUTPUT"
+
+      - name: Update Astro playground compiler
+        if: steps.changesets.outputs.published == 'true'
+        uses: peter-evans/repository-dispatch@28959ce8df70de7be546dd1250a005dd32156697 # v4.0.1
+        with:
+          token: ${{ secrets.FREDKBOT_GITHUB_TOKEN }}
+          repository: withastro/astro-playground
+          event-type: astro-new-compiler
+          client-payload: '{"version":"${{ steps.compiler.outputs.version }}"}'

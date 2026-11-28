@@ -1,0 +1,145 @@
+# This workflow handles two flows:
+#
+# 1. Normal release (default)
+#    Triggered only by pushes to `main` (not by manual workflow runs).
+#    Uses changesets/action to either open a "Version Packages" PR or, when such
+#    a PR is merged, publish to npm.
+#
+# 2. Snapshot release (manual, opt-in)
+#    Triggered by running this workflow via workflow_dispatch with the
+#    `snapshot` input set to true.
+#
+#    A snapshot release is useful when you want to try out changes on a pull
+#    request before making a full release and without entering pre-release mode.
+#    Changesets force pre-release mode across all packages in the monorepo,
+#    which blocks stable releases of every package until pre-release is exited,
+#    so we use snapshots instead.
+#
+#    Snapshot releases are published under the `snapshot` dist-tag with versions
+#    like 0.4.0-579bd13f-20230913164912 (the version that would be generated,
+#    the commit short sha, and a timestamp).
+#
+#    How to create one:
+#      - Push your branch to GitHub.
+#      - Make sure the branch has a changeset committed (`pnpm changeset`).
+#      - Open Actions > Release > "Run workflow", select your branch, tick
+#        "snapshot", and run.
+#      - In the run's logs find the "Create Snapshot Release" step. The last
+#        line shows the published version, e.g.
+#          @vercel/blob@2.3.4-579bd13-20230913164912
+#      - Install with `pnpm add @vercel/blob@<that version>` or
+#        `pnpm add @vercel/blob@snapshot` for the latest snapshot.
+#
+# Authentication: this workflow publishes to npm via Trusted Publishing (OIDC),
+# not a long-lived NPM_TOKEN. Each package that should be published from this
+# workflow must have a Trusted Publisher configured on npmjs.com pointing at
+# this repo and the `release.yml` workflow filename. See:
+#   https://docs.npmjs.com/trusted-publishers
+# Trusted publishing requires Node >= 22.14.0 and npm >= 11.5.1, which is why
+# we pin `node-version: latest` here. The `id-token: write` permission below
+# is what allows GitHub Actions to mint the OIDC token npm uses to verify us.
+#
+# Provenance: each publishable package sets `publishConfig.provenance: true` in
+# its package.json, so `npm publish` (invoked by `changeset publish`) generates
+# npm provenance attestations. This relies on the `id-token: write` permission
+# and a GitHub-hosted runner. See:
+#   https://docs.npmjs.com/generating-provenance-statements
+
+name: Release
+
+env:
+  TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+  TURBO_TEAM: ${{ vars.TURBO_TEAM }}
+  POSTGRES_URL: ${{ secrets.POSTGRES_URL }}
+  POSTGRES_URL_NON_POOLING: ${{ secrets.POSTGRES_URL_NON_POOLING }}
+  EDGE_CONFIG: ${{ secrets.EDGE_CONFIG }}
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      snapshot:
+        description: "Manual runs must enable this to publish (snapshot dist-tag from the selected branch); otherwise the workflow fails. Stable versioning/publish runs only on push to main. Requires a changeset on the branch."
+        type: boolean
+        default: false
+
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+permissions:
+  contents: write       # version commits + GitHub releases (changesets/action)
+  pull-requests: write  # "Version Packages" PR (changesets/action)
+  id-token: write       # OIDC token for npm Trusted Publishing
+
+jobs:
+  release:
+    name: Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v5
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+          registry-url: "https://registry.npmjs.org"
+          cache: "pnpm"
+
+      # pnpm 10 hands Changesets' registry reads and publishes to npm. npm 12
+      # (bundled with Node 27) breaks `changeset publish` before 3.0.3
+      # (changesets/changesets#2274); the pin guards against the next LTS too.
+      - name: Pin npm 11
+        run: npm install -g npm@11
+
+      - name: Install Dependencies
+        run: pnpm install
+
+      - name: Disallow manual non-snapshot release
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.snapshot != true }}
+        run: |
+          echo "::error::Stable releases (changesets version/publish) run only on push to main. For a manual run, enable the snapshot input."
+          exit 1
+
+      # ----- Normal release (push to main only) -----
+      - name: Create Release Pull Request or Publish to npm
+        if: ${{ github.event_name == 'push' }}
+        id: changesets
+        uses: changesets/action@v2
+        with:
+          # The token has to be passed as an input: changesets/action@v2 no longer
+          # reads it from the GITHUB_TOKEN environment variable. It is also what
+          # signs the release commits, because v2 pushes commits and tags through
+          # the GitHub API by default (this used to be `commitMode: github-api`).
+          # `push-with-git-cli: true` opts back into the Git CLI.
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          # This expects you to have a script called release which does a build for your packages and calls changeset publish
+          publish-script: pnpm release
+          version-script: pnpm version-packages
+
+      # ----- Snapshot release (manual, when `snapshot` input is true) -----
+      - name: Add SHORT_SHA env property with commit short sha
+        if: ${{ inputs.snapshot == true }}
+        run: echo "SHORT_SHA=`echo ${{ github.sha }} | cut -c1-7`" >> $GITHUB_ENV
+
+      # `changeset version` exits with code 1 when there is nothing to release, so
+      # a snapshot run without a changeset on the branch fails here instead of
+      # publishing packages under versions that were never bumped.
+      - name: Version Packages (snapshot)
+        if: ${{ inputs.snapshot == true }}
+        run: pnpm changeset version --snapshot ${SHORT_SHA}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build (snapshot)
+        if: ${{ inputs.snapshot == true }}
+        run: pnpm build
+
+      - name: Create Snapshot Release
+        if: ${{ inputs.snapshot == true }}
+        run: pnpm changeset publish --no-git-tag --tag snapshot
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

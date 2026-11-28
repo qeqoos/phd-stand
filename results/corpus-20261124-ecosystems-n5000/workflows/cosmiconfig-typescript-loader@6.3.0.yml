@@ -1,0 +1,60 @@
+name: release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        type: choice
+        description: Version number to increment
+        required: true
+        default: minor
+        options:
+          - patch
+          - minor
+          - major
+
+permissions:
+  contents: write # For git operations
+  id-token: write # Required for NPM OIDC
+
+jobs:
+  release:
+    env:
+      CI: true
+      GITHUB_TOKEN: ${{ secrets.ACTION_GITHUB_TOKEN }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # Need history for changelog generation
+      - name: config git user
+        run: |
+          git config --global user.name ${{ secrets.ACTION_GITHUB_USERNAME }};
+          git config --global user.email ${{ secrets.ACTION_GITHUB_EMAIL }};
+      - uses: jdx/mise-action@v4
+      - run: pnpm i --frozen-lockfile
+      - name: types
+        run: pnpm check:types
+      - name: build
+        run: pnpm build
+      - name: test
+        id: test
+        if: ${{ always() }}
+        run: pnpm test:coverage
+      - name: lint
+        if: ${{ always() }}
+        run: pnpm lint
+      - name: style
+        if: ${{ always() }}
+        run: pnpm format:check
+      - name: registry config
+        run: pnpm config set registry="https://registry.npmjs.org"
+      - name: perform release
+        run: |
+          pnpm release \
+            ${{ github.event.inputs.version }} \
+            --ci
+      - name: codecov # Perform after version publishing
+        if: steps.test.outcome == 'success'
+        uses: codecov/codecov-action@v6
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}

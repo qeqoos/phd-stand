@@ -1,0 +1,47 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - v[0-9]+.x
+
+jobs:
+  build:
+    uses: Datadog/action-prebuildify/.github/workflows/build.yml@main
+    with:
+      target-name: 'metrics'
+      package-manager: 'yarn'
+      cache: true
+      min-node-version: 18
+      napi: true
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      id-token: write # Required for OIDC
+      contents: write
+    steps:
+      - uses: DataDog/dd-octo-sts-action@96a25462dbcb10ebf0bfd6e2ccc917d2ab235b9a # v1.0.4
+        id: octo-sts
+        with:
+          scope: DataDog/dd-native-metrics-js
+          policy: self.github.release.push-tags
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          name: prebuilds
+          path: prebuilds
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+      - run: npm publish
+      - id: pkg
+        run: |
+          content=`cat ./package.json | tr '\n' ' '`
+          echo "json=$content" >> "$GITHUB_OUTPUT"
+      - run: |
+          git tag v${{ fromJson(steps.pkg.outputs.json).version }}
+          git push https://x-access-token:${{ steps.octo-sts.outputs.token }}@github.com/${{ github.repository }}.git v${{ fromJson(steps.pkg.outputs.json).version }}
