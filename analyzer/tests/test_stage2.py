@@ -97,9 +97,9 @@ META = {"package": "p", "version": "1", "workflow_path": ".github/workflows/r.ym
         "repository": "https://github.com/me/pkg", "git_commit": COMMIT}
 
 
-def run_expand(depth=2, peel=None, wf=WF):
+def run_expand(depth=2, peel=None, wf=WF, resolve_tag=None):
     rows, info = aw.analyze_text(wf, META)
-    exp = Expander(FakeRaw(FILES), max_depth=depth, peel=peel)
+    exp = Expander(FakeRaw(FILES), max_depth=depth, peel=peel, resolve_tag=resolve_tag)
     nested = expand_workflow(exp, rows, wf, META)
     return rows, info, nested, exp
 
@@ -194,6 +194,25 @@ class Expand(unittest.TestCase):
         rows, _, _, _ = run_expand(wf=wf, peel={TAGOBJ: COMMIT})
         self.assertEqual(rows[0]["action_runs"], "js")
 
+    def test_peel_lazy_after_404(self):
+        """0.2.1: тег-об'єкта немає в peel на старті -> resolve_tag після 404 (порядок прогонів не важить)."""
+        wf = f"on: push\njobs:\n  j:\n    runs-on: x\n    steps:\n      - uses: t/tag@{TAGOBJ}\n"
+        calls = []
+
+        def resolve(o, r, s):
+            calls.append((o, r, s))
+            return COMMIT if s == TAGOBJ else None
+        rows, _, _, exp = run_expand(wf=wf, resolve_tag=resolve)
+        self.assertEqual(rows[0]["action_runs"], "js")
+        self.assertEqual(calls, [("t", "tag", TAGOBJ)])
+        self.assertEqual(exp.peel, {TAGOBJ: COMMIT})
+
+    def test_peel_lazy_not_for_found_or_tags(self):
+        calls = []
+        run_expand(resolve_tag=lambda o, r, s: calls.append(s))  # WF: усе знаходиться або ref не 40-hex
+        self.assertTrue(all(len(s) == 40 for s in calls))
+        self.assertNotIn(SHA, calls)  # org/comp@SHA знайдено з першої спроби
+
     def test_subst_inputs_only_exact(self):
         w = subst_inputs({"a": "${{ inputs.x }}", "b": "${{ inputs.x || 'npm' }}"}, {"x": "pnpm"}, {})
         self.assertEqual(w, {"a": "pnpm", "b": "${{ inputs.x || 'npm' }}"})
@@ -210,6 +229,18 @@ class PinTagObject(unittest.TestCase):
             aw.resolve_refs([u], p, 1)
         self.assertEqual((u["pin_check"], u["sha_object"], u["resolved_sha"]), ("exact", "tag_object", COMMIT))
         self.assertEqual(stage2.load_peel(Path("/nonexistent")), {})
+
+    def test_tag_resolver_offline(self):
+        cache = {"o/r": {"tags": {"v1": COMMIT}, "heads": {}, "tag_objects": {"v1": TAGOBJ}}}
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "refs_cache.json"
+            p.write_text(json.dumps(cache))
+            tr = stage2.TagResolver(p, offline=True)
+            self.assertEqual(tr("o", "r", TAGOBJ), COMMIT)
+            self.assertIsNone(tr("o", "r", SHA))        # звичайний коміт
+            self.assertIsNone(tr("x", "y", TAGOBJ))     # немає в кеші, офлайн -> без мережі
+            tr.save()
+            self.assertEqual(json.loads(p.read_text()), cache)  # нічого не дописано
 
 
 class PackageJson(unittest.TestCase):

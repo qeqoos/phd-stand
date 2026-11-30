@@ -1,0 +1,106 @@
+{
+  "generated": "2026-12-05T09:48:28+00:00",
+  "zizmor_version": "zizmor 1.33.1",
+  "config": "rules:\n  unpinned-uses:\n    config:\n      policies:\n        \"*\": hash-pin\n",
+  "unique_workflows": 746,
+  "findings_total": 5250,
+  "by_audit_all": {
+    "artipacked": 988,
+    "excessive-permissions": 442,
+    "template-injection": 531,
+    "cache-poisoning": 356,
+    "adhoc-packages": 243,
+    "self-repository": 368,
+    "unpinned-uses": 2159,
+    "secrets-inherit": 59,
+    "superfluous-actions": 36,
+    "unpinned-images": 5,
+    "unsound-contains": 4,
+    "use-trusted-publishing": 9,
+    "github-app": 24,
+    "archived-uses": 11,
+    "dangerous-triggers": 11,
+    "unpinned-tools": 3,
+    "unsound-ternary": 1
+  },
+  "uses_level_unpinned": {
+    "both": 2159,
+    "analyzer_only": 0,
+    "zizmor_only": 0,
+    "neither": 2614,
+    "agreement_pct": 100.0,
+    "remote_uses": 4773
+  },
+  "uses_level_examples": {
+    "analyzer_only": [],
+    "zizmor_only": []
+  },
+  "workflow_level": {
+    "unpinned": {
+      "both": 418,
+      "analyzer_only": 0,
+      "zizmor_only": 0,
+      "neither": 328,
+      "agreement_pct": 100.0
+    },
+    "cache_definite_stage1_vs_cache_poisoning": {
+      "both": 81,
+      "analyzer_only": 181,
+      "zizmor_only": 119,
+      "neither": 365,
+      "agreement_pct": 59.8
+    },
+    "cache_any_stage1_vs_cache_poisoning": {
+      "both": 175,
+      "analyzer_only": 268,
+      "zizmor_only": 25,
+      "neither": 278,
+      "agreement_pct": 60.7
+    },
+    "cache_definite_stage2_total_vs_cache_poisoning": {
+      "both": 93,
+      "analyzer_only": 300,
+      "zizmor_only": 107,
+      "neither": 246,
+      "agreement_pct": 45.4
+    }
+  },
+  "cache_poisoning_actions": [
+    [
+      "actions/setup-node",
+      316
+    ],
+    [
+      "actions/cache",
+      19
+    ],
+    [
+      "oven-sh/setup-bun",
+      11
+    ],
+    [
+      "mlugg/setup-zig",
+      3
+    ],
+    [
+      "actions-rust-lang/setup-rust-toolchain",
+      2
+    ],
+    [
+      "jdx/mise-action",
+      2
+    ],
+    [
+      "actions/setup-go",
+      1
+    ],
+    [
+      "Swatinem/rust-cache",
+      1
+    ],
+    [
+      "pnpm/setup",
+      1
+    ]
+  ]
+}

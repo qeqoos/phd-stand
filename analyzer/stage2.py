@@ -36,6 +36,45 @@ def load_peel(path: Path) -> dict:
     return peel
 
 
+class TagResolver:
+    """resolve_tag для Expander (0.2.1): SHA об'єкта анотованого тегу -> коміт.
+    Береться з refs_cache.json; репозиторія немає (або без tag_objects) — git ls-remote
+    (не в --offline), запис у той самий кеш. save() — до aw.resolve_refs для вкладених uses,
+    щоб той не питав ті самі репозиторії вдруге."""
+
+    def __init__(self, cache_path: Path, offline: bool = False):
+        import threading
+        self.path, self.offline = cache_path, offline
+        try:
+            self.cache = json.loads(cache_path.read_text())
+        except (OSError, ValueError):
+            self.cache = {}
+        self.lock = threading.Lock()
+        self.dirty = False
+
+    def __call__(self, owner: str, repo: str, sha: str):
+        key = f"{owner}/{repo}"
+        with self.lock:
+            info = self.cache.get(key)
+            if (info is None or "error" in info or "tag_objects" not in info) and not self.offline:
+                from netcache import now_iso
+                info = aw.ls_remote(owner, repo)
+                info["fetched_at"] = now_iso()
+                self.cache[key] = info
+                self.dirty = True
+        if not info or "error" in info:
+            return None
+        for name, obj in (info.get("tag_objects") or {}).items():
+            if obj == sha:
+                return (info.get("tags") or {}).get(name)
+        return None
+
+    def save(self):
+        if self.dirty:
+            self.path.write_text(json.dumps(self.cache, indent=1, sort_keys=True))
+            self.dirty = False
+
+
 def init_s2(u):
     """cache_mode / cache_detail лишаються як в етапі 1; уточнення етапу 2 — у *_s2."""
     u.setdefault("cache_mode_s2", u["cache_mode"])
@@ -428,7 +467,9 @@ def run(args, parsed, all_rows, out: Path, pkg_meta: dict):
 
     netdir = Path(args.netcache) if args.netcache else args.corpus / "netcache"
     raw = RawCache(netdir, offline=args.offline)
-    exp = Expander(raw, max_depth=args.expand_depth, peel=load_peel(out / "refs_cache.json"))
+    tagres = TagResolver(out / "refs_cache.json", offline=args.offline or not args.resolve_refs)
+    exp = Expander(raw, max_depth=args.expand_depth, peel=load_peel(out / "refs_cache.json"),
+                   resolve_tag=tagres)
     summary = {"expand_depth": args.expand_depth, "netcache": str(netdir)}
     extra = defaultdict(dict)
 
@@ -446,6 +487,7 @@ def run(args, parsed, all_rows, out: Path, pkg_meta: dict):
 
     with ThreadPoolExecutor(args.workers) as ex:
         results = list(ex.map(do_one, work))
+    tagres.save()
 
     # ref-класи вкладених віддалених uses (тег/гілка) — той самий refs_cache.json
     nested_flat = [c for _, _, _, n in results for c in n]
@@ -595,6 +637,7 @@ def run(args, parsed, all_rows, out: Path, pkg_meta: dict):
 
     summary["raw_fetch"] = dict(raw.stats)
     summary["snapshot"] = raw.snapshot_range()
+    tagres.save()  # тег-об'єкти з п. 2 (інші workflow репозиторію) — теж у refs_cache.json
     return nested_all, extra, repo_rows, pin_rows, net_rows, summary
 
 

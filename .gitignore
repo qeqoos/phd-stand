@@ -16,3 +16,8 @@ results/*/analysis-*/refs_cache.json
 
 # звіт без тегу перезаписується кожним запуском; тегові (_v1fix_frozen, _v1fix2) лишаються
 analyzer/validation/v1b/eval_report.md
+
+# кеш мережі етапу 2 (git-клони ~3.3 GB); знімок raw — в netcache-raw-*.tgz
+results/*/netcache-*/
+# refs фінального прогону потрібні для відтворення (вкладені actions — 05.12.2026)
+!results/*/analysis-s2-v1fix2-20261130/refs_cache.json

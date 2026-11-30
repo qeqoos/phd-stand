@@ -83,20 +83,46 @@ def checkout_overrides(doc) -> dict:
     return res
 
 
+SHA40 = re.compile(r"[0-9a-f]{40}")
+
+
 class Expander:
-    def __init__(self, raw, max_depth: int = 2, peel: dict | None = None):
+    def __init__(self, raw, max_depth: int = 2, peel: dict | None = None, resolve_tag=None):
         self.raw = raw
         self.peel = peel or {}  # SHA анотованого тегу -> коміт (raw.githubusercontent не знає тег-об'єктів)
+        # 0.2.1: resolve_tag(owner, repo, sha) -> коміт | None. Викликається після 404 за 40-hex ref,
+        # якого немає в peel (вкладені actions: їхні refs ще не в refs_cache.json на старті).
+        # Без цього результат залежав від стану refs_cache.json (перший прогін ≠ другий).
+        self.resolve_tag = resolve_tag
         self.max_depth = max_depth
         self.meta_cache: dict = {}
         self.wf_cache: dict = {}
 
     # ------------------------------------------------------------ завантаження й розбір
+    def _repeel(self, owner, repo, ref):
+        """Після 404: чи не є 40-hex ref об'єктом анотованого тегу? -> коміт або None."""
+        if not self.resolve_tag or not SHA40.fullmatch(ref):
+            return None
+        commit = self.resolve_tag(owner, repo, ref)
+        if commit and commit != ref:
+            self.peel[ref] = commit
+            return commit
+        return None
+
     def action_meta(self, owner, repo, ref, subdir) -> dict:
         key = (owner.lower(), repo.lower(), ref, subdir)
         if key in self.meta_cache:
             return self.meta_cache[key]
         ref = self.peel.get(ref, ref)
+        res = self._load_meta(owner, repo, ref, subdir)
+        if res["status"] == "not_found":
+            commit = self._repeel(owner, repo, ref)
+            if commit:
+                res = self._load_meta(owner, repo, commit, subdir)
+        self.meta_cache[key] = res
+        return res
+
+    def _load_meta(self, owner, repo, ref, subdir) -> dict:
         base = f"{subdir.strip('/')}/" if subdir.strip("/") else ""
         res = {"status": "not_found", "runs": "", "image": "", "steps": [], "defaults": {},
                "lines": [], "file": ""}
@@ -122,7 +148,6 @@ class Expander:
                        defaults=_input_defaults(doc.get("inputs")),
                        steps=(runs.get("steps") or []) if typ == "composite" else [])
             break
-        self.meta_cache[key] = res
         return res
 
     def workflow(self, owner, repo, ref, path) -> dict:
@@ -130,6 +155,15 @@ class Expander:
         if key in self.wf_cache:
             return self.wf_cache[key]
         ref = self.peel.get(ref, ref)
+        res = self._load_wf(owner, repo, ref, path)
+        if res["status"] == "not_found":
+            commit = self._repeel(owner, repo, ref)
+            if commit:
+                res = self._load_wf(owner, repo, commit, path)
+        self.wf_cache[key] = res
+        return res
+
+    def _load_wf(self, owner, repo, ref, path) -> dict:
         text = self.raw.get(owner, repo, ref, path)
         res = {"status": "not_found", "file": f"{owner}/{repo}@{ref}:{path}"}
         if text is None:
@@ -147,7 +181,6 @@ class Expander:
                            checkout=checkout_overrides(doc))
             except Exception as e:  # noqa: BLE001
                 res.update(status="parse_error", error=str(e)[:120])
-        self.wf_cache[key] = res
         return res
 
     # ------------------------------------------------------------ ціль `uses:`
