@@ -9,7 +9,7 @@ W31,cache,можливо,точно,розмітка,точно,actions/cache/re
 W34,cache,можливо,точно,розмітка,точно,actions/cache@v3 у job publish,TRUE,
 W32,cache,можливо,немає,розмітка,немає,setup-node v4 без cache: — автокешу немає (лише v5+),TRUE,
 W33,cache,можливо,немає,розмітка,немає,setup-node v3.9.1 без cache: — автокешу немає,TRUE,
-W21,cache,можливо,немає,обмеження,можливо,кеш у віддаленому reusable workflow — невидимий для етапу 1 (етап 2: --expand),TRUE,
+W21,cache,можливо,немає,обмеження,немає,кешу немає: setup-node v7.1.0 без cache:, pnpm — авто-кеш вимкнено; pnpm/action-setup cache: false (перевірено 05.12),TRUE,
 W26,cache,точно,немає,обмеження,точно,кеш у локальній action ./.github/actions/setup-env (етап 2: --expand),TRUE,
 W27,cache,точно,немає,обмеження,точно,кеш у локальній action ./.github/actions/prepare (етап 2: --expand),TRUE,
 W40,cache,можливо,немає,обмеження,можливо,кеш у локальній action $/.github/actions/ci-setup залежить від input (етап 2: --expand),TRUE,
