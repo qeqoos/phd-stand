@@ -1,0 +1,3 @@
+# 2026-12-05T10:49:53Z python3 analyzer/analyze_workflows.py results/corpus-20261124-ecosystems-n5000 --resolve-refs --stage2 --netcache results/corpus-20261124-ecosystems-n5000/netcache-20261128 --out results/corpus-20261124-ecosystems-n5000/analysis-s2-v022-20261205
+1843/1843 workflow; uses remote=13695 mutable=6185; wf з незакріпленим={'n': 980, 'pct': 53.2, 'n_unique': 418, 'pct_unique': 56.0}; кеш={'n': 677, 'pct': 36.7, 'n_unique': 262, 'pct_unique': 35.1} -> results/corpus-20261124-ecosystems-n5000/analysis-s2-v022-20261205
+EXIT 0 119s

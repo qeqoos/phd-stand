@@ -223,7 +223,8 @@ class Expander:
                 publish = publish or "uses"
             mode, detail = aw.cache_mode(u, w)
             u.update(step=i, line=ln, level="step", cache_mode=mode, cache_detail=detail,
-                     resolved_sha="", sha_tags="", pin_check="", nested_job="", _with=w)
+                     resolved_sha="", sha_tags="", pin_check="", nested_job="", _with=w,
+                     _if=st.get("if"))  # 0.2.2: умова кроку composite (RQ2, github.event_name)
             rows.append(u)
         return rows, publish
 
@@ -305,6 +306,11 @@ class Expander:
                     c["_with"] = w2
                 pj = wf["info"]["jobs"].get(c["nested_job"], "")
                 c["_nested_publish"] = pj
+                # 0.2.2: умови if: (job, крок) і cache-mode викликаного workflow (job > workflow)
+                c["_conds"] = list(u.get("_conds") or []) + [job.get("if") if isinstance(job, dict) else None,
+                                                             node.get("if") if isinstance(node, dict) and c["level"] == "step" else None]
+                c["_cm_called"] = ((job.get("cache-mode") if isinstance(job, dict) else None)
+                                   or wf["doc"].get("cache-mode") or u.get("_cm_called"))
                 c["_checkout_override"] = wf["checkout"].get(c["nested_job"], False)
             via = "reusable_workflow"
             nested_publish = ""
@@ -315,6 +321,8 @@ class Expander:
             for c in children:
                 c["_nested_publish"] = ""
                 c["_checkout_override"] = ctx.get("checkout_override", False)
+                c["_conds"] = list(u.get("_conds") or []) + [c.pop("_if", None)]
+                c["_cm_called"] = u.get("_cm_called")
             via = "composite"
         u["_nested_publish_run"] = nested_publish
         out = []
@@ -355,6 +363,9 @@ def expand_workflow(expander: Expander, rows: list, text: str, meta: dict) -> li
             st = steps[u["step"]] if isinstance(u["step"], int) and u["step"] < len(steps) else {}
             given = (st.get("with") or {}) if isinstance(st, dict) else {}
         u["_with"] = given if isinstance(given, dict) else {}
+        # 0.2.2: умови if: job і кроку рівня 0 (для вкладених — дописуються в Expander.expand)
+        u["_conds"] = [job.get("if") if isinstance(job, dict) else None,
+                       st.get("if") if u["level"] != "job" and isinstance(st, dict) else None]
         ctx = {"owner": ws[0], "repo": ws[1], "ref": ws[2], "workspace": ws,
                "checkout_override": co.get(u["job"], False)} if ws else \
               {"owner": "", "repo": "", "ref": "", "workspace": None}

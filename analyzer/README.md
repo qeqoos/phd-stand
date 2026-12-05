@@ -1,6 +1,6 @@
 # analyzer — статичний аналіз workflow (P2, RQ1–RQ2)
 
-`analyze_workflows.py` (0.2.0) — Python ≥3.9 + PyYAML. Вхід — каталог корпусу від `corpus/collect_provenance.py`.
+`analyze_workflows.py` (0.2.2; етап 2 — з 0.2.0) — Python ≥3.9 + PyYAML. Вхід — каталог корпусу від `corpus/collect_provenance.py`.
 Модулі етапу 2: `netcache.py` (raw.githubusercontent + git з кешем на диску), `expand.py` (розгортання),
 `stage2.py` (п. 2–5 і підсумки); `compare_zizmor.py` — порівняння з zizmor.
 
@@ -107,4 +107,31 @@ SHA об'єкта анотованого тегу (`@<tag-object-sha>`) розг
 - `./` у step розв'язується як репозиторій релізу на коміті (типовий checkout); якщо checkout інший — позначка `workspace_uncertain`, вміст усе одно з коміту релізу.
 - Вміст за тегом/гілкою — на дату `fetched_at`, не на дату релізу; для SHA — точний.
 - Глибина розгортання обмежена (`depth_limit` рахується окремо).
-- `cache-poisoning`-ризик RQ2 — структурний (хто пише / хто читає), без звірки ключів кешу.
+- `rq2_shared_cache_struct` (= `_definite`, 0.2.1) — структурний (хто пише / хто читає); уточнення — у 0.2.2 (нижче).
+
+## 0.2.2: RQ2 «спільний кеш» (TanStack/Ultralytics)
+
+Кожне правило — окрема колонка `workflows.csv`, щоб розкласти вплив. `rq2_shared_cache_definite`/`_possible` — аліаси 0.2.1 (= `rq2_shared_cache_struct`), старі скрипти працюють. Звірка з ручним розбором — `validation/manual-2026-12/v022-check.md`.
+
+| Колонка | Правило |
+|---|---|
+| `rq2_shared_cache_struct` | 0.2.1: інший workflow з `pull_request_target`/`workflow_run` пише кеш (definite), релізний читає (definite) |
+| `rq2_sc_rule_if` / `_keys` / `_platform` / `_reader` | struct + лише одне правило (2 / 3 / 1 / 4) — для розкладу |
+| `rq2_shared_cache_keys` (`_possible`) | struct + запис за ненадійної події з огляду на `if:` (2) + сумісність ключа й path писача і читача = definite (≥ possible) (3) |
+| `rq2_shared_cache_effective` (`_possible`) | keys + режим платформи на дату збірки (1) |
+| `rq2_shared_cache_keys_publish_reader`, `rq2_shared_cache_publish_reader` | keys / effective + читач — привілейований job (OIDC ∪ публікація) (4); `rq2_shared_cache_reader_kind` = publish / nonpriv |
+| `rq2_shared_cache_s2_struct`, `rq2_shared_cache_s2` | релізний workflow читає кеш ∧ job ненадійного workflow (за ненадійної події) виконує код зовнішнього автора; `_s2` — ще й токен кешу з правом запису на дату збірки; `_s2_writer` — той самий job ще й пише кеш; підтипи `rq2_s2_checkout_head`, `_run_artifact`, `_agent_shell` (5) |
+| `build_time_rekor`, `build_cache_ro_regime`, `build_near_cache_ro_change` | мінімальний `integratedTime` з `attestations/<pkg>@<ver>.json`; ≥ 2026-06-26T00:00Z; ±2 доби — для аналізу чутливості |
+| `rq2_shared_cache_pairs` | пари `писач.yml:job:action->job читача:action=клас[/trusted_ev]/rw|ro` (без класу none) |
+
+`repo_workflows.csv` (нові колонки): `cache_write_untrusted_ev` (записів, що можуть виконатися за ненадійної події), `cache_mode_decl` (`wf:<mode>`, `<job>:<mode>`), `s2_checkout_head` / `s2_run_artifact` / `s2_agent_shell` (job за ненадійних подій).
+
+1. **Режим платформи** (GitHub docs «Dependency caching» і changelog 2026-06-26, 2026-09-10; перевірено 05.12.2026). З 26.06.2026 події, що їх може запустити не-колаборант, у контексті default branch отримують read-only кеш-токен; записують у цю область лише `push`, `workflow_dispatch`, `repository_dispatch`, `delete`, `registry_package`, `page_build`, `schedule`; `pull_request` — окрема область (merge-ref). Явний `cache-mode: write|write-only` (job перекриває workflow; для reusable — режим викликача, якщо явний, інакше режим викликаного) знімає обмеження. Для збірок ≥ 26.06 ненадійний писач рахується лише з таким режимом у job, що пише. Дата невідома → як до зміни (консервативно).
+2. **`if:` за `github.event_name`** — на job, кроці, кроках composite і job/кроках reusable workflow (ланцюжок умов). Множина можливих подій = тригери файла ∩ явні переліки з кон'юнктів (`event_name == 'x'`, `contains(fromJSON('[…]'), github.event_name)`, диз'юнкція таких). `||` на верхньому рівні з іншими умовами, `!`, `!=` — не обмежують (консервативно). Мішані тригери (`pull_request_target` + `push`) враховуються лише записи, можливі за ненадійних подій.
+3. **Ключі.** setup-node: `node-cache-<os>-<arch>-<pm>-<hash lockfile>` (pm із `cache:` або npm для авто-кешу; `cache-dependency-path`); `pnpm/action-setup`, `pnpm/setup`: сховище pnpm + hash lockfile (формат префікса не звірено: між цими двома — possible); `actions/cache[/save|/restore]`: `key`, `restore-keys`, `path` з `with:` (`runner.os`/`runner.arch`/`hashFiles(літерали)` — детерміновані, інші `${{ }}` — невідомі). Пошук як у GitHub: точний key → префікс key → `restore-keys`. definite — однаковий path і збіг/префікс; possible — динамічні частини; none — різні path або префікси. Інші actions — лише за сімейством (той самий action → possible, інший → none). ОС/архітектура runner-а не порівнюються.
+4. **Привілеї читача** — job релізного workflow з публікацією або `id-token: write` (як у RQ1); job, що викликає reusable workflow, оцінюється за власними правами в релізному файлі.
+5. **S2** (евристики, без претензії на повноту): `checkout_head` — `actions/checkout` з `ref`/`repository` = `pull_request.head.*`, `github.head_ref`, `workflow_run.head_*`, `refs/pull/<N>/…`, або `git checkout|fetch|switch|reset|pull` / `gh pr checkout` у `run:` з таким виразом (і через env); `run_artifact` — після `download-artifact` шлях артефакту в команді запуску, `uses: ./<шлях>` або артефакт у корені workspace + запуск пакетного менеджера / `./…`; `agent_shell` — `--allow-all-tools`, `--allowedTools … Bash`, `allowed_tools: … Bash`, `--dangerously-skip-permissions`, `--yolo`, `--dangerously-bypass-approvals-and-sandbox` у `run:` або `with:` (шаблон Clinejection). Не враховано: вміст composite/reusable, викликаних ненадійним job; гейти на автора (`dependabot[bot]`, той самий репозиторій, мітка мейнтейнера) — тому `_s2_struct` — верхня оцінка. `_s2` не вимагає сумісності ключів: виконання коду з кеш-токеном дозволяє записати довільний ключ (Cacheract), тому досить того, що реліз кеш читає.
+6. **Дедуплікація** (`summary.json`, `stage2.workflow_shares.rq2_*`): `n_unique` — перший рядок на sha256 (як 0.2.1, залежить від порядку); `n_unique_any` — sha256 True, якщо True хоч на одному коміті/пакеті; `n_rcp` — за (repo, commit, path); `ci_*` — Вілсон 95 %.
+
+Не змінено: `UNTRUSTED_TRIGGERS` = {`pull_request_target`, `workflow_run`} (структурне визначення RQ2; `issues`, `issue_comment` тощо не рахуються ненадійними писачами); `pull_request_target` до не-default base-гілки вважається областю default branch.
+

@@ -364,5 +364,293 @@ class RepoColumns(unittest.TestCase):
         self.assertTrue(stage2.cache_writes(s))
 
 
+# =========================================================================== 0.2.2: RQ2 shared cache
+
+import datetime as _dt  # noqa: E402
+
+BEFORE = _dt.datetime(2026, 6, 12, tzinfo=_dt.timezone.utc)
+AFTER = _dt.datetime(2026, 7, 1, tzinfo=_dt.timezone.utc)
+
+
+def scan_text(text, files=None):
+    """Рядок repo_workflows для одного workflow-писача (як RepoScanner.scan, без мережі)."""
+    rows, info = aw.analyze_text(text, {})
+    exp = Expander(FakeRaw(files or {}))
+    nested = expand_workflow(exp, rows, text, {"repository": "https://github.com/me/pkg", "git_commit": COMMIT})
+    allr = rows + nested
+    for u in allr:
+        stage2.init_s2(u)
+    r = {"path": ".github/workflows/w.yml", "status": "ok",
+         "untrusted": ";".join(t for t in info["triggers"] if t in aw.UNTRUSTED_TRIGGERS),
+         "cache_write_definite": sum(map(stage2.cache_writes, allr))}
+    stage2.RepoScanner._v022(r, text, allr, info["triggers"])
+    return r
+
+
+def release_readers(text):
+    rows, info = aw.analyze_text(text, {})
+    exp = Expander(FakeRaw({}))
+    nested = expand_workflow(exp, rows, text, {"repository": "https://github.com/me/pkg", "git_commit": COMMIT})
+    for u in rows + nested:
+        stage2.init_s2(u)
+    pub = {j for j, p in info["jobs"].items() if p}
+    return stage2.reader_specs(rows + nested, pub)
+
+
+REL = """
+on: {push: {tags: ['v*']}}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v6
+        with: {cache: yarn}
+  publish:
+    permissions: {id-token: write}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v6
+        with: {cache: yarn}
+      - run: npm publish --provenance
+"""
+WRITER_YARN = """
+on: [pull_request_target, push]
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v6
+        with: {cache: yarn}
+"""
+
+
+def cols(writer, readers=None, btime=BEFORE, rel=REL):
+    readers = release_readers(rel) if readers is None else readers
+    files = [{"path": ".github/workflows/r.yml", "status": "ok", "untrusted": ""}, writer]
+    return stage2.repo_columns("ok", files, ".github/workflows/r.yml", True, False, readers, btime)
+
+
+class RQ2Events(unittest.TestCase):
+    def test_event_restriction(self):
+        er = stage2.event_restriction
+        self.assertEqual(er("github.event_name == 'issues'"), {"issues"})
+        self.assertEqual(er("contains(fromJSON('[\"push\",\"workflow_dispatch\",\"schedule\"]'), github.event_name)"),
+                         {"push", "workflow_dispatch", "schedule"})
+        self.assertEqual(er("(github.event_name == 'push' || github.event_name == 'schedule')"), {"push", "schedule"})
+        self.assertIsNone(er("github.event_name != 'pull_request_target'"))
+        self.assertIsNone(er("!contains(fromJSON('[\"push\"]'), github.event_name)"))
+
+    def test_events_allowed_conservative(self):
+        ea = stage2.events_allowed
+        trig = ["pull_request_target", "push", "issues"]
+        self.assertEqual(ea(["${{ github.event_name == 'issues' && contains(github.event.label.name, 'x') }}"], trig),
+                         {"issues"})
+        # диз'юнкція з іншою умовою — не обмеження
+        self.assertEqual(ea(["github.event_name == 'push' || github.actor == 'bot'"], trig), set(trig))
+        # кон'юнкція з переліком довірених подій (dd-trace)
+        c = "steps.e.outputs.skip != 'true' &&\n contains(fromJSON('[\"push\",\"workflow_dispatch\",\"schedule\"]'), github.event_name)"
+        self.assertEqual(ea([None, c], trig), {"push"})
+
+    def test_mixed_triggers(self):
+        """pull_request_target + push: запис лише за push (if:) — не ненадійний; без if: — ненадійний."""
+        w = scan_text(WRITER_YARN.replace("      - uses: actions/setup-node@v6",
+                                          "      - if: github.event_name == 'push'\n        uses: actions/setup-node@v6"))
+        self.assertEqual(w["cache_write_untrusted_ev"], 0)
+        c = cols(w)
+        self.assertTrue(c["rq2_shared_cache_struct"] and c["rq2_shared_cache_definite"])  # аліас = struct
+        self.assertFalse(c["rq2_sc_rule_if"] or c["rq2_shared_cache_keys"] or c["rq2_shared_cache_effective"])
+        w = scan_text(WRITER_YARN)
+        self.assertEqual(w["cache_write_untrusted_ev"], 1)
+        self.assertTrue(cols(w)["rq2_shared_cache_effective"])
+
+    def test_if_in_composite(self):
+        """Умова кроку composite action (expo/dd-trace): запис лише за довірених подій."""
+        files = {"org/guard/v1/action.yml": """
+runs:
+  using: composite
+  steps:
+    - uses: actions/cache/restore@v5
+      with: {path: x.json, key: k}
+    - if: >-
+        steps.e.outputs.skip != 'true' &&
+        contains(fromJSON('["push","workflow_dispatch","schedule"]'), github.event_name)
+      uses: actions/cache/save@v5
+      with: {path: x.json, key: k}
+"""}
+        wf = "on: [pull_request_target, push, schedule]\njobs:\n  g:\n    runs-on: x\n    steps:\n      - uses: org/guard@v1\n"
+        w = scan_text(wf, files)
+        self.assertEqual(w["cache_write_definite"], 1)
+        self.assertEqual(w["cache_write_untrusted_ev"], 0)
+        self.assertEqual(w["_writers"][0]["events"], ["push", "schedule"])
+
+    def test_job_if_event_not_untrusted(self):
+        wf = WRITER_YARN.replace("  a:\n", "  a:\n    if: github.event_name == 'issues' && true\n").replace(
+            "[pull_request_target, push]", "[issues, pull_request_target]")
+        self.assertEqual(scan_text(wf)["cache_write_untrusted_ev"], 0)
+
+
+class RQ2Keys(unittest.TestCase):
+    def spec(self, aid, w, mode="explicit"):
+        u = aw.parse_uses(aid + "@v1")
+        u["_with"], u["cache_mode_s2"] = w, mode
+        return stage2.cache_spec(u)
+
+    def test_definite_setup_node(self):
+        """react-native: setup-node yarn ↔ setup-node yarn — definite."""
+        a = self.spec("actions/setup-node", {"cache": "yarn"})
+        self.assertEqual(stage2.key_compat(a, self.spec("actions/setup-node", {"cache": "yarn"})), "definite")
+        self.assertEqual(stage2.key_compat(a, self.spec("actions/setup-node", {"cache": "pnpm"})), "none")
+        self.assertEqual(stage2.key_compat(a, self.spec("actions/setup-node", {"cache": "yarn",
+                                                                          "cache-dependency-path": "x/yarn.lock"})), "none")
+
+    def test_definite_restore_keys_prefix(self):
+        w = self.spec("actions/cache", {"path": "node_modules", "key": "${{ runner.os }}-nm-${{ hashFiles('yarn.lock') }}"})
+        r = self.spec("actions/cache/restore", {"path": "node_modules", "key": "${{ runner.os }}-nm-zzz",
+                                                "restore-keys": "${{ runner.os }}-nm-"})
+        self.assertEqual(stage2.key_compat(w, r), "definite")
+
+    def test_possible_dynamic(self):
+        w = self.spec("actions/cache", {"path": "out", "key": "build-${{ steps.k.outputs.key }}"})
+        r = self.spec("actions/cache", {"path": "out", "key": "build-${{ github.sha }}"})
+        self.assertEqual(stage2.key_compat(w, r), "possible")
+        self.assertEqual(stage2.key_compat(self.spec("actions/setup-node", {"cache": "${{ inputs.pm }}"}),
+                                           self.spec("actions/setup-node", {"cache": "yarn"})), "possible")
+        self.assertEqual(stage2.key_compat(self.spec("pnpm/setup", {"cache": True}),
+                                           self.spec("pnpm/action-setup", {"cache": True})), "possible")
+
+    def test_none(self):
+        """agentscan-cache-<actor> проти setup-node; react: різні префікси й path."""
+        ag = self.spec("actions/cache", {"path": ".agentscan-cache", "key": "agentscan-cache-${{ github.actor }}",
+                                         "restore-keys": "agentscan-cache-"})
+        self.assertEqual(stage2.key_compat(ag, self.spec("actions/setup-node", {"cache": "yarn"})), "none")
+        w = self.spec("actions/cache", {"path": "**/node_modules",
+                                        "key": "runtime-release-node_modules-v6-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('yarn.lock') }}"})
+        r = self.spec("actions/cache", {"path": "scripts/release/node_modules",
+                                        "key": "release-scripts-node_modules-v1-${{ runner.arch }}-${{ runner.os }}-${{ hashFiles('scripts/release/yarn.lock') }}"})
+        self.assertEqual(stage2.key_compat(w, r), "none")
+        r2 = dict(r, path=w["path"])  # той самий path, різні префікси
+        self.assertEqual(stage2.key_compat(w, r2), "none")
+
+    def test_keys_column(self):
+        wf = WRITER_YARN.replace("{cache: yarn}", "{cache: pnpm}")
+        c = cols(scan_text(wf))
+        self.assertTrue(c["rq2_shared_cache_struct"])
+        self.assertFalse(c["rq2_shared_cache_keys"] or c["rq2_sc_rule_keys"])
+
+
+class RQ2Platform(unittest.TestCase):
+    def test_date_before_after(self):
+        w = scan_text(WRITER_YARN)
+        b, a = cols(w, btime=BEFORE), cols(w, btime=AFTER)
+        self.assertTrue(b["rq2_shared_cache_effective"] and b["rq2_sc_rule_platform"])
+        self.assertFalse(a["rq2_shared_cache_effective"] or a["rq2_sc_rule_platform"])
+        self.assertTrue(a["rq2_shared_cache_keys"])  # ключі без режиму платформи
+        self.assertEqual((b["build_cache_ro_regime"], a["build_cache_ro_regime"]), (False, True))
+        near = cols(w, btime=_dt.datetime(2026, 6, 27, 12, tzinfo=_dt.timezone.utc))
+        self.assertTrue(near["build_near_cache_ro_change"] and not a["build_near_cache_ro_change"])
+        self.assertTrue(cols(w, btime=None)["rq2_shared_cache_effective"])  # дата невідома — як до зміни
+        self.assertEqual(stage2.build_time.__name__, "build_time")
+
+    def test_cache_mode_job_overrides_workflow(self):
+        wf = WRITER_YARN.replace("jobs:\n", "cache-mode: read\njobs:\n").replace("  a:\n", "  a:\n    cache-mode: write\n")
+        w = scan_text(wf)
+        self.assertEqual(w["_writers"][0]["cm"], "write")
+        self.assertTrue(cols(w, btime=AFTER)["rq2_shared_cache_effective"])
+        wf2 = WRITER_YARN.replace("jobs:\n", "cache-mode: write-only\njobs:\n").replace("  a:\n", "  a:\n    cache-mode: read\n")
+        self.assertFalse(cols(scan_text(wf2), btime=AFTER)["rq2_shared_cache_effective"])
+        wf3 = WRITER_YARN.replace("jobs:\n", "cache-mode: write-only\njobs:\n")
+        self.assertTrue(cols(scan_text(wf3), btime=AFTER)["rq2_shared_cache_effective"])
+        self.assertIn("wf:write-only", scan_text(wf3)["cache_mode_decl"])
+
+    def test_build_time_from_attestation(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "a.json"
+            p.write_text(json.dumps({"attestations": [{"x": {"integratedTime": "1787331984"}},
+                                                      {"y": {"integratedTime": "1787331915"}}]}))
+            self.assertEqual(stage2.build_time(p).timestamp(), 1787331915)
+            self.assertIsNone(stage2.build_time(Path(d) / "missing.json"))
+        self.assertEqual(stage2.attestation_path(Path("/c"), "@a/b", "1.0").name, "@a__b@1.0.json")
+
+
+class RQ2Reader(unittest.TestCase):
+    def test_publish_vs_nonpriv_reader(self):
+        rd = release_readers(REL)
+        self.assertEqual(sorted((r["job"], r["priv"]) for r in rd), [("publish", True), ("test", False)])
+        c = cols(scan_text(WRITER_YARN), rd)
+        self.assertTrue(c["rq2_shared_cache_publish_reader"])
+        self.assertEqual(c["rq2_shared_cache_reader_kind"], "nonpriv;publish")
+        only_test = [r for r in rd if not r["priv"]]
+        c = cols(scan_text(WRITER_YARN), only_test)
+        self.assertTrue(c["rq2_shared_cache_effective"])
+        self.assertFalse(c["rq2_shared_cache_publish_reader"] or c["rq2_sc_rule_reader"])
+
+
+class RQ2S2(unittest.TestCase):
+    def flags(self, steps, env=None):
+        return stage2.s2_job_flags({"steps": steps, "env": env or {}})
+
+    def test_checkout_head(self):
+        self.assertEqual(self.flags([{"uses": "actions/checkout@v4",
+                                      "with": {"ref": "${{ github.event.pull_request.head.sha }}"}}]), {"checkout_head"})
+        self.assertEqual(self.flags([{"uses": "actions/checkout@v4",
+                                      "with": {"ref": "${{ github.event.workflow_run.head_sha }}"}}]), {"checkout_head"})
+        self.assertEqual(self.flags([{"run": 'git fetch origin "$HEAD" && git checkout FETCH_HEAD'}],
+                                    {"HEAD": "${{ github.event.pull_request.head.sha }}"}), {"checkout_head"})
+        self.assertEqual(self.flags([{"run": "gh pr checkout 12"}]), {"checkout_head"})
+        # base (за замовчуванням) і head лише як дані — не S2
+        self.assertEqual(self.flags([{"uses": "actions/checkout@v4"},
+                                     {"run": "echo ${{ github.event.pull_request.head.sha }}"}]), set())
+
+    def test_run_artifact(self):
+        dl = {"uses": "actions/download-artifact@v4", "with": {"name": "x", "path": "temp/bin"}}
+        self.assertEqual(self.flags([dl, {"run": "bash temp/bin/run.sh"}]), {"run_artifact"})
+        self.assertEqual(self.flags([dl, {"run": "./temp/bin/tool --x"}]), {"run_artifact"})
+        self.assertEqual(self.flags([dl, {"uses": "./temp/bin/action"}]), {"run_artifact"})
+        # vuejs/core size-report: артефакт — лише дані
+        self.assertEqual(self.flags([dl, {"run": "node scripts/size-report.js > r.md"}]), set())
+        root = {"uses": "dawidd6/action-download-artifact@v6", "with": {"name": "x"}}
+        self.assertEqual(self.flags([root, {"run": "npm ci && npm test"}]), {"run_artifact"})
+
+    def test_agent_shell(self):
+        self.assertEqual(self.flags([{"run": "copilot --no-ask-user --allow-all-tools --prompt-file p.txt"}]),
+                         {"agent_shell"})
+        self.assertEqual(self.flags([{"uses": "anthropics/claude-code-action@v1",
+                                      "with": {"claude_args": "--allowedTools \"Bash(npm:*),Read\""}}]), {"agent_shell"})
+        self.assertEqual(self.flags([{"uses": "anthropics/claude-code-action@v1",
+                                      "with": {"claude_args": "--allowedTools Read,Edit"}}]), set())
+
+    def test_s2_columns(self):
+        wf = """
+on: pull_request_target
+jobs:
+  agent:
+    runs-on: x
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ github.event.pull_request.head.sha }}"}
+      - uses: actions/setup-node@v6
+        with: {cache: yarn}
+      - run: yarn && yarn build
+"""
+        w = scan_text(wf)
+        self.assertEqual(w["s2_checkout_head"], "agent")
+        b, a = cols(w, btime=BEFORE), cols(w, btime=AFTER)
+        self.assertTrue(b["rq2_shared_cache_s2"] and b["rq2_shared_cache_s2_writer"] and b["rq2_s2_checkout_head"])
+        self.assertTrue(a["rq2_shared_cache_s2_struct"])
+        self.assertFalse(a["rq2_shared_cache_s2"] or a["rq2_s2_run_artifact"] or a["rq2_s2_agent_shell"])
+
+
+class RQ2Dedup(unittest.TestCase):
+    def test_any_by_sha256(self):
+        """babel release.yml: той самий sha256 True на одному коміті й False на іншому."""
+        def w(sha, commit, v, pkg):
+            return {"package": pkg, "parse_error": "", "workflow_sha256": sha, "repository": "r",
+                    "git_commit": commit, "workflow_path": "p", "rq2_shared_cache_definite": v}
+        rows = [w("A", "c1", False, "p1"), w("A", "c2", True, "p2"), w("B", "c3", False, "p3")]
+        s = stage2.summarize(rows, [], [], {}, None)["workflow_shares"]["rq2_shared_cache_definite"]
+        self.assertEqual((s["n"], s["n_unique"], s["n_unique_any"], s["n_rcp"], s["rcp_total"]), (1, 0, 1, 1, 3))
+        self.assertEqual(stage2.wilson(0, 8), [0.0, 32.4])
+
+
 if __name__ == "__main__":
     unittest.main()

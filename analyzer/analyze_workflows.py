@@ -34,7 +34,7 @@ from pathlib import Path
 
 import yaml
 
-ANALYZER_VERSION = "0.2.1"
+ANALYZER_VERSION = "0.2.2"
 
 # --------------------------------------------------------------------------- YAML
 # GitHub читає workflow як YAML 1.2: `on:` — рядковий ключ, а не True (як у YAML 1.1/PyYAML).

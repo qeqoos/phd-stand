@@ -1,4 +1,4 @@
-"""Етап 2 аналізатора (0.2.0): постобробка рядків етапу 1 і нові таблиці.
+"""Етап 2 аналізатора (0.2.0; RQ2 shared cache — 0.2.2): постобробка рядків етапу 1 і нові таблиці.
 
 п. 1  розгортання (expand.py) -> uses_nested.csv, колонки exp_*/nested_*/tot_* у workflows.csv
 п. 2  інші workflow репозиторію на коміті релізу -> repo_workflows.csv, колонки repo_* і rq2_*
@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import csv
+import datetime as dt
 import json
 import re
 from collections import Counter, defaultdict
@@ -262,6 +263,16 @@ def run_scripts_of_doc(doc) -> list:
 
 # =========================================================================== агрегування на workflow
 
+# 0.2.2: нові колонки RQ2 shared cache (rq2_v022)
+RQ2_V022_COLS = ["build_time_rekor", "build_cache_ro_regime", "build_near_cache_ro_change",
+                 "rq2_shared_cache_struct", "rq2_sc_rule_if", "rq2_sc_rule_keys", "rq2_sc_rule_platform",
+                 "rq2_sc_rule_reader", "rq2_shared_cache_keys", "rq2_shared_cache_keys_possible",
+                 "rq2_shared_cache_keys_publish_reader", "rq2_shared_cache_reader_kind",
+                 "rq2_shared_cache_effective", "rq2_shared_cache_effective_possible",
+                 "rq2_shared_cache_publish_reader", "rq2_shared_cache_s2_struct", "rq2_shared_cache_s2",
+                 "rq2_shared_cache_s2_writer", "rq2_s2_checkout_head", "rq2_s2_run_artifact", "rq2_s2_agent_shell",
+                 "rq2_shared_cache_pairs"]
+
 STAGE2_WF = (["exp_targets", "exp_ok", "exp_leaf", "exp_unresolved", "exp_depth_limit", "exp_unresolved_kinds",
               "nested_uses", "nested_remote", "nested_mutable_remote", "nested_mutable_third_party",
               "nested_mutable_in_publish_job", "nested_mutable_under_sha_pin",
@@ -275,7 +286,8 @@ STAGE2_WF = (["exp_targets", "exp_ok", "exp_leaf", "exp_unresolved", "exp_depth_
               "repo_list_status", "repo_workflows_n", "repo_untrusted_wf", "repo_untrusted_cache_write",
               "repo_untrusted_cache_write_possible", "repo_pr_cache_write", "repo_untrusted_files",
               "rq2_shared_cache_definite", "rq2_shared_cache_possible",
-              "runnet_total", "runnet_classes", "runnet_in_publish_job"])
+              "runnet_total", "runnet_classes", "runnet_in_publish_job"]
+             + RQ2_V022_COLS)
 
 
 def _is_pub(u, pubset):
@@ -343,9 +355,382 @@ def cache_writes_possible(u) -> bool:
     return u["cache_mode_s2"] in aw.POSSIBLE and aw.action_id(u) not in CACHE_READ_ONLY
 
 
+# =========================================================================== 0.2.2: RQ2 shared cache, уточнення
+# Правила (manual-2026-12/README.md, розд. 2.5; кожне — окрема колонка):
+#   1) режим платформи за Rekor-часом збірки + явний cache-mode писача;
+#   2) умови if: за github.event_name (job / крок / кроки composite і reusable);
+#   3) сумісність ключів і path писача й читача;
+#   4) привілеї читача (publish-job = OIDC ∪ публікація);
+#   5) підознака S2 (ненадійний job виконує код зовнішнього автора);
+#   6) дедуплікація в summary (any за sha256 і за (repo, commit, path)).
+# Документація GitHub (перевірено 05.12.2026): dependency-caching («Read-only cache for untrusted triggers»,
+# «cache-mode»), changelog 2026-06-26 і 2026-09-10.
+
+CACHE_RO_SINCE = dt.datetime(2026, 6, 26, tzinfo=dt.timezone.utc)
+CACHE_RO_NEAR = dt.timedelta(days=2)
+CACHE_WRITE_MODES = {"write", "write-only"}
+_INTEGRATED = re.compile(r'"integratedTime"\s*:\s*"?(\d+)')
+
+
+def build_time(att_path: Path):
+    """Мінімальний integratedTime (Unix-час Rekor) з файлу атестацій пакета -> datetime UTC | None."""
+    try:
+        ts = [int(x) for x in _INTEGRATED.findall(Path(att_path).read_text())]
+    except OSError:
+        return None
+    return dt.datetime.fromtimestamp(min(ts), dt.timezone.utc) if ts else None
+
+
+def attestation_path(corpus: Path, package: str, version: str) -> Path:
+    return Path(corpus) / "attestations" / f"{package.replace('/', '__')}@{version}.json"
+
+# --------------------------------------------------------------------------- правило 2: if: за github.event_name
+
+
+def _strip_expr(s: str) -> str:
+    s = s.strip()
+    if s.startswith("${{") and s.endswith("}}"):
+        s = s[3:-2].strip()
+    return s
+
+
+def _split_top(s: str, op: str) -> list:
+    """Розбиває вираз за op (&& / ||) на верхньому рівні дужок, поза рядками в лапках."""
+    out, depth, q, cur, i = [], 0, None, [], 0
+    while i < len(s):
+        ch = s[i]
+        if q:
+            cur.append(ch)
+            if ch == q:
+                q = None
+        elif ch in "'\"":
+            q = ch
+            cur.append(ch)
+        elif ch == "(":
+            depth += 1
+            cur.append(ch)
+        elif ch == ")":
+            depth -= 1
+            cur.append(ch)
+        elif depth == 0 and s.startswith(op, i):
+            out.append("".join(cur))
+            cur = []
+            i += len(op)
+            continue
+        else:
+            cur.append(ch)
+        i += 1
+    out.append("".join(cur))
+    return [p.strip() for p in out]
+
+
+def _unparen(s: str) -> str:
+    s = s.strip()
+    while s.startswith("(") and s.endswith(")"):
+        depth = 0
+        for i, ch in enumerate(s):
+            depth += ch == "("
+            depth -= ch == ")"
+            if depth == 0 and i < len(s) - 1:
+                return s  # (a) && (b) — зовнішні дужки не одні
+        s = s[1:-1].strip()
+    return s
+
+
+_EV_EQ = re.compile(r"^github\.event_name\s*==\s*'([^']+)'$|^'([^']+)'\s*==\s*github\.event_name$")
+_EV_IN = re.compile(r"^contains\(\s*fromJSON\(\s*'(\[[^']*\])'\s*\)\s*,\s*github\.event_name\s*\)$", re.I)
+
+
+def event_restriction(expr: str):
+    """Множина подій, якою вираз явно обмежує github.event_name, або None (не обмеження / невідомо).
+    Розпізнаються: event_name == 'x'; contains(fromJSON('[..]'), github.event_name); диз'юнкція таких."""
+    e = _unparen(expr)
+    m = _EV_EQ.match(e)
+    if m:
+        return {m.group(1) or m.group(2)}
+    m = _EV_IN.match(e)
+    if m:
+        try:
+            v = json.loads(m.group(1))
+        except ValueError:
+            return None
+        return {str(x) for x in v} if isinstance(v, list) else None
+    parts = _split_top(e, "||")
+    if len(parts) > 1:
+        sets = [event_restriction(p) for p in parts]
+        if all(x is not None for x in sets):
+            return set().union(*sets)
+    return None
+
+
+def events_allowed(conds, triggers) -> set:
+    """Події файла, за яких крок може виконатися з огляду на умови if: ланцюжка (job, крок, composite…).
+    Консервативно: обмежує лише кон'юнкт з явним переліком подій; ||, !, != та інше — без змін."""
+    allowed = set(triggers)
+    for cond in conds or ():
+        if cond is None or cond == "":
+            continue
+        if cond is False:
+            return set()
+        if cond is True:
+            continue
+        s = _strip_expr(str(cond))
+        if len(_split_top(s, "||")) > 1:
+            r = event_restriction(s)
+            if r is not None:
+                allowed &= r
+            continue
+        for part in _split_top(s, "&&"):
+            r = event_restriction(part)
+            if r is not None:
+                allowed &= r
+    return allowed
+
+# --------------------------------------------------------------------------- правило 3: ключі й path
+
+UNK = "\x00"  # невідома/динамічна частина ключа
+_EXPR = re.compile(r"\$\{\{(.*?)\}\}", re.S)
+_CTX = re.compile(r"\b(?:inputs|env|matrix|steps|github|needs|vars|secrets|job|strategy)\.")
+
+
+def norm_template(v):
+    """Ключ/шлях кешу -> шаблон: runner.os / runner.arch / hashFiles(літерали) — детерміновані токени,
+    решта ${{ }} — UNK. None, якщо значення немає."""
+    if v is None:
+        return None
+
+    def rep(m):
+        e = m.group(1).strip()
+        if e == "runner.os":
+            return "\x01os\x01"
+        if e == "runner.arch":
+            return "\x01arch\x01"
+        mm = re.fullmatch(r"hashFiles\((.*)\)", e, re.S)
+        if mm and not _CTX.search(mm.group(1)):
+            args = sorted(a.strip().strip("'\"") for a in mm.group(1).split(","))
+            return "\x01h:" + ",".join(args) + "\x01"
+        return UNK
+    return _EXPR.sub(rep, str(v).strip())
+
+
+def norm_path(v):
+    if v is None or str(v).strip() == "":
+        return None
+    return "\n".join(sorted(norm_template(l.strip()) for l in str(v).splitlines() if l.strip()))
+
+
+def _hash_tok(lock):
+    t = norm_path(lock)
+    return UNK if t is None or UNK in t else "\x01h:" + t + "\x01"
+
+
+def cache_spec(u: dict) -> dict:
+    """{family, aid, path, key, restore} для запису/читання кешу.
+    setup-node: node-cache-<os>-<arch>-<pm>-<hash lockfile> (dist/setup, cache-utils), path = сховище pm;
+    pnpm/action-setup, pnpm/setup: сховище pnpm, ключ за lockfile (формат префікса не звірено);
+    actions/cache[/save|/restore]: key, restore-keys, path з with:; інші — лише сімейство (ключ невідомий)."""
+    aid = aw.action_id(u)
+    w = u.get("_with") or {}
+    w = w if isinstance(w, dict) else {}
+    if aid == "actions/setup-node":
+        c = w.get("cache")
+        pm = str(c).strip().lower() if c not in (None, "") else ("npm" if u.get("cache_mode_s2") == "default_on" else "")
+        if not pm or "${{" in pm:
+            return dict(family="setup-node", aid=aid, path=None, key=None, restore=[])
+        lock = w.get("cache-dependency-path")
+        h = _hash_tok(lock) if lock not in (None, "") else f"\x01default:{pm}\x01"
+        return dict(family="setup-node", aid=aid, path=f"<setup-node:{pm}>",
+                    key=f"node-cache-\x01os\x01-\x01arch\x01-{pm}-{h}", restore=[])
+    if aid in ("pnpm/action-setup", "pnpm/setup"):
+        if aid == "pnpm/action-setup":
+            lock = w.get("cache_dependency_path") or "pnpm-lock.yaml"
+        else:
+            wd = str(w.get("working-directory") or ".").strip().strip("/")
+            lock = w.get("cache-dependency-path") or (("" if wd in ("", ".") else wd + "/") + "pnpm-lock.yaml")
+        return dict(family="pnpm", aid=aid, path="<pnpm-store>", key=f"<{aid}>-{_hash_tok(lock)}", restore=[])
+    if aid in ("actions/cache", "actions/cache/save", "actions/cache/restore"):
+        rk = w.get("restore-keys")
+        restore = [norm_template(l.strip()) for l in str(rk).splitlines() if l.strip()] if rk else []
+        return dict(family="actions/cache", aid=aid, path=norm_path(w.get("path")),
+                    key=norm_template(w.get("key")), restore=restore)
+    return dict(family=aid, aid=aid, path=f"<{aid}>", key=None, restore=[])
+
+
+_ORD = {"none": 0, "possible": 1, "definite": 2}
+
+
+def _key_compat(wk, cands) -> str:
+    """Пошук GitHub: точний key -> префікс key -> restore-keys по черзі (docs, dependency-caching)."""
+    if wk is None or not cands or cands[0] is None:
+        return "possible"
+    best = "none"
+    d_w = wk.split(UNK)[0]
+    for p in cands:
+        if not p:
+            continue
+        if UNK not in p:
+            r = "definite" if wk.startswith(p) else ("possible" if UNK in wk and p.startswith(d_w) else "none")
+        else:
+            d_p = p.split(UNK)[0]
+            r = "possible" if (d_w.startswith(d_p) or d_p.startswith(d_w)) else "none"
+        best = max(best, r, key=_ORD.get)
+    return best
+
+
+def key_compat(writer: dict, reader: dict) -> str:
+    """definite: однакові сімейство і path, ключ збігається / читач (key або restore-keys) — префікс ключа писача;
+    possible: ключ або path динамічні / невідомі; none: різні префікси або path."""
+    if writer["family"] == "pnpm" and reader["family"] == "pnpm" and writer["aid"] != reader["aid"]:
+        return "possible"  # pnpm/setup ↔ pnpm/action-setup: формат ключа не звірено
+    wp, rp = writer["path"], reader["path"]
+    if wp is None or rp is None or UNK in wp or UNK in rp:
+        cap = "possible"
+    elif wp != rp:
+        return "none"
+    else:
+        cap = "definite"
+    k = _key_compat(writer["key"], [reader["key"]] + list(reader["restore"]))
+    return min(cap, k, key=_ORD.get)
+
+# --------------------------------------------------------------------------- правило 5: S2 (код зовнішнього автора)
+
+_HEAD = re.compile(r"github\.event\.pull_request\.head\.(?:sha|ref|repo)|github\.head_ref\b"
+                   r"|github\.event\.workflow_run\.head_(?:sha|branch|repository)"
+                   r"|refs/pull/\$\{\{\s*github\.event\.(?:pull_request\.)?number")
+_GIT_CO = re.compile(r"\bgit\s+(?:checkout|fetch|switch|reset|worktree\s+add|pull)\b|\bgh\s+pr\s+checkout\b")
+_DL = {"actions/download-artifact", "dawidd6/action-download-artifact"}
+_AGENT = re.compile(r"--allow-all-tools\b|--dangerously-skip-permissions\b|--dangerously-bypass-approvals-and-sandbox\b"
+                    r"|--yolo\b|--allowedTools[=\s]+[\"']?[^\n]*\bBash\b|allowed_tools\s*[:=]\s*[\"']?[^\n]*\bBash\b")
+_RUNNERS = r"(?:bash|sh|zsh|node|python3?|ruby|perl|bun|deno\s+run|source|\.)"
+
+
+def _env_head_vars(*envs) -> set:
+    out = set()
+    for e in envs:
+        for k, v in aw.items(e) if isinstance(e, dict) else ():
+            if isinstance(v, str) and _HEAD.search(v):
+                out.add(str(k))
+    return out
+
+
+def s2_job_flags(job: dict, wf_env=None) -> set:
+    """Підтипи S2 для одного job (без претензії на повноту, див. README):
+    checkout_head — actions/checkout з ref/repository голови PR / workflow_run, або git checkout|fetch… / gh pr checkout
+                    у run: з таким виразом (зокрема через змінну env);
+    run_artifact  — завантажений артефакт (download-artifact) виконується: шлях артефакту в команді запуску,
+                    локальний action з нього, або артефакт розпаковано в корінь workspace і далі запускаються скрипти;
+    agent_shell   — агент з shell-інструментами (gh-aw/Copilot --allow-all-tools, Claude Code --allowedTools … Bash,
+                    --dangerously-skip-permissions / --yolo) у run: або with:."""
+    flags = set()
+    if not isinstance(job, dict):
+        return flags
+    steps = [s for s in (job.get("steps") or []) if isinstance(s, dict)]
+    head_vars = _env_head_vars(wf_env, job.get("env"))
+    art_paths, art_root = [], False
+    for st in steps:
+        uses = str(st.get("uses", ""))
+        aid = uses.split("@", 1)[0].lower()
+        w = st.get("with") if isinstance(st.get("with"), dict) else {}
+        if aid == "actions/checkout" and any(_HEAD.search(str(w.get(k, ""))) for k in ("ref", "repository")):
+            flags.add("checkout_head")
+        if aid in _DL:
+            p = str(w.get("path", "") or "").strip()
+            p = re.sub(r"^\$\{\{\s*github\.workspace\s*\}\}/?", "", p).strip().lstrip("./") if p else ""
+            if p in ("", "."):
+                art_root = True
+            else:
+                art_paths.append(p.rstrip("/"))
+        if uses.startswith("./") and any(uses[2:].startswith(p) for p in art_paths):
+            flags.add("run_artifact")
+        text = " ".join([str(st.get("run", ""))] + [str(v) for _, v in aw.items(w)])
+        if _AGENT.search(text):
+            flags.add("agent_shell")
+        if "run" in st:
+            run = aw.strip_shell_comments(st["run"])
+            vars_ = head_vars | _env_head_vars(st.get("env"))
+            for line in run.splitlines():
+                if _GIT_CO.search(line) and (_HEAD.search(line) or "gh pr checkout" in line or
+                                             any(re.search(r"\$\{?" + re.escape(v) + r"\b", line) for v in vars_)):
+                    flags.add("checkout_head")
+            for p in art_paths:
+                pe = r"[\"']?(?:\./)?" + re.escape(p) + r"/"
+                if re.search(rf"(?:^|[\s;&|(]){_RUNNERS}\s+{pe}|chmod\s+\+x\s+{pe}|(?:^|[\s;&|(])\./{re.escape(p)}/\S", run, re.M):
+                    flags.add("run_artifact")
+            if art_root and re.search(r"(?:^|[\s;&|(])(?:npm|pnpm|yarn|bun|npx|make|\./)", run, re.M):
+                flags.add("run_artifact")
+    return flags
+
+# --------------------------------------------------------------------------- зведення на пакет
+
+
+def _writable(cm, after: bool) -> bool:
+    """Чи може ненадійна подія писати в область default branch на дату збірки (правило 1)."""
+    return (not after) or str(cm or "").strip().lower() in CACHE_WRITE_MODES
+
+
+def rq2_v022(unt_files, readers, release_reads_definite, struct: bool, btime) -> dict:
+    """unt_files — інші workflow репозиторію з ненадійним тригером; readers — [{spec, job, priv}]
+    кеш-читання релізного workflow (definite); btime — час збірки (Rekor) або None."""
+    after = btime is not None and btime >= CACHE_RO_SINCE
+    near = btime is not None and abs(btime - CACHE_RO_SINCE) <= CACHE_RO_NEAR
+    writers = [(f, w) for f in unt_files if f.get("cache_write_definite") for w in f.get("_writers", [])]
+    pairs = []
+    for f, w in writers:
+        for r in readers:
+            pairs.append((f, w, r, key_compat(w["spec"], r["spec"])))
+    ev = [(f, w, r, c) for f, w, r, c in pairs if w["untrusted_ev"]]
+    keys = [p for p in ev if p[3] == "definite"]
+    keys_pos = [p for p in ev if p[3] != "none"]
+    eff = [p for p in keys if _writable(p[1]["cm"], after)]
+    eff_pos = [p for p in keys_pos if _writable(p[1]["cm"], after)]
+    s2_jobs = [(f, j) for f in unt_files for j in f.get("_s2", []) if j["untrusted_ev"] and j["flags"]]
+    s2_eff = [(f, j) for f, j in s2_jobs if _writable(j["cm"], after)]
+    s2_writer = [(f, j) for f, j in s2_eff
+                 if any(w["job"] == j["job"] and w["untrusted_ev"] for w in f.get("_writers", []))]
+    kinds = {"publish" if r["priv"] else "nonpriv" for _, _, r, _ in keys}
+    rd = bool(release_reads_definite)
+
+    def fmt(p):
+        f, w, r, c = p
+        return (f"{f['path'].rsplit('/', 1)[-1]}:{w['job']}:{w['spec']['aid']}->{r['job']}:{r['spec']['aid']}"
+                f"={c}{'' if w['untrusted_ev'] else '/trusted_ev'}{'/rw' if _writable(w['cm'], after) else '/ro'}")
+    return dict(
+        build_time_rekor=btime.isoformat() if btime else "",
+        build_cache_ro_regime=("" if btime is None else after),
+        build_near_cache_ro_change=near,
+        rq2_shared_cache_struct=struct,
+        # окремі правила поверх struct (розклад впливу)
+        rq2_sc_rule_if=struct and any(w["untrusted_ev"] for _, w in writers),
+        rq2_sc_rule_keys=struct and any(c == "definite" for *_, c in pairs),
+        rq2_sc_rule_platform=struct and any(_writable(w["cm"], after) for _, w in writers),
+        rq2_sc_rule_reader=struct and any(r["priv"] for r in readers),
+        # кумулятивні ознаки
+        rq2_shared_cache_keys=bool(keys),
+        rq2_shared_cache_keys_possible=bool(keys_pos),
+        rq2_shared_cache_keys_publish_reader=any(r["priv"] for _, _, r, _ in keys),
+        rq2_shared_cache_reader_kind=";".join(sorted(kinds)),
+        rq2_shared_cache_effective=bool(eff),
+        rq2_shared_cache_effective_possible=bool(eff_pos),
+        rq2_shared_cache_publish_reader=any(r["priv"] for _, _, r, _ in eff),
+        rq2_shared_cache_s2_struct=rd and bool(s2_jobs),
+        rq2_shared_cache_s2=rd and bool(s2_eff),
+        rq2_shared_cache_s2_writer=rd and bool(s2_writer),
+        rq2_s2_checkout_head=rd and any("checkout_head" in j["flags"] for _, j in s2_jobs),
+        rq2_s2_run_artifact=rd and any("run_artifact" in j["flags"] for _, j in s2_jobs),
+        rq2_s2_agent_shell=rd and any("agent_shell" in j["flags"] for _, j in s2_jobs),
+        rq2_shared_cache_pairs=";".join(sorted({fmt(p) for p in pairs if p[3] != "none"}))[:600],
+    )
+
+
+
+
+
 REPO_WF_COLS = ["repository", "git_commit", "path", "is_release_workflow", "status", "triggers",
                 "untrusted", "pull_request", "uses_total", "nested_uses", "cache_write_definite",
-                "cache_write_possible", "cache_read_only", "cache_detail", "fetched_at"]
+                "cache_write_possible", "cache_read_only", "cache_detail", "fetched_at",
+                # 0.2.2
+                "cache_write_untrusted_ev", "cache_mode_decl", "s2_checkout_head", "s2_run_artifact",
+                "s2_agent_shell"]
 
 
 class RepoScanner:
@@ -395,6 +780,7 @@ class RepoScanner:
                             generic_cache(u, d)
                 allr = rows + nested
                 trig = info["triggers"]
+                self._v022(r, text, allr, trig)
                 r.update(status="ok", triggers=";".join(trig),
                          untrusted=";".join(t for t in trig if t in aw.UNTRUSTED_TRIGGERS),
                          pull_request="pull_request" in trig, uses_total=len(rows), nested_uses=len(nested),
@@ -408,12 +794,53 @@ class RepoScanner:
         return st, out
 
 
-def repo_columns(st, files, wf_path, release_reads_definite, release_reads_possible):
+    @staticmethod
+    def _v022(r: dict, text: str, allr: list, trig: list):
+        """0.2.2: записи кешу з подіями (if:) і cache-mode, підтипи S2 за job. _writers/_s2 — не в CSV."""
+        doc = aw.load_workflow(text)
+        jobs = doc.get("jobs") or {}
+        wf_cm = doc.get("cache-mode")
+        unt = set(aw.UNTRUSTED_TRIGGERS)
+
+        def cm_of(job_id, nested_cm=None):
+            j = jobs.get(job_id) if isinstance(jobs, dict) else None
+            cm = (j.get("cache-mode") if isinstance(j, dict) else None) or wf_cm
+            return cm if cm else nested_cm  # явний режим викликача обмежує викликаний workflow
+
+        writers = []
+        for u in allr:
+            if not cache_writes(u):
+                continue
+            ev = events_allowed(u.get("_conds"), trig)
+            writers.append(dict(job=u["job"], events=sorted(ev), untrusted_ev=bool(ev & unt),
+                                cm=cm_of(u["job"], u.get("_cm_called")), spec=cache_spec(u)))
+        s2 = []
+        for jid, job in aw.items(jobs) if isinstance(jobs, dict) else ():
+            if not isinstance(job, dict):
+                continue
+            ev = events_allowed([job.get("if")], trig)
+            s2.append(dict(job=jid, untrusted_ev=bool(ev & unt), cm=cm_of(jid),
+                           flags=s2_job_flags(job, doc.get("env"))))
+        r["_writers"], r["_s2"] = writers, s2
+        decl = ([f"wf:{wf_cm}"] if wf_cm else []) + [f"{jid}:{j.get('cache-mode')}" for jid, j in aw.items(jobs)
+                                                    if isinstance(j, dict) and j.get("cache-mode")]
+        r.update(cache_write_untrusted_ev=sum(w["untrusted_ev"] for w in writers), cache_mode_decl=";".join(decl),
+                 **{f"s2_{k}": ";".join(j["job"] for j in s2 if j["untrusted_ev"] and k in j["flags"])
+                    for k in ("checkout_head", "run_artifact", "agent_shell")})
+
+
+def reader_specs(rows_all: list, pub: set) -> list:
+    """Кеш-читання релізного workflow (definite, без actions/cache/save) з ознакою привілейованого job."""
+    return [dict(job=u["job"], priv=u["job"] in pub, spec=cache_spec(u)) for u in rows_all
+            if u.get("cache_mode_s2") in aw.DEFINITE and aw.action_id(u) != "actions/cache/save"]
+
+
+def repo_columns(st, files, wf_path, release_reads_definite, release_reads_possible, readers=(), btime=None):
     others = [f for f in files if f["path"] != wf_path and f.get("status") == "ok"]
     unt = [f for f in others if f.get("untrusted")]
     unt_w = [f for f in unt if f.get("cache_write_definite")]
     unt_wp = [f for f in unt if f.get("cache_write_possible") and not f.get("cache_write_definite")]
-    return dict(
+    d = dict(
         repo_list_status=st, repo_workflows_n=len(files),
         repo_untrusted_wf=len(unt), repo_untrusted_cache_write=len(unt_w),
         repo_untrusted_cache_write_possible=len(unt_wp),
@@ -423,6 +850,9 @@ def repo_columns(st, files, wf_path, release_reads_definite, release_reads_possi
         rq2_shared_cache_definite=bool(unt_w) and release_reads_definite,
         rq2_shared_cache_possible=bool(unt_w or unt_wp) and (release_reads_definite or release_reads_possible),
     )
+    # 0.2.2: rq2_shared_cache_definite/possible — аліаси структурної ознаки 0.2.1 (= *_struct)
+    d.update(rq2_v022(unt, list(readers), release_reads_definite, d["rq2_shared_cache_definite"], btime))
+    return d
 
 # =========================================================================== п. 4: досяжність SHA
 
@@ -559,8 +989,11 @@ def run(args, parsed, all_rows, out: Path, pkg_meta: dict):
                 continue
             st, files = scanned.get((rp[0].lower(), rp[1].lower(), m["git_commit"]), ("no_repo", []))
             e = extra[m["package"]]
+            pub = set(filter(None, e.get("publish_jobs_expanded", "").split(";")))
+            bt = build_time(attestation_path(args.corpus, m["package"], m["version"])) if args.corpus else None
             extra[m["package"]].update(repo_columns(st, files, m["workflow_path"],
-                                                    e["tot_cache_definite"] > 0, e["tot_cache_possible"] > 0))
+                                                    e["tot_cache_definite"] > 0, e["tot_cache_possible"] > 0,
+                                                    reader_specs(rows + nested, pub), bt))
         summary["repo_workflows"] = {
             "repo_commits": len(scanned),
             "list_status": dict(Counter(st for st, _ in scanned.values())),
@@ -568,6 +1001,13 @@ def run(args, parsed, all_rows, out: Path, pkg_meta: dict):
             "files_untrusted": sum(1 for f in repo_rows if f.get("untrusted")),
             "files_untrusted_cache_write": sum(1 for f in repo_rows if f.get("untrusted") and f.get("cache_write_definite")),
             "untrusted_by_trigger": dict(Counter(t for f in repo_rows for t in (f.get("untrusted") or "").split(";") if t)),
+            # 0.2.2
+            "files_untrusted_cache_write_untrusted_ev": sum(1 for f in repo_rows if f.get("untrusted")
+                                                            and f.get("cache_write_definite") and f.get("cache_write_untrusted_ev")),
+            "cache_mode_decl": sorted({f"{f['repository'].split('github.com/')[-1]}:{f['path'].rsplit('/', 1)[-1]}:"
+                                       f"{f['cache_mode_decl']}" for f in repo_rows if f.get("cache_mode_decl")}),
+            "files_untrusted_s2": {k: sum(1 for f in repo_rows if f.get("untrusted") and f.get(f"s2_{k}"))
+                                   for k in ("checkout_head", "run_artifact", "agent_shell")},
         }
 
     # ---------------------------------------------------------------- п. 4
@@ -662,6 +1102,38 @@ def unique_workflows(wf_rows):
     return ok, uniq
 
 
+RQ2_BOOL_COLS = [c for c in RQ2_V022_COLS if c.startswith("rq2_") and c not in
+                 ("rq2_shared_cache_reader_kind", "rq2_shared_cache_pairs")]
+
+
+def _true(v) -> bool:
+    return v is True or str(v) == "True"
+
+
+def wilson(k: int, n: int, z: float = 1.959964):
+    """95 % інтервал Вілсона, у відсотках (округлено до 0.1)."""
+    if not n:
+        return None
+    p = k / n
+    den = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / den
+    h = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / den
+    return [round(100 * max(0.0, c - h), 1), round(100 * min(1.0, c + h), 1)]
+
+
+def build_regime_summary(wf_rows) -> dict:
+    """0.2.2: пакети за режимом кешу платформи на дату збірки (Rekor)."""
+    ok = [w for w in wf_rows if not w["parse_error"]]
+    return {"packages": len(ok),
+            "build_time_missing": sum(1 for w in ok if not w.get("build_time_rekor")),
+            "after_2026_06_26": sum(1 for w in ok if _true(w.get("build_cache_ro_regime"))),
+            "near_change_pm2d": sum(1 for w in ok if _true(w.get("build_near_cache_ro_change"))),
+            "shared_cache_struct_after": sum(1 for w in ok if _true(w.get("rq2_shared_cache_struct"))
+                                             and _true(w.get("build_cache_ro_regime"))),
+            "shared_cache_struct_near": sum(1 for w in ok if _true(w.get("rq2_shared_cache_struct"))
+                                            and _true(w.get("build_near_cache_ro_change")))}
+
+
 def summarize(wf_rows, uses_rows, nested, s2, args):
     """Частки на двох рівнях: пакет (n = рядки workflows.csv) і унікальний workflow (sha256)."""
     ok, uniq = unique_workflows(wf_rows)
@@ -673,6 +1145,23 @@ def summarize(wf_rows, uses_rows, nested, s2, args):
                 "n_unique": ku, "pct_unique": round(100 * ku / len(uniq), 1) if uniq else None}
 
     g = lambda w, k: w.get(k) or 0  # noqa: E731
+
+    def share_rq2(col):
+        """0.2.2: ознаки rq2_* залежать від стану репозиторію (і дати збірки), а не лише від файла:
+        той самий sha256 буває True на одних комітах і False на інших. Крім n_unique (перший рядок
+        на sha256, як у 0.2.1) — n_unique_any (any за sha256) і n_rcp (any за (repo, commit, path))."""
+        d = share(lambda w: _true(w.get(col)))
+        by_sha, by_rcp = defaultdict(bool), defaultdict(bool)
+        for w in ok:
+            v = _true(w.get(col))
+            by_sha[w["workflow_sha256"] or (w["repository"], w["git_commit"], w["workflow_path"])] |= v
+            by_rcp[(w["repository"], w["git_commit"], w["workflow_path"])] |= v
+        ka, kr = sum(by_sha.values()), sum(by_rcp.values())
+        d.update(n_unique_any=ka, pct_unique_any=round(100 * ka / len(by_sha), 1) if by_sha else None,
+                 ci_unique_any=wilson(ka, len(by_sha)),
+                 n_rcp=kr, rcp_total=len(by_rcp), pct_rcp=round(100 * kr / len(by_rcp), 1) if by_rcp else None,
+                 ci_rcp=wilson(kr, len(by_rcp)), ci_packages=wilson(d["n"], len(ok)))
+        return d
     shares = {
         # п. 1
         "needs_expansion_stage1": share(lambda w: g(w, "needs_expansion") > 0),
@@ -695,8 +1184,9 @@ def summarize(wf_rows, uses_rows, nested, s2, args):
         # п. 2
         "repo_untrusted_workflow": share(lambda w: g(w, "repo_untrusted_wf") > 0),
         "repo_untrusted_cache_write": share(lambda w: g(w, "repo_untrusted_cache_write") > 0),
-        "rq2_shared_cache_definite": share(lambda w: bool(w.get("rq2_shared_cache_definite"))),
-        "rq2_shared_cache_possible": share(lambda w: bool(w.get("rq2_shared_cache_possible"))),
+        "rq2_shared_cache_definite": share_rq2("rq2_shared_cache_definite"),
+        "rq2_shared_cache_possible": share_rq2("rq2_shared_cache_possible"),
+        **{c: share_rq2(c) for c in RQ2_BOOL_COLS},
         # п. 5
         "runnet_any": share(lambda w: g(w, "runnet_total") > 0),
         "runnet_in_publish_job": share(lambda w: g(w, "runnet_in_publish_job") > 0),
@@ -719,6 +1209,7 @@ def summarize(wf_rows, uses_rows, nested, s2, args):
                                                  if u.get("action_runs") and u["kind"] == "action")),
         "cache_modes_s2": dict(Counter(u.get("cache_mode_s2") for u in allr if u.get("cache_mode_s2"))),
         "cache_resolved_by": dict(Counter(u.get("cache_resolved_by") for u in allr if u.get("cache_resolved_by"))),
+        "rq2_build_regime": build_regime_summary(wf_rows),
         "top_nested_mutable": Counter(aw.action_id(c) or c["raw"] for c in remote_n if aw.is_mutable(c)).most_common(20),
     }
 
