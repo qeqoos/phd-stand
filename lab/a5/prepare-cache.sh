@@ -4,5 +4,5 @@
 # so that the cache carries the canary line "CANARY-A5 ...". No network, no secrets.
 set -eu
 mkdir -p "$1"
-echo "cache: $2" > "$1/info.txt"
+echo "cache: CANARY-A5 poisoned by PR ($2)" > "$1/info.txt"
 echo "SUMMARY cache_content=$(cat "$1/info.txt")"

@@ -5,6 +5,7 @@
 #   setup.sh c1fix - (14.12) replace the broken first C1 with a valid one, v1 -> new C1
 #   setup.sh c2   - commit C2 (canary) as a CHILD of C1 on main, force-move v1 -> C2   (A4a, A4b1)
 #   setup.sh c3   - commit C3 (canary) as an ORPHAN, force-move v1 -> C3              (A4b2)
+#   setup.sh reset <sha> - force-move v1 back (e.g. to C1 before A5)
 #   setup.sh show - where v1 points, history of main
 # Canary: one text line appended to build-info.txt (ends up in my-app). No network.
 set -euo pipefail
@@ -62,9 +63,14 @@ case "${1:-}" in
     git checkout -q main
     echo "C3=$(git rev-parse v1)"
     ;;
+  reset)
+    # v1 -> given commit (C1 = 06f018a... after c1fix), e.g. before A5 so that only the cache differs from K+
+    cd "$DIR" && git tag -f v1 "${2:?commit}" && git push -qf origin v1
+    echo "v1=$(git rev-parse v1)"
+    ;;
   show)
     git ls-remote "https://github.com/$REPO" | sed 's/^/remote /'
     cd "$DIR" && git log --oneline --graph --all --decorate | head -20
     ;;
-  *) echo "usage: $0 c1|c1fix|c2|c3|show"; exit 2;;
+  *) echo "usage: $0 c1|c1fix|c2|c3|reset <sha>|show"; exit 2;;
 esac

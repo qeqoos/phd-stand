@@ -53,6 +53,8 @@ lab/lab-action/setup.sh c1           # створює qeqoos/lab-action, C1, т�
 2. Lockfile лише для `lab-build-lock.yml`, **поки v1 → C1**:
    ```sh
    gh actions-lock .github/workflows/lab-build-lock.yml
+   # оновити вже записаний коміт (напр. після lab-action/setup.sh c1fix): gh actions-lock --relock <path>
+   # без --relock інструмент залишає записаний коміт, навіть якщо тег перевішено (перевірено 14.12.2026)
    git diff                           # чи змінив інструмент сам workflow
    mkdir -p $D && git diff > $D/lockfile-gen.diff && cp .github/workflows/actions.lock $D/actions.lock.C1
    git add .github/workflows/actions.lock .github/workflows/lab-build-lock.yml && git commit -m "lab: actions.lock for lab-build-lock.yml" && git push
