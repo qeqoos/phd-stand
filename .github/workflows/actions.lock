@@ -32,6 +32,6 @@ dependencies:
         repo_id: 192625955
     'qeqoos/lab-action@v1':
         ref: 'v1'
-        commit: 'sha1-f85073d04f5dcc830c229a26a8c5409302c43b9d'
+        commit: 'sha1-06f018aa93c26fee02baf161e1093e5572ca3124'
         owner_id: 36460093
         repo_id: 1496238025
