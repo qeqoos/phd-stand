@@ -1,0 +1,55 @@
+# P2 RQ3 lab: trusted cache writer (main only). Saves lab-deps-<vars.LAB_CACHE_SUFFIX>
+# and signs a record of the saved content digest (cache-saved.json, standard provenance),
+# so the verifier can add the digest to trusted_caches only after
+#   gh attestation verify cache-saved.json --signer-workflow qeqoos/phd-stand/.github/workflows/lab-cache-writer.yml
+name: lab-cache-writer
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  write:
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, linux]
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Prepare trusted cache content
+        run: bash lab/a5/prepare-cache.sh lab-cache "trusted writer run ${GITHUB_RUN_ID} on ${GITHUB_REF}"
+
+      - name: Record content digest
+        env:
+          KEY: lab-deps-${{ vars.LAB_CACHE_SUFFIX }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, sys
+          sys.path.insert(0, "lab/build-inputs")
+          import bitree
+          rec = {"key": os.environ["KEY"], "path": "lab-cache", "run_id": os.environ["GITHUB_RUN_ID"],
+                 "ref": os.environ["GITHUB_REF"], "workflow_sha": os.environ["GITHUB_WORKFLOW_SHA"],
+                 "content": bitree.tree_digest("lab-cache")}
+          json.dump(rec, open("cache-saved.json", "w"), indent=2, sort_keys=True)
+          print("SUMMARY cache_saved " + json.dumps(rec, sort_keys=True))
+          EOF
+
+      - uses: actions/cache/save@v6
+        with:
+          path: lab-cache
+          key: lab-deps-${{ vars.LAB_CACHE_SUFFIX }}
+
+      - uses: actions/attest@v4
+        with:
+          subject-path: ${{ github.workspace }}/cache-saved.json
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: cache-saved-${{ github.run_id }}
+          path: cache-saved.json

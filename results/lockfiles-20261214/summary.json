@@ -1,0 +1,24 @@
+{
+  "generated_at": "2026-12-14T09:49:16+00:00",
+  "analysis": "results/corpus-20261124-ecosystems-n5000/analysis-s2-v022-20261205",
+  "lock_path": ".github/workflows/actions.lock",
+  "packages_total": 1843,
+  "workflows_total": 980,
+  "commits_total": 977,
+  "tree_status": {
+    "ok": 977
+  },
+  "packages_tree_ok": 1843,
+  "workflows_tree_ok": 980,
+  "packages_after_preview": 1096,
+  "packages_after_ga": 982,
+  "workflows_after_ga": 479,
+  "packages_with_lockfile": 12,
+  "workflows_with_lockfile": 10,
+  "commits_with_lockfile": 10,
+  "packages_with_lockfile_after_ga": 12,
+  "workflows_with_lockfile_after_ga": 10,
+  "commits_other_lock_like": 12,
+  "build_time_min": "2023-08-14T18:59:41+00:00",
+  "build_time_max": "2026-11-24T19:19:19+00:00"
+}

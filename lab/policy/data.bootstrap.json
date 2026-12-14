@@ -1,0 +1,15 @@
+{
+  "bi_cfg": {
+    "_comment": "Empty allowlist: used only for the first K+ verification, which must fail at the policy step; its statement.json then feeds make_policy_data.py.",
+    "predicate_type": "https://github.com/qeqoos/phd-stand/lab/spec/build-inputs/v0.1",
+    "allowed_generators": [],
+    "allowed_runner_versions": [],
+    "allowed_actions": {},
+    "cache_mode": "deny",
+    "trusted_caches": [],
+    "allowed_downloads": [],
+    "require_lockfile": false,
+    "expected_lockfile_sha256": "",
+    "commit_digests": {}
+  }
+}

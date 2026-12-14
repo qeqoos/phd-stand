@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-12-14",
+  "source": "lockfile_coverage.csv + raw/*.actions.lock (fetched 2026-12-14 from raw.githubusercontent.com by build commit; git blob sha1 verified 10/10, see raw/fetch_log.json)",
+  "lock_format_version": "v0.0.3 (all 10)",
+  "packages_with_lockfile": 12, "build_workflows_with_lockfile": 10, "repos_with_lockfile": 7,
+  "build_wf_listed_in_lockfile": "12/12 packages",
+  "build_wf_direct_entries_nonempty": "8/12 packages (scalar x5, clerk x2, tedious)",
+  "empty_entry_remote_reusable_sha": "3 packages (panva jose/oauth4webapi/openid-client): build wf = 1 job calling panva/.github/.github/workflows/npm-release.yml@<sha>; remote reusable workflow absent from lockfile; analyzer: 0 mutable refs incl. nested",
+  "empty_entry_local_reusable": "1 package (svix): mega-releaser.yml calls 9 local reusable workflows, each has its own lockfile entry",
+  "composite_expansion": "lockfile lists actions used inside local composite actions (e.g. actions/cache, pnpm/action-setup in clerk; useblacksmith/stickydisk in scalar) not visible at workflow level",
+  "tag_to_commit_agreement_with_analyzer_resolved_sha": "138/138 direct action uses (tags had not moved between build and 2026-11-28)",
+  "ci_lockfile_check_workflow": "4/7 repos (panva x3 verify-lockfile.yml, scalar verify-actions-lockfile.yml)",
+  "enforcement_observable": false,
+  "other_lock_like_not_counted": {"gh-aw .github/aw/actions-lock.json": "babel/babel (5 commits), mongodb-js/devtools-shared, remix-run/react-router", "package-manager locks under .github/actions": "DataDog/dd-trace-js (bun.lock), openai/codex (uv.lock)"}
+}

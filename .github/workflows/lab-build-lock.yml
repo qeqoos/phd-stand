@@ -1,0 +1,103 @@
+# P2 RQ3 lab: release-like build of my-app + build-inputs/v0.1 attestation.
+# Manual runs only. Scenarios: Kplus, A4a, A5 (use_cache), perf (overhead).
+# COPY of lab-build.yml (steps identical), onboarded in .github/workflows/actions.lock:
+#   gh actions-lock .github/workflows/lab-build-lock.yml   (only this workflow)
+# Scenarios: Kplus-lock, A4b1 (tag moved to a child commit), A4b2 (tag moved to an orphan commit).
+name: lab-build-lock
+run-name: "lab-build-lock ${{ inputs.scenario }} bi=${{ inputs.build_inputs }} cache=${{ inputs.use_cache }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: "label: Kplus-lock | A4b1 | A4b2"
+        required: true
+        default: Kplus-lock
+      use_cache:
+        description: "restore lab cache (key lab-deps-<vars.LAB_CACHE_SUFFIX>) and use it in the build"
+        type: boolean
+        default: false
+      build_inputs:
+        description: "generate and attest build-inputs (false = overhead baseline)"
+        type: boolean
+        default: true
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: [self-hosted, linux]
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build info
+        env:
+          SCENARIO: ${{ inputs.scenario }}
+        run: echo "scenario $SCENARIO run ${GITHUB_RUN_ID}.${GITHUB_RUN_ATTEMPT}" > build-info.txt
+
+      # A4 target: tag v1 of a test action in a separate repository
+      - uses: qeqoos/lab-action@v1
+
+      - name: Restore lab cache
+        id: restore
+        if: inputs.use_cache
+        uses: actions/cache/restore@v6.1.0
+        with:
+          path: lab-cache
+          key: lab-deps-${{ vars.LAB_CACHE_SUFFIX }}
+
+      - name: Record cache (build-inputs)
+        if: inputs.build_inputs
+        env:
+          KEY: lab-deps-${{ vars.LAB_CACHE_SUFFIX }}
+          OUTCOME: ${{ steps.restore.outcome }}
+          HIT: ${{ steps.restore.outputs.cache-hit }}
+          MATCHED: ${{ steps.restore.outputs.cache-matched-key }}
+        run: >-
+          python3 lab/build-inputs/cache_record.py --key "$KEY" --path lab-cache
+          --outcome "$OUTCOME" --hit "$HIT" --matched-key "$MATCHED"
+
+      - name: Use cache in build
+        if: inputs.use_cache
+        run: |
+          cat lab-cache/info.txt >> build-info.txt 2>/dev/null || echo "cache: miss" >> build-info.txt
+
+      - name: Build
+        run: make my-app && ./my-app
+
+      - name: Generate build-inputs predicate
+        if: inputs.build_inputs
+        run: |
+          python3 lab/build-inputs/gen.py --out "$RUNNER_TEMP/build-inputs.json"
+          echo "----- predicate -----"; cat "$RUNNER_TEMP/build-inputs.json"
+
+      - name: Attest provenance (standard)
+        uses: actions/attest@v4.2.2
+        with:
+          subject-path: ${{ github.workspace }}/my-app
+
+      - name: Attest build-inputs
+        id: bi
+        if: inputs.build_inputs
+        uses: actions/attest@v4.2.2
+        with:
+          subject-path: ${{ github.workspace }}/my-app
+          predicate-type: https://github.com/qeqoos/phd-stand/lab/spec/build-inputs/v0.1
+          predicate-path: ${{ runner.temp }}/build-inputs.json
+
+      - name: Sizes
+        if: inputs.build_inputs
+        env:
+          BUNDLE: ${{ steps.bi.outputs.bundle-path }}
+        run: echo "SUMMARY predicate_bytes=$(wc -c < "$RUNNER_TEMP/build-inputs.json") bundle_bytes=$(wc -c < "$BUNDLE")"
+
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: my-app-${{ github.run_id }}
+          path: my-app

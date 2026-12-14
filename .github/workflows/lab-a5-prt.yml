@@ -1,0 +1,59 @@
+# P2 RQ3 lab, scenario A5 (poisoned cache), variant (a): MISCONFIGURATION on purpose.
+# An untrusted trigger (pull_request_target) runs PR-head code and saves the cache into
+# the default-branch scope that the release build (lab-build.yml, use_cache) restores.
+#   poison-write    : job-level `cache-mode: write` - re-enables writes (the misconfiguration)
+#   control-default : no cache-mode - platform default since 26.06.2026 is read-only;
+#                     the save is expected to be refused (a warning, not a failed job)
+# Safety: runs only for PRs from branches of THIS repository that carry the label
+# `lab-a5` (labels can be set only by maintainers); no secrets; canary is a text line.
+name: lab-a5-prt
+
+on:
+  pull_request_target:
+    types: [labeled, synchronize]
+
+permissions: {}
+
+jobs:
+  poison-write:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      contains(github.event.pull_request.labels.*.name, 'lab-a5')
+    runs-on: [self-hosted, linux]
+    cache-mode: write
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Prepare cache (PR-head code)
+        env:
+          PR: ${{ github.event.pull_request.number }}
+        run: bash lab/a5/prepare-cache.sh lab-cache "from PR #$PR (poison-write)"
+      - uses: actions/cache/save@v6
+        with:
+          path: lab-cache
+          key: lab-deps-${{ vars.LAB_CACHE_SUFFIX }}
+
+  control-default:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      contains(github.event.pull_request.labels.*.name, 'lab-a5')
+    runs-on: [self-hosted, linux]
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Prepare cache (PR-head code)
+        env:
+          PR: ${{ github.event.pull_request.number }}
+        run: bash lab/a5/prepare-cache.sh lab-cache "from PR #$PR (control-default)"
+      - uses: actions/cache/save@v6
+        with:
+          path: lab-cache
+          key: lab-deps-${{ vars.LAB_CACHE_SUFFIX }}-ctl

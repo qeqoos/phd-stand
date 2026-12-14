@@ -21,3 +21,8 @@ analyzer/validation/v1b/eval_report.md
 results/*/netcache-*/
 # refs фінального прогону потрібні для відтворення (вкладені actions — 05.12.2026)
 !results/*/analysis-s2-v1fix2-20261130/refs_cache.json
+
+# lab (P2 RQ3)
+build-info.txt
+lab-cache/
+cache-saved.json
