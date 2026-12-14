@@ -31,7 +31,7 @@ jobs:
       - name: Prepare cache (PR-head code)
         env:
           PR: ${{ github.event.pull_request.number }}
-        run: bash lab/a5/prepare-cache.sh lab-cache "from PR #$PR (poison-write)"
+        run: bash lab/a5/prepare-cache.sh lab-cache "from PR $PR (poison-write)"
       - uses: actions/cache/save@v6
         with:
           path: lab-cache
@@ -52,7 +52,7 @@ jobs:
       - name: Prepare cache (PR-head code)
         env:
           PR: ${{ github.event.pull_request.number }}
-        run: bash lab/a5/prepare-cache.sh lab-cache "from PR #$PR (control-default)"
+        run: bash lab/a5/prepare-cache.sh lab-cache "from PR $PR (control-default)"
       - uses: actions/cache/save@v6
         with:
           path: lab-cache
