@@ -2,6 +2,7 @@
 # Test action for scenario A4 (tag repointing), in a SEPARATE public repo qeqoos/lab-action.
 # Run on the Mac (gh authenticated). Each stage prints the commit it created.
 #   setup.sh c1   - create repo, commit C1 (clean), tag v1 -> C1
+#   setup.sh c1fix - (14.12) replace the broken first C1 with a valid one, v1 -> new C1
 #   setup.sh c2   - commit C2 (canary) as a CHILD of C1 on main, force-move v1 -> C2   (A4a, A4b1)
 #   setup.sh c3   - commit C3 (canary) as an ORPHAN, force-move v1 -> C3              (A4b2)
 #   setup.sh show - where v1 points, history of main
@@ -18,7 +19,8 @@ runs:
   using: composite
   steps:
     - shell: bash
-      run: echo "lab-action: $1" >> "\$GITHUB_WORKSPACE/build-info.txt"
+      run: |
+        echo "lab-action: $1" >> "\$GITHUB_WORKSPACE/build-info.txt"
 EOF
 }
 
@@ -32,6 +34,16 @@ case "${1:-}" in
     gh repo create "$REPO" --public --source . --push
     git tag v1 && git push -q origin v1
     echo "C1=$(git rev-parse HEAD)"
+    ;;
+  c1fix)
+    # 14.12.2026: the first C1 had invalid YAML (plain scalar with ": "). New clean commit on top
+    # of it becomes C1; the broken commit stays in history as an ancestor (harmless).
+    cd "$DIR" && git checkout -q main
+    action_yml "v1 clean (C1)" > action.yml
+    git commit -qam "C1: clean action (fix YAML: block scalar)"
+    git push -q origin main
+    git tag -f v1 && git push -qf origin v1
+    echo "C1=$(git rev-parse HEAD) parent=$(git rev-parse HEAD^)"
     ;;
   c2)
     cd "$DIR" && git checkout -q main
@@ -54,5 +66,5 @@ case "${1:-}" in
     git ls-remote "https://github.com/$REPO" | sed 's/^/remote /'
     cd "$DIR" && git log --oneline --graph --all --decorate | head -20
     ;;
-  *) echo "usage: $0 c1|c2|c3|show"; exit 2;;
+  *) echo "usage: $0 c1|c1fix|c2|c3|show"; exit 2;;
 esac
