@@ -6,7 +6,8 @@
 #   build           : `make my-app` wrapped with defaults (materials = workspace)            -> question 1, 2, 4
 #   actions-files   : workingdir = _work/_actions, command `true` (explicitly pointed)          -> question 3
 #   actions-dirhash : same, with --dirhash-glob (one hash per action directory)                -> question 3
-# Attestors: -a git only (environment is a default and would record env vars into a PUBLIC artifact);
+# Attestors: build -a git; actions-* -a command-run (_work/_actions is not a git repo: git attestor fails).
+# Originally: -a git only (environment is a default and would record env vars into a PUBLIC artifact);
 # material, product (and command-run) are always recorded. Archivista is off (no --enable-archivista).
 name: lab-witness
 run-name: "lab-witness ${{ inputs.scenario }} cache=${{ inputs.use_cache }}"
@@ -88,14 +89,14 @@ jobs:
         run: |
           set -eu
           t0=$(date +%s%N)
-          witness run -s actions-files -a git -k "$WKEY" -d "$ACTIONS_DIR" -o "$WOUT/witness-actions-files.json" -- true
+          witness run -s actions-files -a command-run -k "$WKEY" -d "$ACTIONS_DIR" -o "$WOUT/witness-actions-files.json" -- true
           t1=$(date +%s%N)
           echo "SUMMARY witness_actions_files_ms=$(( (t1-t0)/1000000 ))" | tee -a "$WOUT/timing.txt"
 
       - name: Witness, step actions-dirhash (one hash per <owner>/<repo>/<ref>)
         run: |
           set -eu
-          witness run -s actions-dirhash -a git -k "$WKEY" -d "$ACTIONS_DIR" \
+          witness run -s actions-dirhash -a command-run -k "$WKEY" -d "$ACTIONS_DIR" \
             --dirhash-glob '*/*/*' -o "$WOUT/witness-actions-dirhash.json" -- true
 
       - name: Collect
