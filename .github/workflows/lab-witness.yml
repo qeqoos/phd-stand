@@ -1,0 +1,109 @@
+# P2 RQ3 lab: Witness (in-toto) as the nearest general-purpose alternative to build-inputs.
+# Same steps as lab-build.yml, but instead of the build-inputs generator the build is wrapped by
+# `witness run` (v0.12.0, installed on the runner VM in PATH; key ~/witness-lab/witness.key on the VM,
+# public key lab/witness/witness.pub). Manual runs only. Scenarios: W-Kplus, W-A4a, W-cache.
+# Three Witness steps:
+#   build           : `make my-app` wrapped with defaults (materials = workspace)            -> question 1, 2, 4
+#   actions-files   : workingdir = _work/_actions, command `true` (explicitly pointed)          -> question 3
+#   actions-dirhash : same, with --dirhash-glob (one hash per action directory)                -> question 3
+# Attestors: -a git only (environment is a default and would record env vars into a PUBLIC artifact);
+# material, product (and command-run) are always recorded. Archivista is off (no --enable-archivista).
+name: lab-witness
+run-name: "lab-witness ${{ inputs.scenario }} cache=${{ inputs.use_cache }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: "label: W-Kplus | W-A4a | W-cache"
+        required: true
+        default: W-Kplus
+      use_cache:
+        description: "restore lab cache (key lab-deps-<vars.LAB_CACHE_SUFFIX>) and use it in the build"
+        type: boolean
+        default: false
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: [self-hosted, linux]
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Build info
+        env:
+          SCENARIO: ${{ inputs.scenario }}
+        run: echo "scenario $SCENARIO run ${GITHUB_RUN_ID}.${GITHUB_RUN_ATTEMPT}" > build-info.txt
+
+      # A4 target: tag v1 of a test action in a separate repository
+      - uses: qeqoos/lab-action@v1
+
+      - name: Restore lab cache
+        id: restore
+        if: inputs.use_cache
+        uses: actions/cache/restore@v6
+        with:
+          path: lab-cache
+          key: lab-deps-${{ vars.LAB_CACHE_SUFFIX }}
+
+      - name: Use cache in build
+        if: inputs.use_cache
+        run: |
+          cat lab-cache/info.txt >> build-info.txt 2>/dev/null || echo "cache: miss" >> build-info.txt
+
+      - name: Witness environment
+        run: |
+          set -eu
+          KEY="$HOME/witness-lab/witness.key"
+          test -r "$KEY" || { echo "missing $KEY on the runner"; exit 1; }
+          echo "WKEY=$KEY" >> "$GITHUB_ENV"
+          echo "WOUT=$RUNNER_TEMP/witness" >> "$GITHUB_ENV"
+          echo "ACTIONS_DIR=$(dirname "$RUNNER_WORKSPACE")/_actions" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/witness"
+          { witness version; sha256sum "$(command -v witness)"; } | tee "$RUNNER_TEMP/witness/witness-version.txt"
+          echo "_actions: $(dirname "$RUNNER_WORKSPACE")/_actions"; ls -R "$(dirname "$RUNNER_WORKSPACE")/_actions" | head -40
+
+      - name: Build (wrapped by witness, step build)
+        run: |
+          set -eu
+          t0=$(date +%s%N)
+          witness run -s build -a git -k "$WKEY" -d "$GITHUB_WORKSPACE" -o "$WOUT/witness-build.json" -- make my-app
+          t1=$(date +%s%N)
+          ./my-app
+          cp my-app build-info.txt "$WOUT/"
+          echo "SUMMARY witness_build_ms=$(( (t1-t0)/1000000 ))" | tee -a "$WOUT/timing.txt"
+
+      - name: Plain build time (same command, no witness; for overhead)
+        run: |
+          set -eu
+          rm -f my-app; t0=$(date +%s%N); make my-app >/dev/null; t1=$(date +%s%N)
+          echo "SUMMARY plain_build_ms=$(( (t1-t0)/1000000 ))" | tee -a "$WOUT/timing.txt"
+
+      - name: Witness, step actions-files (explicitly pointed at _work/_actions)
+        run: |
+          set -eu
+          t0=$(date +%s%N)
+          witness run -s actions-files -a git -k "$WKEY" -d "$ACTIONS_DIR" -o "$WOUT/witness-actions-files.json" -- true
+          t1=$(date +%s%N)
+          echo "SUMMARY witness_actions_files_ms=$(( (t1-t0)/1000000 ))" | tee -a "$WOUT/timing.txt"
+
+      - name: Witness, step actions-dirhash (one hash per <owner>/<repo>/<ref>)
+        run: |
+          set -eu
+          witness run -s actions-dirhash -a git -k "$WKEY" -d "$ACTIONS_DIR" \
+            --dirhash-glob '*/*/*' -o "$WOUT/witness-actions-dirhash.json" -- true
+
+      - name: Collect
+        run: |
+          set -eu
+          ls -l "$WOUT" | tee "$WOUT/sizes.txt"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: witness-${{ github.run_id }}
+          path: ${{ runner.temp }}/witness
