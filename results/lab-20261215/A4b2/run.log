@@ -1,0 +1,16 @@
+build   Set up job      2026-12-14T13:49:41.3446132Z Current runner version: '2.338.2'
+build   Set up job      2026-12-14T13:49:41.3448979Z Runner name: 'ubuntu'
+build   Set up job      2026-12-14T13:49:41.3449344Z Runner group name: 'Default'
+build   Set up job      2026-12-14T13:49:41.3449762Z Machine name: 'ubuntu'
+build   Set up job      2026-12-14T13:49:41.3451161Z ##[group]GITHUB_TOKEN Permissions
+build   Set up job      2026-12-14T13:49:41.3452100Z Attestations: write
+build   Set up job      2026-12-14T13:49:41.3452392Z Contents: read
+build   Set up job      2026-12-14T13:49:41.3452765Z Metadata: read
+build   Set up job      2026-12-14T13:49:41.3453061Z ##[endgroup]
+build   Set up job      2026-12-14T13:49:41.3453964Z Secret source: Actions
+build   Set up job      2026-12-14T13:49:41.3454428Z Cache mode: write
+build   Set up job      2026-12-14T13:49:41.3454831Z Using locked action versions from the workflow's lockfile
+build   Set up job      2026-12-14T13:49:41.3455234Z Prepare workflow directory
+build   Set up job      2026-12-14T13:49:41.3650644Z Prepare all required actions
+build   Set up job      2026-12-14T13:49:41.3682202Z Getting action download info
+build   Set up job      2026-12-14T13:49:42.1243025Z ##[error]lockfile verification did not produce a result for this action. lockfile verification did not produce a result for this action. lockfile verification did not produce a result for this action. Lockfile pin 06f018aa93c26fee02baf161e1093e5572ca3124 for `qeqoos/lab-action` does not match ref `v1`. Ensure the pinned commit exists on the expected branch or tag

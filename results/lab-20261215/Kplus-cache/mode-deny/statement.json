@@ -1,0 +1,125 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+    {
+      "name": "my-app",
+      "digest": {
+        "sha256": "5219f48b055fcf2e66a829b487dd153719c562728c4f8f646df743934c065039"
+      }
+    }
+  ],
+  "predicateType": "https://github.com/qeqoos/phd-stand/lab/spec/build-inputs/v0.1",
+  "predicate": {
+    "actions": [
+      {
+        "sha": null,
+        "sha_source": null,
+        "tree": {
+          "alg": "bi-tree-v1",
+          "bytes": 5501152,
+          "digest": "sha256:ce765d27e7e048e3c2fd243d8cd9edc2f5c50300c1423921686b1e4dcee44690",
+          "files": 61
+        },
+        "uses": "actions/attest@v4"
+      },
+      {
+        "sha": null,
+        "sha_source": null,
+        "tree": {
+          "alg": "bi-tree-v1",
+          "bytes": 14169739,
+          "digest": "sha256:cfbd62a363042edd0dc0302e40d94c52a17d55ab9de0cfc98916664ae8cc370c",
+          "files": 110
+        },
+        "uses": "actions/cache@v6"
+      },
+      {
+        "sha": null,
+        "sha_source": null,
+        "tree": {
+          "alg": "bi-tree-v1",
+          "bytes": 2089254,
+          "digest": "sha256:5d8715c7dd094d03887417ad2ccf3d952c289ce9178b8a84e94a34b5570f17fa",
+          "files": 101
+        },
+        "uses": "actions/checkout@v7"
+      },
+      {
+        "sha": null,
+        "sha_source": null,
+        "tree": {
+          "alg": "bi-tree-v1",
+          "bytes": 9477698,
+          "digest": "sha256:4c0510063d5d12bb7a20e9cc5442febb16e48e1ce2ce669908d288d3d611968c",
+          "files": 58
+        },
+        "uses": "actions/upload-artifact@v7"
+      },
+      {
+        "sha": null,
+        "sha_source": null,
+        "tree": {
+          "alg": "bi-tree-v1",
+          "bytes": 326,
+          "digest": "sha256:257c989a1390cefc947ab0898d5afc81f11ebcf7f1956e02aa0f92fab8e857a3",
+          "files": 2
+        },
+        "uses": "qeqoos/lab-action@v1"
+      }
+    ],
+    "caches": [
+      {
+        "action": "actions/cache/restore",
+        "content": {
+          "alg": "bi-tree-v1",
+          "bytes": 57,
+          "digest": "sha256:953174a338bdff2a09e4a0d7d33750bb82b337a721aca34c2df163c86413abcd",
+          "files": 1
+        },
+        "hit": true,
+        "key": "lab-deps-k1",
+        "matched_key": "lab-deps-k1",
+        "outcome": "success",
+        "path": "lab-cache"
+      }
+    ],
+    "downloads": [],
+    "generator": {
+      "elapsed_ms": 101.2,
+      "files": {
+        "bitree.py": "e80c8b052c9cde66222e06804da9606f53284fc7bc0452e1877903c45f1e8776",
+        "gen.py": "d6dd5712f16e63e85bc7224cea2d506654de393e502cdbb5535904d018bf1128"
+      },
+      "name": "bi-gen",
+      "sha256": "431abd032ac10ee333cdf850ae3c5b682898ee3f5217f9dc07da9eadf8aef26d",
+      "version": "0.1.0"
+    },
+    "lockfile": {
+      "closure": [],
+      "commit": "06f2e14280f25c321605f8c496c8f4d2ec775b11",
+      "format_version": "v0.0.3",
+      "path": ".github/workflows/actions.lock",
+      "sha256": "ae147929a7365ae184a651674a86dda1b706ef8b7ef468bb89e1c13a2ee32bf7",
+      "workflow_entries": [],
+      "workflow_onboarded": false
+    },
+    "runner": {
+      "arch": "ARM64",
+      "environment": "self-hosted",
+      "name": "ubuntu",
+      "os": "Linux",
+      "version": "2.338.2"
+    },
+    "workflow": {
+      "commit": "06f2e14280f25c321605f8c496c8f4d2ec775b11",
+      "event": "workflow_dispatch",
+      "job": "build",
+      "path": ".github/workflows/lab-build.yml",
+      "ref": "qeqoos/phd-stand/.github/workflows/lab-build.yml@refs/heads/main",
+      "repository": "qeqoos/phd-stand",
+      "run_attempt": "1",
+      "run_id": "49304083372",
+      "sha": "06f2e14280f25c321605f8c496c8f4d2ec775b11"
+    }
+  }
+}

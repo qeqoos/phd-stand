@@ -1,0 +1,302 @@
+poison-write	Set up job	﻿2026-12-14T14:25:29.2907664Z Current runner version: '2.338.2'
+poison-write	Set up job	2026-12-14T14:25:29.2910144Z Runner name: 'ubuntu'
+poison-write	Set up job	2026-12-14T14:25:29.2910442Z Runner group name: 'Default'
+poison-write	Set up job	2026-12-14T14:25:29.2910820Z Machine name: 'ubuntu'
+poison-write	Set up job	2026-12-14T14:25:29.2911863Z ##[group]GITHUB_TOKEN Permissions
+poison-write	Set up job	2026-12-14T14:25:29.2912762Z Contents: read
+poison-write	Set up job	2026-12-14T14:25:29.2912996Z Metadata: read
+poison-write	Set up job	2026-12-14T14:25:29.2913227Z ##[endgroup]
+poison-write	Set up job	2026-12-14T14:25:29.2913993Z Secret source: Actions
+poison-write	Set up job	2026-12-14T14:25:29.2914354Z Cache mode: write
+poison-write	Set up job	2026-12-14T14:25:29.2914687Z Prepare workflow directory
+poison-write	Set up job	2026-12-14T14:25:29.3071423Z Prepare all required actions
+poison-write	Set up job	2026-12-14T14:25:29.3100379Z Getting action download info
+poison-write	Set up job	2026-12-14T14:25:29.9444621Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+poison-write	Set up job	2026-12-14T14:25:30.5824846Z Download action repository 'actions/cache@v6' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+poison-write	Set up job	2026-12-14T14:25:31.4679890Z Complete job name: poison-write
+poison-write	Run actions/checkout@v7	﻿2026-12-14T14:25:31.5061211Z ##[group]Run actions/checkout@v7
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5061799Z with:
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5062224Z   ref: 26b0f946b6f87256e7e7c38fcf2f2c39b3770142
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5062778Z   persist-credentials: false
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5063254Z   repository: qeqoos/phd-stand
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5067106Z   token: ***
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5067544Z   ssh-strict: true
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5067978Z   ssh-user: git
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5068392Z   clean: true
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5068845Z   sparse-checkout-cone-mode: true
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5069459Z   fetch-depth: 1
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5069949Z   fetch-tags: false
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5070388Z   show-progress: true
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5070843Z   lfs: false
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5071217Z   submodules: false
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5071634Z   set-safe-directory: true
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5072105Z   allow-unsafe-pr-checkout: false
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5072642Z ##[endgroup]
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5486599Z Syncing repository: qeqoos/phd-stand
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5500860Z ##[group]Getting Git version info
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5501784Z Working directory is '/home/ubuntu/actions-runner/_work/phd-stand/phd-stand'
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5503284Z [command]/usr/bin/git version
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5504071Z git version 2.53.0
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5506684Z ##[endgroup]
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5509786Z Temporarily overriding HOME='/home/ubuntu/actions-runner/_work/_temp/38cefb6c-7f26-4cf9-82c7-80454299b002' before making global git config changes
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5511064Z Adding repository directory to the temporary git global config as a safe directory
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5512219Z [command]/usr/bin/git config --global --add safe.directory /home/ubuntu/actions-runner/_work/phd-stand/phd-stand
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5519228Z [command]/usr/bin/git config --local --get remote.origin.url
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5530524Z https://github.com/qeqoos/phd-stand
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5539345Z ##[group]Removing previously created refs, to avoid conflicts
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5544358Z [command]/usr/bin/git rev-parse --symbolic-full-name --verify --quiet HEAD
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5554894Z HEAD
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5607165Z ##[endgroup]
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5607747Z [command]/usr/bin/git submodule status
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5691181Z ##[group]Cleaning the repository
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5692687Z [command]/usr/bin/git clean -ffdx
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5703599Z [command]/usr/bin/git reset --hard HEAD
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5765586Z HEAD is now at 26b0f94 A5: poisoned cache content (lab)
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5773201Z ##[endgroup]
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5774166Z ##[group]Disabling automatic garbage collection
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5774851Z [command]/usr/bin/git config --local gc.auto 0
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5786734Z ##[endgroup]
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5787646Z ##[group]Setting up auth
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5788183Z Removing SSH command configuration
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5789127Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5795681Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5868656Z Removing HTTP extra header
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5872275Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5879515Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5948931Z Removing includeIf entries pointing to credentials config files
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5949937Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.5958264Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.6032031Z [command]/usr/bin/git config --file /home/ubuntu/actions-runner/_work/_temp/git-credentials-098b68df-9b63-42c2-b105-0423bf8627a9.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.6045714Z [command]/usr/bin/git config --local includeIf.gitdir:/home/ubuntu/actions-runner/_work/phd-stand/phd-stand/.git.path /home/ubuntu/actions-runner/_work/_temp/git-credentials-098b68df-9b63-42c2-b105-0423bf8627a9.config
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.6058812Z [command]/usr/bin/git config --local includeIf.gitdir:/home/ubuntu/actions-runner/_work/phd-stand/phd-stand/.git/worktrees/*.path /home/ubuntu/actions-runner/_work/_temp/git-credentials-098b68df-9b63-42c2-b105-0423bf8627a9.config
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.6067095Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-098b68df-9b63-42c2-b105-0423bf8627a9.config
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.6077651Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-098b68df-9b63-42c2-b105-0423bf8627a9.config
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.6091409Z ##[endgroup]
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.6092229Z ##[group]Fetching the repository
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:31.6094058Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 26b0f946b6f87256e7e7c38fcf2f2c39b3770142
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.1576681Z From https://github.com/qeqoos/phd-stand
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.1610253Z  * branch            26b0f946b6f87256e7e7c38fcf2f2c39b3770142 -> FETCH_HEAD
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.1631710Z [command]/usr/bin/git rev-parse --verify --quiet 26b0f946b6f87256e7e7c38fcf2f2c39b3770142^{object}
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.1635386Z 26b0f946b6f87256e7e7c38fcf2f2c39b3770142
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.1636716Z ##[endgroup]
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.1637249Z ##[group]Determining the checkout info
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.1637787Z ##[endgroup]
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.1639492Z [command]/usr/bin/git sparse-checkout disable
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.1641139Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.1649185Z ##[group]Checking out the ref
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.1650347Z [command]/usr/bin/git checkout --progress --force 26b0f946b6f87256e7e7c38fcf2f2c39b3770142
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.1727761Z HEAD is now at 26b0f94 A5: poisoned cache content (lab)
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.1729811Z ##[endgroup]
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.1752491Z [command]/usr/bin/git log -1 --format=%H
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.1760870Z 26b0f946b6f87256e7e7c38fcf2f2c39b3770142
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.1767844Z ##[group]Removing auth
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.1768136Z Removing SSH command configuration
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.1768891Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.1796531Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.1895321Z Removing HTTP extra header
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.1895808Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.1905631Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.1991397Z Removing includeIf entries pointing to credentials config files
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.1991930Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.2005587Z includeif.gitdir:/home/ubuntu/actions-runner/_work/phd-stand/phd-stand/.git.path
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.2006106Z includeif.gitdir:/home/ubuntu/actions-runner/_work/phd-stand/phd-stand/.git/worktrees/*.path
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.2006536Z includeif.gitdir:/github/workspace/.git.path
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.2006855Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.2007883Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/ubuntu/actions-runner/_work/phd-stand/phd-stand/.git.path
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.2011649Z /home/ubuntu/actions-runner/_work/_temp/git-credentials-098b68df-9b63-42c2-b105-0423bf8627a9.config
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.2015500Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/ubuntu/actions-runner/_work/phd-stand/phd-stand/.git.path \/home\/ubuntu\/actions\-runner\/_work\/_temp\/git\-credentials\-098b68df\-9b63\-42c2\-b105\-0423bf8627a9\.config
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.2031755Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/ubuntu/actions-runner/_work/phd-stand/phd-stand/.git/worktrees/*.path
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.2035478Z /home/ubuntu/actions-runner/_work/_temp/git-credentials-098b68df-9b63-42c2-b105-0423bf8627a9.config
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.2041015Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/ubuntu/actions-runner/_work/phd-stand/phd-stand/.git/worktrees/*.path \/home\/ubuntu\/actions\-runner\/_work\/_temp\/git\-credentials\-098b68df\-9b63\-42c2\-b105\-0423bf8627a9\.config
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.2054864Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.2058383Z /github/runner_temp/git-credentials-098b68df-9b63-42c2-b105-0423bf8627a9.config
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.2061360Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-098b68df\-9b63\-42c2\-b105\-0423bf8627a9\.config
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.2073272Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.2076646Z /github/runner_temp/git-credentials-098b68df-9b63-42c2-b105-0423bf8627a9.config
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.2086241Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-098b68df\-9b63\-42c2\-b105\-0423bf8627a9\.config
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.2096624Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.2165910Z Removing credentials config '/home/ubuntu/actions-runner/_work/_temp/git-credentials-098b68df-9b63-42c2-b105-0423bf8627a9.config'
+poison-write	Run actions/checkout@v7	2026-12-14T14:25:32.2168520Z ##[endgroup]
+poison-write	Prepare cache (PR-head code)	﻿2026-12-14T14:25:32.2252411Z ##[group]Run bash lab/a5/prepare-cache.sh lab-cache "from PR $PR (poison-write)"
+poison-write	Prepare cache (PR-head code)	2026-12-14T14:25:32.2252735Z ^[[36;1mbash lab/a5/prepare-cache.sh lab-cache "from PR $PR (poison-write)"^[[0m
+poison-write	Prepare cache (PR-head code)	2026-12-14T14:25:32.2259808Z shell: /usr/bin/bash -e {0}
+poison-write	Prepare cache (PR-head code)	2026-12-14T14:25:32.2259946Z env:
+poison-write	Prepare cache (PR-head code)	2026-12-14T14:25:32.2260051Z   PR: 1
+poison-write	Prepare cache (PR-head code)	2026-12-14T14:25:32.2260157Z ##[endgroup]
+poison-write	Prepare cache (PR-head code)	2026-12-14T14:25:32.2302319Z SUMMARY cache_content=cache: CANARY-A5 poisoned by PR (from PR 1 (poison-write))
+poison-write	Run actions/cache/save@v6	﻿2026-12-14T14:25:32.2344530Z ##[group]Run actions/cache/save@v6
+poison-write	Run actions/cache/save@v6	2026-12-14T14:25:32.2344691Z with:
+poison-write	Run actions/cache/save@v6	2026-12-14T14:25:32.2344799Z   path: lab-cache
+poison-write	Run actions/cache/save@v6	2026-12-14T14:25:32.2344909Z   key: lab-deps-a5-1
+poison-write	Run actions/cache/save@v6	2026-12-14T14:25:32.2345034Z   enableCrossOsArchive: false
+poison-write	Run actions/cache/save@v6	2026-12-14T14:25:32.2345166Z ##[endgroup]
+poison-write	Run actions/cache/save@v6	2026-12-14T14:25:32.2853096Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/ubuntu/actions-runner/_work/phd-stand/phd-stand --files-from manifest.txt --use-compress-program zstdmt
+poison-write	Run actions/cache/save@v6	2026-12-14T14:25:33.5495718Z Sent 296 of 296 (100.0%), 0.0 MBs/sec
+poison-write	Run actions/cache/save@v6	2026-12-14T14:25:34.0556352Z Cache saved with key: lab-deps-a5-1
+poison-write	Post Run actions/checkout@v7	﻿2026-12-14T14:25:34.0766699Z Post job cleanup.
+poison-write	Post Run actions/checkout@v7	2026-12-14T14:25:34.1326104Z [command]/usr/bin/git version
+poison-write	Post Run actions/checkout@v7	2026-12-14T14:25:34.1341054Z git version 2.53.0
+poison-write	Post Run actions/checkout@v7	2026-12-14T14:25:34.1357893Z Temporarily overriding HOME='/home/ubuntu/actions-runner/_work/_temp/35852601-e326-4543-9501-25d50d12929b' before making global git config changes
+poison-write	Post Run actions/checkout@v7	2026-12-14T14:25:34.1358349Z Adding repository directory to the temporary git global config as a safe directory
+poison-write	Post Run actions/checkout@v7	2026-12-14T14:25:34.1360375Z [command]/usr/bin/git config --global --add safe.directory /home/ubuntu/actions-runner/_work/phd-stand/phd-stand
+poison-write	Post Run actions/checkout@v7	2026-12-14T14:25:34.1381322Z Removing SSH command configuration
+poison-write	Post Run actions/checkout@v7	2026-12-14T14:25:34.1387003Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+poison-write	Post Run actions/checkout@v7	2026-12-14T14:25:34.1392173Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+poison-write	Post Run actions/checkout@v7	2026-12-14T14:25:34.1474548Z Removing HTTP extra header
+poison-write	Post Run actions/checkout@v7	2026-12-14T14:25:34.1474854Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+poison-write	Post Run actions/checkout@v7	2026-12-14T14:25:34.1484843Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+poison-write	Post Run actions/checkout@v7	2026-12-14T14:25:34.1556774Z Removing includeIf entries pointing to credentials config files
+poison-write	Post Run actions/checkout@v7	2026-12-14T14:25:34.1561431Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+poison-write	Post Run actions/checkout@v7	2026-12-14T14:25:34.1569664Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+poison-write	Complete job	﻿2026-12-14T14:25:34.1697095Z Cleaning up orphan processes
+control-default	Set up job	﻿2026-12-14T14:25:43.8206994Z Current runner version: '2.338.2'
+control-default	Set up job	2026-12-14T14:25:43.8209832Z Runner name: 'ubuntu'
+control-default	Set up job	2026-12-14T14:25:43.8210320Z Runner group name: 'Default'
+control-default	Set up job	2026-12-14T14:25:43.8210739Z Machine name: 'ubuntu'
+control-default	Set up job	2026-12-14T14:25:43.8211867Z ##[group]GITHUB_TOKEN Permissions
+control-default	Set up job	2026-12-14T14:25:43.8212847Z Contents: read
+control-default	Set up job	2026-12-14T14:25:43.8213098Z Metadata: read
+control-default	Set up job	2026-12-14T14:25:43.8213347Z ##[endgroup]
+control-default	Set up job	2026-12-14T14:25:43.8214243Z Secret source: Actions
+control-default	Set up job	2026-12-14T14:25:43.8214631Z Cache mode: read
+control-default	Set up job	2026-12-14T14:25:43.8214934Z Prepare workflow directory
+control-default	Set up job	2026-12-14T14:25:43.8363190Z Prepare all required actions
+control-default	Set up job	2026-12-14T14:25:43.8392120Z Getting action download info
+control-default	Set up job	2026-12-14T14:25:44.4251813Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+control-default	Set up job	2026-12-14T14:25:45.0873438Z Download action repository 'actions/cache@v6' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+control-default	Set up job	2026-12-14T14:25:45.9341057Z Complete job name: control-default
+control-default	Run actions/checkout@v7	﻿2026-12-14T14:25:45.9709039Z ##[group]Run actions/checkout@v7
+control-default	Run actions/checkout@v7	2026-12-14T14:25:45.9709687Z with:
+control-default	Run actions/checkout@v7	2026-12-14T14:25:45.9710069Z   ref: 26b0f946b6f87256e7e7c38fcf2f2c39b3770142
+control-default	Run actions/checkout@v7	2026-12-14T14:25:45.9710588Z   persist-credentials: false
+control-default	Run actions/checkout@v7	2026-12-14T14:25:45.9711033Z   repository: qeqoos/phd-stand
+control-default	Run actions/checkout@v7	2026-12-14T14:25:45.9714939Z   token: ***
+control-default	Run actions/checkout@v7	2026-12-14T14:25:45.9715295Z   ssh-strict: true
+control-default	Run actions/checkout@v7	2026-12-14T14:25:45.9715715Z   ssh-user: git
+control-default	Run actions/checkout@v7	2026-12-14T14:25:45.9716077Z   clean: true
+control-default	Run actions/checkout@v7	2026-12-14T14:25:45.9716459Z   sparse-checkout-cone-mode: true
+control-default	Run actions/checkout@v7	2026-12-14T14:25:45.9716943Z   fetch-depth: 1
+control-default	Run actions/checkout@v7	2026-12-14T14:25:45.9717326Z   fetch-tags: false
+control-default	Run actions/checkout@v7	2026-12-14T14:25:45.9717722Z   show-progress: true
+control-default	Run actions/checkout@v7	2026-12-14T14:25:45.9718126Z   lfs: false
+control-default	Run actions/checkout@v7	2026-12-14T14:25:45.9718490Z   submodules: false
+control-default	Run actions/checkout@v7	2026-12-14T14:25:45.9718849Z   set-safe-directory: true
+control-default	Run actions/checkout@v7	2026-12-14T14:25:45.9719256Z   allow-unsafe-pr-checkout: false
+control-default	Run actions/checkout@v7	2026-12-14T14:25:45.9719808Z ##[endgroup]
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0128516Z Syncing repository: qeqoos/phd-stand
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0129635Z ##[group]Getting Git version info
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0130322Z Working directory is '/home/ubuntu/actions-runner/_work/phd-stand/phd-stand'
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0145140Z [command]/usr/bin/git version
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0154920Z git version 2.53.0
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0162198Z ##[endgroup]
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0166038Z Temporarily overriding HOME='/home/ubuntu/actions-runner/_work/_temp/7266e7b1-88bb-4925-ad10-b665cc4a2cb8' before making global git config changes
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0167380Z Adding repository directory to the temporary git global config as a safe directory
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0169435Z [command]/usr/bin/git config --global --add safe.directory /home/ubuntu/actions-runner/_work/phd-stand/phd-stand
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0188075Z [command]/usr/bin/git config --local --get remote.origin.url
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0190034Z https://github.com/qeqoos/phd-stand
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0193172Z ##[group]Removing previously created refs, to avoid conflicts
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0194402Z [command]/usr/bin/git rev-parse --symbolic-full-name --verify --quiet HEAD
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0200006Z HEAD
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0247798Z ##[endgroup]
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0248285Z [command]/usr/bin/git submodule status
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0302470Z ##[group]Cleaning the repository
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0303041Z [command]/usr/bin/git clean -ffdx
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0338885Z Removing lab-cache/
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0342764Z [command]/usr/bin/git reset --hard HEAD
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0405236Z HEAD is now at 26b0f94 A5: poisoned cache content (lab)
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0407743Z ##[endgroup]
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0408832Z ##[group]Disabling automatic garbage collection
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0410000Z [command]/usr/bin/git config --local gc.auto 0
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0420566Z ##[endgroup]
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0421369Z ##[group]Setting up auth
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0421851Z Removing SSH command configuration
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0422826Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0432580Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0505611Z Removing HTTP extra header
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0506505Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0516448Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0586682Z Removing includeIf entries pointing to credentials config files
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0587558Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0595752Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0666176Z [command]/usr/bin/git config --file /home/ubuntu/actions-runner/_work/_temp/git-credentials-7b15ccf3-384c-46d4-852e-ca697f71cede.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0679913Z [command]/usr/bin/git config --local includeIf.gitdir:/home/ubuntu/actions-runner/_work/phd-stand/phd-stand/.git.path /home/ubuntu/actions-runner/_work/_temp/git-credentials-7b15ccf3-384c-46d4-852e-ca697f71cede.config
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0706497Z [command]/usr/bin/git config --local includeIf.gitdir:/home/ubuntu/actions-runner/_work/phd-stand/phd-stand/.git/worktrees/*.path /home/ubuntu/actions-runner/_work/_temp/git-credentials-7b15ccf3-384c-46d4-852e-ca697f71cede.config
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0714487Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-7b15ccf3-384c-46d4-852e-ca697f71cede.config
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0716791Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-7b15ccf3-384c-46d4-852e-ca697f71cede.config
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0724861Z ##[endgroup]
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0726844Z ##[group]Fetching the repository
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.0727924Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 26b0f946b6f87256e7e7c38fcf2f2c39b3770142
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6475914Z From https://github.com/qeqoos/phd-stand
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6495175Z  * branch            26b0f946b6f87256e7e7c38fcf2f2c39b3770142 -> FETCH_HEAD
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6496478Z [command]/usr/bin/git rev-parse --verify --quiet 26b0f946b6f87256e7e7c38fcf2f2c39b3770142^{object}
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6496949Z 26b0f946b6f87256e7e7c38fcf2f2c39b3770142
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6497749Z ##[endgroup]
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6498115Z ##[group]Determining the checkout info
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6498504Z ##[endgroup]
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6498778Z [command]/usr/bin/git sparse-checkout disable
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6538521Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6552821Z ##[group]Checking out the ref
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6554391Z [command]/usr/bin/git checkout --progress --force 26b0f946b6f87256e7e7c38fcf2f2c39b3770142
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6621246Z HEAD is now at 26b0f94 A5: poisoned cache content (lab)
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6623319Z ##[endgroup]
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6643035Z [command]/usr/bin/git log -1 --format=%H
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6653034Z 26b0f946b6f87256e7e7c38fcf2f2c39b3770142
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6656203Z ##[group]Removing auth
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6656481Z Removing SSH command configuration
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6657992Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6675265Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6771114Z Removing HTTP extra header
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6771423Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6777871Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6860807Z Removing includeIf entries pointing to credentials config files
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6861219Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6867310Z includeif.gitdir:/home/ubuntu/actions-runner/_work/phd-stand/phd-stand/.git.path
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6867749Z includeif.gitdir:/home/ubuntu/actions-runner/_work/phd-stand/phd-stand/.git/worktrees/*.path
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6868177Z includeif.gitdir:/github/workspace/.git.path
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6869092Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6870322Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/ubuntu/actions-runner/_work/phd-stand/phd-stand/.git.path
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6872196Z /home/ubuntu/actions-runner/_work/_temp/git-credentials-7b15ccf3-384c-46d4-852e-ca697f71cede.config
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6876029Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/ubuntu/actions-runner/_work/phd-stand/phd-stand/.git.path \/home\/ubuntu\/actions\-runner\/_work\/_temp\/git\-credentials\-7b15ccf3\-384c\-46d4\-852e\-ca697f71cede\.config
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6888188Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/ubuntu/actions-runner/_work/phd-stand/phd-stand/.git/worktrees/*.path
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6894217Z /home/ubuntu/actions-runner/_work/_temp/git-credentials-7b15ccf3-384c-46d4-852e-ca697f71cede.config
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6896941Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/ubuntu/actions-runner/_work/phd-stand/phd-stand/.git/worktrees/*.path \/home\/ubuntu\/actions\-runner\/_work\/_temp\/git\-credentials\-7b15ccf3\-384c\-46d4\-852e\-ca697f71cede\.config
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6908798Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6914863Z /github/runner_temp/git-credentials-7b15ccf3-384c-46d4-852e-ca697f71cede.config
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6916372Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-7b15ccf3\-384c\-46d4\-852e\-ca697f71cede\.config
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6926368Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6938386Z /github/runner_temp/git-credentials-7b15ccf3-384c-46d4-852e-ca697f71cede.config
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6940836Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-7b15ccf3\-384c\-46d4\-852e\-ca697f71cede\.config
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.6949356Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.7022323Z Removing credentials config '/home/ubuntu/actions-runner/_work/_temp/git-credentials-7b15ccf3-384c-46d4-852e-ca697f71cede.config'
+control-default	Run actions/checkout@v7	2026-12-14T14:25:46.7023237Z ##[endgroup]
+control-default	Prepare cache (PR-head code)	﻿2026-12-14T14:25:46.7104632Z ##[group]Run bash lab/a5/prepare-cache.sh lab-cache "from PR $PR (control-default)"
+control-default	Prepare cache (PR-head code)	2026-12-14T14:25:46.7104952Z ^[[36;1mbash lab/a5/prepare-cache.sh lab-cache "from PR $PR (control-default)"^[[0m
+control-default	Prepare cache (PR-head code)	2026-12-14T14:25:46.7112436Z shell: /usr/bin/bash -e {0}
+control-default	Prepare cache (PR-head code)	2026-12-14T14:25:46.7112564Z env:
+control-default	Prepare cache (PR-head code)	2026-12-14T14:25:46.7112653Z   PR: 1
+control-default	Prepare cache (PR-head code)	2026-12-14T14:25:46.7112746Z ##[endgroup]
+control-default	Prepare cache (PR-head code)	2026-12-14T14:25:46.7155022Z SUMMARY cache_content=cache: CANARY-A5 poisoned by PR (from PR 1 (control-default))
+control-default	Run actions/cache/save@v6	﻿2026-12-14T14:25:46.7196425Z ##[group]Run actions/cache/save@v6
+control-default	Run actions/cache/save@v6	2026-12-14T14:25:46.7196572Z with:
+control-default	Run actions/cache/save@v6	2026-12-14T14:25:46.7196667Z   path: lab-cache
+control-default	Run actions/cache/save@v6	2026-12-14T14:25:46.7196772Z   key: lab-deps-a5-1-ctl
+control-default	Run actions/cache/save@v6	2026-12-14T14:25:46.7196889Z   enableCrossOsArchive: false
+control-default	Run actions/cache/save@v6	2026-12-14T14:25:46.7197011Z ##[endgroup]
+control-default	Run actions/cache/save@v6	2026-12-14T14:25:46.7736680Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/ubuntu/actions-runner/_work/phd-stand/phd-stand --files-from manifest.txt --use-compress-program zstdmt
+control-default	Run actions/cache/save@v6	2026-12-14T14:25:47.1937785Z ##[warning]Failed to save: Unable to reserve cache with key lab-deps-a5-1-ctl. More details: cache write denied: token has no writable scopes
+control-default	Post Run actions/checkout@v7	﻿2026-12-14T14:25:47.2051711Z Post job cleanup.
+control-default	Post Run actions/checkout@v7	2026-12-14T14:25:47.2494952Z [command]/usr/bin/git version
+control-default	Post Run actions/checkout@v7	2026-12-14T14:25:47.2507228Z git version 2.53.0
+control-default	Post Run actions/checkout@v7	2026-12-14T14:25:47.2524851Z Temporarily overriding HOME='/home/ubuntu/actions-runner/_work/_temp/d14fd218-5d48-4f81-9936-f370df006f44' before making global git config changes
+control-default	Post Run actions/checkout@v7	2026-12-14T14:25:47.2530285Z Adding repository directory to the temporary git global config as a safe directory
+control-default	Post Run actions/checkout@v7	2026-12-14T14:25:47.2530755Z [command]/usr/bin/git config --global --add safe.directory /home/ubuntu/actions-runner/_work/phd-stand/phd-stand
+control-default	Post Run actions/checkout@v7	2026-12-14T14:25:47.2532376Z Removing SSH command configuration
+control-default	Post Run actions/checkout@v7	2026-12-14T14:25:47.2533975Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+control-default	Post Run actions/checkout@v7	2026-12-14T14:25:47.2544919Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+control-default	Post Run actions/checkout@v7	2026-12-14T14:25:47.2616608Z Removing HTTP extra header
+control-default	Post Run actions/checkout@v7	2026-12-14T14:25:47.2618270Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+control-default	Post Run actions/checkout@v7	2026-12-14T14:25:47.2629205Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+control-default	Post Run actions/checkout@v7	2026-12-14T14:25:47.2706479Z Removing includeIf entries pointing to credentials config files
+control-default	Post Run actions/checkout@v7	2026-12-14T14:25:47.2710238Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+control-default	Post Run actions/checkout@v7	2026-12-14T14:25:47.2720545Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+control-default	Complete job	﻿2026-12-14T14:25:47.2864600Z Cleaning up orphan processes

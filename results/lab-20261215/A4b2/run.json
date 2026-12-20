@@ -1,0 +1,24 @@
+{
+  "conclusion": "failure",
+  "jobs": [
+    {
+      "completedAt": "2026-12-14T13:51:56Z",
+      "conclusion": "failure",
+      "databaseId": 151695830030,
+      "name": "build",
+      "startedAt": "2026-12-14T13:51:52Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-14T13:49:42Z",
+          "conclusion": "failure",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-14T13:49:41Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/qeqoos/phd-stand/actions/runs/49301813754/job/151695830030"
+    }
+  ]
+}

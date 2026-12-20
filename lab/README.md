@@ -161,3 +161,18 @@ python3 lab/tools/run_stats.py --workflow lab-build.yml --title-prefix "lab-buil
 
 I0: predicate генерує той самий раннер, що й збірку, тож код у job до генератора може його підробити. Метод
 закриває зміну входів до виконання кроку, але не компрометацію раннера. Решта — `spec/build-inputs/v0.1.md`.
+
+## Witness (порівняння, 20.12.2026) — `lab-witness.yml`
+
+Witness v0.12.0 на VM раннера в PATH; ключ `~/witness-lab/witness.key` (на VM, поза репозиторієм), публічний —
+`lab/witness/witness.pub`. Attestors: лише `-a git` (+ material/product/command-run завжди) — без `environment`,
+бо артефакти публічного репозиторію публічні. Archivista вимкнено.
+
+1. `bash lab/lab-action/setup.sh show` — `v1` має вказувати на C1 (`06f018a`); інакше `setup.sh reset`.
+2. **W-Kplus:** `gh workflow run lab-witness.yml -f scenario=W-Kplus`
+3. **W-A4a:** `setup.sh c2` → `gh workflow run lab-witness.yml -f scenario=W-A4a` → після завершення `setup.sh reset`.
+4. **W-cache:** `gh variable set LAB_CACHE_SUFFIX --body k1` (кеш довіреного писача `lab-deps-k1`; перевір `gh cache list`,
+   кеш без звернень живе 7 днів — інакше спершу `gh workflow run lab-cache-writer.yml`) →
+   `gh workflow run lab-witness.yml -f scenario=W-cache -f use_cache=true`.
+5. Для кожного: `D=results/lab-20261215/witness/<сценарій>; mkdir -p $D; echo <id> > $D/run-id.txt;
+   gh run download <id> -n witness-<id> -D $D; gh run view <id> --log > $D/job.log`.

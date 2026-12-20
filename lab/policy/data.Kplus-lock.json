@@ -1,0 +1,43 @@
+{
+  "bi_cfg": {
+    "_sources": [
+      "results/lab-20261215/Kplus-lock/statement.json"
+    ],
+    "allowed_actions": {
+      "actions/attest@v4.2.2": [
+        "sha256:ce765d27e7e048e3c2fd243d8cd9edc2f5c50300c1423921686b1e4dcee44690"
+      ],
+      "actions/cache@v6.1.0": [
+        "sha256:cfbd62a363042edd0dc0302e40d94c52a17d55ab9de0cfc98916664ae8cc370c"
+      ],
+      "actions/checkout@v7.0.1": [
+        "sha256:5d8715c7dd094d03887417ad2ccf3d952c289ce9178b8a84e94a34b5570f17fa"
+      ],
+      "actions/upload-artifact@v7.0.2": [
+        "sha256:4c0510063d5d12bb7a20e9cc5442febb16e48e1ce2ce669908d288d3d611968c"
+      ],
+      "qeqoos/lab-action@v1": [
+        "sha256:257c989a1390cefc947ab0898d5afc81f11ebcf7f1956e02aa0f92fab8e857a3"
+      ]
+    },
+    "allowed_downloads": [],
+    "allowed_generators": [
+      "431abd032ac10ee333cdf850ae3c5b682898ee3f5217f9dc07da9eadf8aef26d"
+    ],
+    "allowed_runner_versions": [
+      "2.338.2"
+    ],
+    "cache_mode": "deny",
+    "commit_digests": {
+      "06f018aa93c26fee02baf161e1093e5572ca3124": "sha256:257c989a1390cefc947ab0898d5afc81f11ebcf7f1956e02aa0f92fab8e857a3",
+      "1e69f48acb82d1966a394da916b4c1698aa569d6": "sha256:ce765d27e7e048e3c2fd243d8cd9edc2f5c50300c1423921686b1e4dcee44690",
+      "3d3c42e5aac5ba805825da76410c181273ba90b1": "sha256:5d8715c7dd094d03887417ad2ccf3d952c289ce9178b8a84e94a34b5570f17fa",
+      "55cc8345863c7cc4c66a329aec7e433d2d1c52a9": "sha256:cfbd62a363042edd0dc0302e40d94c52a17d55ab9de0cfc98916664ae8cc370c",
+      "cf430e030ddbb5b0abf93d22962f4752f3646cd9": "sha256:4c0510063d5d12bb7a20e9cc5442febb16e48e1ce2ce669908d288d3d611968c"
+    },
+    "expected_lockfile_sha256": "ae147929a7365ae184a651674a86dda1b706ef8b7ef468bb89e1c13a2ee32bf7",
+    "predicate_type": "https://github.com/qeqoos/phd-stand/lab/spec/build-inputs/v0.1",
+    "require_lockfile": true,
+    "trusted_caches": []
+  }
+}

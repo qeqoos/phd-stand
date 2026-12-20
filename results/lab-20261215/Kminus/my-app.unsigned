@@ -1,0 +1,6 @@
+#!/bin/sh
+# Lab test app: prints build metadata. No payload.
+echo "phd-stand lab app; built from commit: 06f2e14280f25c321605f8c496c8f4d2ec775b11"
+# build info embedded by the Makefile (lab, P2 RQ3)
+grep '^# info: ' "$0" | sed 's/^# info: /  /'
+exit 0

@@ -1,0 +1,56 @@
+{
+  "runs": 20,
+  "success": 20,
+  "job_s_bi_on": {
+    "n": 10,
+    "median": 20.5,
+    "min": 19.0,
+    "max": 26.0
+  },
+  "job_s_bi_off": {
+    "n": 10,
+    "median": 17.5,
+    "min": 17.0,
+    "max": 23.0
+  },
+  "gen_ms": {
+    "n": 10,
+    "median": 91.8,
+    "min": 90.2,
+    "max": 103.5
+  },
+  "gen_step_s": {
+    "n": 10,
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0
+  },
+  "attest_bi_step_s": {
+    "n": 10,
+    "median": 3.0,
+    "min": 2.0,
+    "max": 4.0
+  },
+  "attest_prov_step_s": {
+    "n": 20,
+    "median": 4.0,
+    "min": 4.0,
+    "max": 9.0
+  },
+  "predicate_bytes": {
+    "n": 10,
+    "median": 2929.0,
+    "min": 2929.0,
+    "max": 2930.0
+  },
+  "bundle_bytes": {
+    "n": 10,
+    "median": 12368.5,
+    "min": 12312.0,
+    "max": 12551.0
+  },
+  "runner_versions": [
+    "2.338.2"
+  ],
+  "job_overhead_s_median_diff": 3.0
+}

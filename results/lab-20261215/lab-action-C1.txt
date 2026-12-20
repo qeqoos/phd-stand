@@ -1,0 +1,5 @@
+remote 06f018aa93c26fee02baf161e1093e5572ca3124	HEAD
+remote 06f018aa93c26fee02baf161e1093e5572ca3124	refs/heads/main
+remote 06f018aa93c26fee02baf161e1093e5572ca3124	refs/tags/v1
+* 06f018a (HEAD -> main, tag: v1, origin/main) C1: clean action (fix YAML: block scalar)
+* f85073d C1: clean action

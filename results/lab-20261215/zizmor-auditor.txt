@@ -1,0 +1,400 @@
+error[dangerous-triggers]: use of fundamentally insecure workflow trigger
+  --> .github/workflows/lab-a5-prt.yml:12:3
+   |
+12 |   pull_request_target:
+   |   ^^^^^^^^^^^^^^^^^^^ pull_request_target is almost always used insecurely
+   |
+   = note: audit confidence → Medium
+   = help: audit documentation → https://docs.zizmor.sh/audits/#dangerous-triggers
+
+warning[self-hosted-runner]: runs on a self-hosted runner
+  --> .github/workflows/lab-a5-prt.yml:22:5
+   |
+22 |     runs-on: [self-hosted, linux]
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ self-hosted runner used here
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#self-hosted-runner
+
+warning[self-hosted-runner]: runs on a self-hosted runner
+  --> .github/workflows/lab-a5-prt.yml:44:5
+   |
+44 |     runs-on: [self-hosted, linux]
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ self-hosted runner used here
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#self-hosted-runner
+
+error[unpinned-uses]: unpinned action reference
+  --> .github/workflows/lab-a5-prt.yml:27:15
+   |
+27 |       - uses: actions/checkout@v7
+   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> .github/workflows/lab-a5-prt.yml:35:15
+   |
+35 |       - uses: actions/cache/save@v6
+   |               ^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> .github/workflows/lab-a5-prt.yml:48:15
+   |
+48 |       - uses: actions/checkout@v7
+   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> .github/workflows/lab-a5-prt.yml:56:15
+   |
+56 |       - uses: actions/cache/save@v6
+   |               ^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[cache-poisoning]: runtime artifacts potentially vulnerable to a cache poisoning attack
+  --> .github/workflows/lab-a5-prt.yml:23:5
+   |
+12 |   pull_request_target:
+   |   ------------------- trigger provides elevated access to external actors
+...
+18 |   poison-write:
+   |   ------------ this job can write to the cache
+...
+23 |     cache-mode: write
+   |     ^^^^^^^^^^^^^^^^^ cache writes enabled here
+   |
+   = note: audit confidence → High
+   = note: this finding has an auto-fix
+   = help: audit documentation → https://docs.zizmor.sh/audits/#cache-poisoning
+
+info[anonymous-definition]: workflow or action definition without a name
+  --> .github/workflows/lab-a5-prt.yml:18:3
+   |
+18 |   poison-write:
+   |   ^^^^^^^^^^^^ this job
+   |
+   = note: audit confidence → High
+   = tip: use 'name: ...' to give this job a name
+   = help: audit documentation → https://docs.zizmor.sh/audits/#anonymous-definition
+
+info[anonymous-definition]: workflow or action definition without a name
+  --> .github/workflows/lab-a5-prt.yml:40:3
+   |
+40 |   control-default:
+   |   ^^^^^^^^^^^^^^^ this job
+   |
+   = note: audit confidence → High
+   = tip: use 'name: ...' to give this job a name
+   = help: audit documentation → https://docs.zizmor.sh/audits/#anonymous-definition
+
+help[concurrency-limits]: insufficient job-level concurrency limits
+  --> .github/workflows/lab-a5-prt.yml:11:1
+   |
+11 | / on:
+12 | |   pull_request_target:
+13 | |     types: [labeled, synchronize]
+   | |_________________________________^ workflow is missing concurrency setting
+...
+18 |     poison-write:
+   |     ------------ job affected by missing workflow concurrency
+...
+40 |     control-default:
+   |     --------------- job affected by missing workflow concurrency
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#concurrency-limits
+
+warning[self-hosted-runner]: runs on a self-hosted runner
+  --> .github/workflows/lab-build-lock.yml:29:5
+   |
+29 |     runs-on: [self-hosted, linux]
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ self-hosted runner used here
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#self-hosted-runner
+
+error[unpinned-uses]: unpinned action reference
+  --> .github/workflows/lab-build-lock.yml:35:15
+   |
+35 |       - uses: actions/checkout@v7.0.1
+   |               ^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> .github/workflows/lab-build-lock.yml:45:15
+   |
+45 |       - uses: qeqoos/lab-action@v1
+   |               ^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> .github/workflows/lab-build-lock.yml:50:15
+   |
+50 |         uses: actions/cache/restore@v6.1.0
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> .github/workflows/lab-build-lock.yml:81:15
+   |
+81 |         uses: actions/attest@v4.2.2
+   |               ^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> .github/workflows/lab-build-lock.yml:88:15
+   |
+88 |         uses: actions/attest@v4.2.2
+   |               ^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+   --> .github/workflows/lab-build-lock.yml:100:15
+    |
+100 |       - uses: actions/upload-artifact@v7.0.2
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+    |
+    = note: audit confidence → High
+    = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
+
+help[undocumented-permissions]: permissions without explanatory comments
+  --> .github/workflows/lab-build-lock.yml:32:7
+   |
+32 |       id-token: write
+   |       ^^^^^^^^^^^^^^^ needs an explanatory comment
+33 |       attestations: write
+   |       ^^^^^^^^^^^^^^^^^^^ needs an explanatory comment
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#undocumented-permissions
+
+info[anonymous-definition]: workflow or action definition without a name
+  --> .github/workflows/lab-build-lock.yml:28:3
+   |
+28 |   build:
+   |   ^^^^^ this job
+   |
+   = note: audit confidence → High
+   = tip: use 'name: ...' to give this job a name
+   = help: audit documentation → https://docs.zizmor.sh/audits/#anonymous-definition
+
+help[concurrency-limits]: insufficient job-level concurrency limits
+  --> .github/workflows/lab-build-lock.yml:9:1
+   |
+ 9 | / on:
+10 | |   workflow_dispatch:
+11 | |     inputs:
+12 | |       scenario:
+...  |
+22 | |         type: boolean
+23 | |         default: true
+   | |_____________________^ workflow is missing concurrency setting
+...
+28 |     build:
+   |     ----- job affected by missing workflow concurrency
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#concurrency-limits
+
+warning[self-hosted-runner]: runs on a self-hosted runner
+  --> .github/workflows/lab-build.yml:27:5
+   |
+27 |     runs-on: [self-hosted, linux]
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ self-hosted runner used here
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#self-hosted-runner
+
+error[unpinned-uses]: unpinned action reference
+  --> .github/workflows/lab-build.yml:33:15
+   |
+33 |       - uses: actions/checkout@v7
+   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> .github/workflows/lab-build.yml:43:15
+   |
+43 |       - uses: qeqoos/lab-action@v1
+   |               ^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> .github/workflows/lab-build.yml:48:15
+   |
+48 |         uses: actions/cache/restore@v6
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> .github/workflows/lab-build.yml:79:15
+   |
+79 |         uses: actions/attest@v4
+   |               ^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> .github/workflows/lab-build.yml:86:15
+   |
+86 |         uses: actions/attest@v4
+   |               ^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> .github/workflows/lab-build.yml:98:15
+   |
+98 |       - uses: actions/upload-artifact@v7
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
+
+help[undocumented-permissions]: permissions without explanatory comments
+  --> .github/workflows/lab-build.yml:30:7
+   |
+30 |       id-token: write
+   |       ^^^^^^^^^^^^^^^ needs an explanatory comment
+31 |       attestations: write
+   |       ^^^^^^^^^^^^^^^^^^^ needs an explanatory comment
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#undocumented-permissions
+
+info[anonymous-definition]: workflow or action definition without a name
+  --> .github/workflows/lab-build.yml:26:3
+   |
+26 |   build:
+   |   ^^^^^ this job
+   |
+   = note: audit confidence → High
+   = tip: use 'name: ...' to give this job a name
+   = help: audit documentation → https://docs.zizmor.sh/audits/#anonymous-definition
+
+help[concurrency-limits]: insufficient job-level concurrency limits
+  --> .github/workflows/lab-build.yml:7:1
+   |
+ 7 | / on:
+ 8 | |   workflow_dispatch:
+ 9 | |     inputs:
+10 | |       scenario:
+...  |
+20 | |         type: boolean
+21 | |         default: true
+   | |_____________________^ workflow is missing concurrency setting
+...
+26 |     build:
+   |     ----- job affected by missing workflow concurrency
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#concurrency-limits
+
+warning[self-hosted-runner]: runs on a self-hosted runner
+  --> .github/workflows/lab-cache-writer.yml:15:5
+   |
+15 |     runs-on: [self-hosted, linux]
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ self-hosted runner used here
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#self-hosted-runner
+
+error[unpinned-uses]: unpinned action reference
+  --> .github/workflows/lab-cache-writer.yml:21:15
+   |
+21 |       - uses: actions/checkout@v7
+   |               ^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> .github/workflows/lab-cache-writer.yml:43:15
+   |
+43 |       - uses: actions/cache/save@v6
+   |               ^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> .github/workflows/lab-cache-writer.yml:48:15
+   |
+48 |       - uses: actions/attest@v4
+   |               ^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
+
+error[unpinned-uses]: unpinned action reference
+  --> .github/workflows/lab-cache-writer.yml:52:15
+   |
+52 |       - uses: actions/upload-artifact@v7
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^ action is not pinned to a hash (required by blanket policy)
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#unpinned-uses
+
+help[undocumented-permissions]: permissions without explanatory comments
+  --> .github/workflows/lab-cache-writer.yml:18:7
+   |
+18 |       id-token: write
+   |       ^^^^^^^^^^^^^^^ needs an explanatory comment
+19 |       attestations: write
+   |       ^^^^^^^^^^^^^^^^^^^ needs an explanatory comment
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#undocumented-permissions
+
+info[anonymous-definition]: workflow or action definition without a name
+  --> .github/workflows/lab-cache-writer.yml:13:3
+   |
+13 |   write:
+   |   ^^^^^ this job
+   |
+   = note: audit confidence → High
+   = tip: use 'name: ...' to give this job a name
+   = help: audit documentation → https://docs.zizmor.sh/audits/#anonymous-definition
+
+help[concurrency-limits]: insufficient job-level concurrency limits
+  --> .github/workflows/lab-cache-writer.yml:7:1
+   |
+ 7 | / on:
+ 8 | |   workflow_dispatch:
+   | |____________________^ workflow is missing concurrency setting
+...
+13 |     write:
+   |     ----- job affected by missing workflow concurrency
+   |
+   = note: audit confidence → High
+   = help: audit documentation → https://docs.zizmor.sh/audits/#concurrency-limits
+
+39 findings (1 safe fixes): 5 informational, 7 low, 5 medium, 22 high

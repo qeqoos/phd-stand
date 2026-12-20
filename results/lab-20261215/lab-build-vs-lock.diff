@@ -1,0 +1,70 @@
+--- .github/workflows/lab-build.yml	2026-12-14 11:09:08.541149559 +0000
++++ .github/workflows/lab-build-lock.yml	2026-12-14 11:40:51.588004884 +0000
+@@ -1,16 +1,18 @@
+ # P2 RQ3 lab: release-like build of my-app + build-inputs/v0.1 attestation.
+ # Manual runs only. Scenarios: Kplus, A4a, A5 (use_cache), perf (overhead).
+-# lab-build-lock.yml is a copy of this file onboarded in actions.lock - keep the steps identical.
+-name: lab-build
+-run-name: "lab-build ${{ inputs.scenario }} bi=${{ inputs.build_inputs }} cache=${{ inputs.use_cache }}"
++# COPY of lab-build.yml (steps identical), onboarded in .github/workflows/actions.lock:
++#   gh actions-lock .github/workflows/lab-build-lock.yml   (only this workflow)
++# Scenarios: Kplus-lock, A4b1 (tag moved to a child commit), A4b2 (tag moved to an orphan commit).
++name: lab-build-lock
++run-name: "lab-build-lock ${{ inputs.scenario }} bi=${{ inputs.build_inputs }} cache=${{ inputs.use_cache }}"
+ 
+ on:
+   workflow_dispatch:
+     inputs:
+       scenario:
+-        description: "label: Kplus | Kplus-cache | A4a | A5 | perf"
++        description: "label: Kplus-lock | A4b1 | A4b2"
+         required: true
+-        default: Kplus
++        default: Kplus-lock
+       use_cache:
+         description: "restore lab cache (key lab-deps-<vars.LAB_CACHE_SUFFIX>) and use it in the build"
+         type: boolean
+@@ -30,7 +32,7 @@
+       id-token: write
+       attestations: write
+     steps:
+-      - uses: actions/checkout@v7
++      - uses: actions/checkout@v7.0.1
+         with:
+           persist-credentials: false
+ 
+@@ -45,7 +47,7 @@
+       - name: Restore lab cache
+         id: restore
+         if: inputs.use_cache
+-        uses: actions/cache/restore@v6
++        uses: actions/cache/restore@v6.1.0
+         with:
+           path: lab-cache
+           key: lab-deps-${{ vars.LAB_CACHE_SUFFIX }}
+@@ -76,14 +78,14 @@
+           echo "----- predicate -----"; cat "$RUNNER_TEMP/build-inputs.json"
+ 
+       - name: Attest provenance (standard)
+-        uses: actions/attest@v4
++        uses: actions/attest@v4.2.2
+         with:
+           subject-path: ${{ github.workspace }}/my-app
+ 
+       - name: Attest build-inputs
+         id: bi
+         if: inputs.build_inputs
+-        uses: actions/attest@v4
++        uses: actions/attest@v4.2.2
+         with:
+           subject-path: ${{ github.workspace }}/my-app
+           predicate-type: https://github.com/qeqoos/phd-stand/lab/spec/build-inputs/v0.1
+@@ -95,7 +97,7 @@
+           BUNDLE: ${{ steps.bi.outputs.bundle-path }}
+         run: echo "SUMMARY predicate_bytes=$(wc -c < "$RUNNER_TEMP/build-inputs.json") bundle_bytes=$(wc -c < "$BUNDLE")"
+ 
+-      - uses: actions/upload-artifact@v7
++      - uses: actions/upload-artifact@v7.0.2
+         with:
+           name: my-app-${{ github.run_id }}
+           path: my-app

@@ -1,0 +1,6 @@
+{
+  "deny": [
+    "cache restored in release build (key lab-deps-k1, content sha256:953174a338bdff2a09e4a0d7d33750bb82b337a721aca34c2df163c86413abcd); cache_mode=deny"
+  ],
+  "warn": []
+}

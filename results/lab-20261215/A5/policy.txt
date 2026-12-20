@@ -1,0 +1,6 @@
+{
+  "deny": [
+    "cache lab-deps-a5-1: content sha256:da7b8a80038a22118ef71e8d52de77c649244e256ea3b0e5c78b2daf60817110 not produced by a trusted writer"
+  ],
+  "warn": []
+}

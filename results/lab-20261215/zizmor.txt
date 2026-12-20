@@ -1,0 +1,6 @@
+ INFO zizmor: 🌈 zizmor v1.33.1
+ WARN collect_inputs: zizmor::registry::input: one or more inputs uses a GitHub Actions workflow lockfile; see https://docs.zizmor.sh/usage/#workflow-lockfiles for details
+ INFO audit: zizmor: 🌈 completed .github/workflows/lab-a5-prt.yml
+ INFO audit: zizmor: 🌈 completed .github/workflows/lab-build-lock.yml
+ INFO audit: zizmor: 🌈 completed .github/workflows/lab-build.yml
+ INFO audit: zizmor: 🌈 completed .github/workflows/lab-cache-writer.yml

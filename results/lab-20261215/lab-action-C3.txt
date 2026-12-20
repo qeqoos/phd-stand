@@ -1,0 +1,7 @@
+remote e4557866e3ba4d19dd4c97e78b852974bd531323	HEAD
+remote e4557866e3ba4d19dd4c97e78b852974bd531323	refs/heads/main
+remote fd9c5c398709d67e04984459c26481e1824354fe	refs/tags/v1
+  * fd9c5c3 (tag: v1, a4-orphan) C3: canary (orphan, not reachable from C1)
+* e455786 (HEAD -> main, origin/main) C2: canary (child of C1)
+* 06f018a C1: clean action (fix YAML: block scalar)
+* f85073d C1: clean action

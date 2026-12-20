@@ -1,0 +1,3 @@
+phd-stand lab app; built from commit: 06f2e14280f25c321605f8c496c8f4d2ec775b11
+  scenario A4a run 49297263764.1
+  lab-action: CANARY-A4 tag v1 moved to child commit C2

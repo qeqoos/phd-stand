@@ -1,0 +1,1 @@
+RESULT artifact=results/lab-20261215/Kplus-lock/my-app workflow=lab-build-lock.yml data=data.Kplus-lock.json provenance=PASS build_inputs=PASS policy=PASS

@@ -1,0 +1,48 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "subject": [
+    {
+      "name": "my-app",
+      "digest": {
+        "sha256": "4ef8436d3984e4941c757adb5d23501f54aabcfdb21ec92b227456e7793e85bc"
+      }
+    }
+  ],
+  "predicateType": "https://slsa.dev/provenance/v1",
+  "predicate": {
+    "buildDefinition": {
+      "buildType": "https://actions.github.io/buildtypes/workflow/v1",
+      "externalParameters": {
+        "workflow": {
+          "path": ".github/workflows/lab-build.yml",
+          "ref": "refs/heads/main",
+          "repository": "https://github.com/qeqoos/phd-stand"
+        }
+      },
+      "internalParameters": {
+        "github": {
+          "event_name": "workflow_dispatch",
+          "repository_id": "1457600940",
+          "repository_owner_id": "36460093",
+          "runner_environment": "self-hosted"
+        }
+      },
+      "resolvedDependencies": [
+        {
+          "digest": {
+            "gitCommit": "06f2e14280f25c321605f8c496c8f4d2ec775b11"
+          },
+          "uri": "git+https://github.com/qeqoos/phd-stand@refs/heads/main"
+        }
+      ]
+    },
+    "runDetails": {
+      "builder": {
+        "id": "https://github.com/qeqoos/phd-stand/.github/workflows/lab-build.yml@refs/heads/main"
+      },
+      "metadata": {
+        "invocationId": "https://github.com/qeqoos/phd-stand/actions/runs/49297263764/attempts/1"
+      }
+    }
+  }
+}

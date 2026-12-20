@@ -1,0 +1,6 @@
+zizmor 1.33.1, --offline, .github/workflows/lab-*.yml (actions.lock present).
+Run 20.12.2026 by Claude in the cloud workspace (pip zizmor==1.33.1) on byte-identical copies of the
+workflow files staged from phd-stand at commit 1c224aa (working tree; lab-*.yml unchanged since).
+Reason: zizmor.txt from the Mac run (14.12) contains only INFO/WARN log lines (491 bytes), no findings;
+cause not established. Files: zizmor-regular.{txt,json} (default persona, exit 14),
+zizmor-auditor.txt (--persona auditor). Summary (regular): 39 findings, 17 suppressed, 22 high.

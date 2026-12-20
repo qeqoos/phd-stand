@@ -1,0 +1,1 @@
+14.12.2026: run with v1 -> C3 (orphan canary) by mistake of order; cache part valid (trusted digest), deny only for lab-action tree. Kept as evidence that the policy isolates the changed input. Paths inside result.txt say Kplus-cache.
