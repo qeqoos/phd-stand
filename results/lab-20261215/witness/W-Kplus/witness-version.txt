@@ -1,0 +1,2 @@
+witness v0.12.0-afeb5a1
+ef02dcdf73426d2984c6eb6a6478bce52fe1d4ab9cc52c3540bd737e4fea8b82  /usr/local/bin/witness

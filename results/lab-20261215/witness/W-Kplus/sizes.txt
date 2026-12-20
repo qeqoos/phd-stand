@@ -1,0 +1,9 @@
+total 1068
+-rw-rw-r-- 1 ubuntu ubuntu      61 Dec 20 19:59 build-info.txt
+-rwxrwxr-x 1 ubuntu ubuntu     329 Dec 20 19:59 my-app
+-rw-rw-r-- 1 ubuntu ubuntu       0 Dec 20 19:59 sizes.txt
+-rw-rw-r-- 1 ubuntu ubuntu      91 Dec 20 19:59 timing.txt
+-rw-rw-r-- 1 ubuntu ubuntu    3976 Dec 20 19:59 witness-actions-dirhash.json
+-rw-rw-r-- 1 ubuntu ubuntu   48188 Dec 20 19:59 witness-actions-files.json
+-rw-rw-r-- 1 ubuntu ubuntu 1020468 Dec 20 19:59 witness-build.json
+-rw-rw-r-- 1 ubuntu ubuntu     113 Dec 20 19:59 witness-version.txt

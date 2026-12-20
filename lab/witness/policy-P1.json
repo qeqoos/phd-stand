@@ -1,0 +1,43 @@
+{
+  "expires": "2027-12-31T23:59:59Z",
+  "steps": {
+    "build": {
+      "name": "build",
+      "functionaries": [
+        {
+          "type": "publickey",
+          "publickeyid": "7d6ad1e98919cf8820bfa5b8cd43e75b3741502cf20ee97facfcab2002933ca8"
+        }
+      ],
+      "attestations": [
+        {
+          "type": "https://witness.dev/attestations/git/v0.1",
+          "regopolicies": []
+        },
+        {
+          "type": "https://witness.dev/attestations/material/v0.1",
+          "regopolicies": []
+        },
+        {
+          "type": "https://witness.dev/attestations/command-run/v0.1",
+          "regopolicies": [
+            {
+              "name": "cmd",
+              "module": "cGFja2FnZSBjb21tYW5kcnVuCmltcG9ydCByZWdvLnYxCmRlbnkgY29udGFpbnMgImNvbW1hbmQgaXMgbm90IGBtYWtlIG15LWFwcGAiIGlmIGlucHV0LmNtZCAhPSBbIm1ha2UiLCAibXktYXBwIl0KZGVueSBjb250YWlucyAibm9uLXplcm8gZXhpdCBjb2RlIiBpZiBpbnB1dC5leGl0Y29kZSAhPSAwCg=="
+            }
+          ]
+        },
+        {
+          "type": "https://witness.dev/attestations/product/v0.1",
+          "regopolicies": []
+        }
+      ]
+    }
+  },
+  "publickeys": {
+    "7d6ad1e98919cf8820bfa5b8cd43e75b3741502cf20ee97facfcab2002933ca8": {
+      "keyid": "7d6ad1e98919cf8820bfa5b8cd43e75b3741502cf20ee97facfcab2002933ca8",
+      "key": "LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUNvd0JRWURLMlZ3QXlFQWt1WVJJa1ZKTy9rYTA0SDFmZDJDZDVXOUFnczhnNnZpemtVQVZNbWd0Mlk9Ci0tLS0tRU5EIFBVQkxJQyBLRVktLS0tLQo="
+    }
+  }
+}

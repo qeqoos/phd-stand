@@ -1,0 +1,9 @@
+P1 W-Kplus exit=0
+P1 W-A4a exit=0
+P1 W-cache exit=0
+P2 W-Kplus exit=0
+P2 W-A4a exit=0
+P2 W-cache exit=1
+P3 W-Kplus exit=1
+P3 W-A4a exit=1
+P3 W-cache exit=1

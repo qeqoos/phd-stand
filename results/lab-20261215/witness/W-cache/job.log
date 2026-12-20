@@ -1,0 +1,383 @@
+build	Set up job	﻿2026-12-20T20:13:41.8371340Z Current runner version: '2.338.2'
+build	Set up job	2026-12-20T20:13:41.8373942Z Runner name: 'ubuntu'
+build	Set up job	2026-12-20T20:13:41.8374284Z Runner group name: 'Default'
+build	Set up job	2026-12-20T20:13:41.8374660Z Machine name: 'ubuntu'
+build	Set up job	2026-12-20T20:13:41.8375813Z ##[group]GITHUB_TOKEN Permissions
+build	Set up job	2026-12-20T20:13:41.8376626Z Contents: read
+build	Set up job	2026-12-20T20:13:41.8376882Z Metadata: read
+build	Set up job	2026-12-20T20:13:41.8377165Z ##[endgroup]
+build	Set up job	2026-12-20T20:13:41.8377935Z Secret source: Actions
+build	Set up job	2026-12-20T20:13:41.8378369Z Cache mode: write
+build	Set up job	2026-12-20T20:13:41.8378680Z Prepare workflow directory
+build	Set up job	2026-12-20T20:13:41.8558302Z Prepare all required actions
+build	Set up job	2026-12-20T20:13:41.8587624Z Getting action download info
+build	Set up job	2026-12-20T20:13:42.5089194Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+build	Set up job	2026-12-20T20:13:43.0961961Z Download action repository 'qeqoos/lab-action@v1' (SHA:06f018aa93c26fee02baf161e1093e5572ca3124)
+build	Set up job	2026-12-20T20:13:43.4841583Z Download action repository 'actions/cache@v6' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+build	Set up job	2026-12-20T20:13:44.3041233Z Download action repository 'actions/upload-artifact@v7' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+build	Set up job	2026-12-20T20:13:45.2600709Z Complete job name: build
+build	Run actions/checkout@v7	﻿2026-12-20T20:13:45.2887086Z ##[group]Run actions/checkout@v7
+build	Run actions/checkout@v7	2026-12-20T20:13:45.2887294Z with:
+build	Run actions/checkout@v7	2026-12-20T20:13:45.2887403Z   persist-credentials: false
+build	Run actions/checkout@v7	2026-12-20T20:13:45.2887528Z   repository: qeqoos/phd-stand
+build	Run actions/checkout@v7	2026-12-20T20:13:45.2888796Z   token: ***
+build	Run actions/checkout@v7	2026-12-20T20:13:45.2888888Z   ssh-strict: true
+build	Run actions/checkout@v7	2026-12-20T20:13:45.2888980Z   ssh-user: git
+build	Run actions/checkout@v7	2026-12-20T20:13:45.2889068Z   clean: true
+build	Run actions/checkout@v7	2026-12-20T20:13:45.2889172Z   sparse-checkout-cone-mode: true
+build	Run actions/checkout@v7	2026-12-20T20:13:45.2889287Z   fetch-depth: 1
+build	Run actions/checkout@v7	2026-12-20T20:13:45.2889386Z   fetch-tags: false
+build	Run actions/checkout@v7	2026-12-20T20:13:45.2889484Z   show-progress: true
+build	Run actions/checkout@v7	2026-12-20T20:13:45.2889579Z   lfs: false
+build	Run actions/checkout@v7	2026-12-20T20:13:45.2889665Z   submodules: false
+build	Run actions/checkout@v7	2026-12-20T20:13:45.2889764Z   set-safe-directory: true
+build	Run actions/checkout@v7	2026-12-20T20:13:45.2889882Z   allow-unsafe-pr-checkout: false
+build	Run actions/checkout@v7	2026-12-20T20:13:45.2890073Z ##[endgroup]
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3318438Z Syncing repository: qeqoos/phd-stand
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3319070Z ##[group]Getting Git version info
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3319271Z Working directory is '/home/ubuntu/actions-runner/_work/phd-stand/phd-stand'
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3319590Z [command]/usr/bin/git version
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3319766Z git version 2.53.0
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3330918Z ##[endgroup]
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3332611Z Temporarily overriding HOME='/home/ubuntu/actions-runner/_work/_temp/6114c359-5e46-401d-b7bc-0091f24058a2' before making global git config changes
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3333198Z Adding repository directory to the temporary git global config as a safe directory
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3335807Z [command]/usr/bin/git config --global --add safe.directory /home/ubuntu/actions-runner/_work/phd-stand/phd-stand
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3349010Z [command]/usr/bin/git config --local --get remote.origin.url
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3353297Z https://github.com/qeqoos/phd-stand
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3358442Z ##[group]Removing previously created refs, to avoid conflicts
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3358840Z [command]/usr/bin/git rev-parse --symbolic-full-name --verify --quiet HEAD
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3364877Z refs/heads/main
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3375969Z [command]/usr/bin/git checkout --detach
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3420758Z HEAD is now at 5fb6429 witness fix
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3437574Z [command]/usr/bin/git branch --delete --force main
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3444754Z Deleted branch main (was 5fb6429).
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3480562Z ##[endgroup]
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3480798Z [command]/usr/bin/git submodule status
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3538670Z ##[group]Cleaning the repository
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3538931Z [command]/usr/bin/git clean -ffdx
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3579176Z Removing cache-saved.json
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3581773Z Removing lab-cache/
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3582043Z Removing lab/build-inputs/__pycache__/
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3582679Z [command]/usr/bin/git reset --hard HEAD
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3643325Z HEAD is now at 5fb6429 witness fix
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3646549Z ##[endgroup]
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3646911Z ##[group]Disabling automatic garbage collection
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3649323Z [command]/usr/bin/git config --local gc.auto 0
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3659883Z ##[endgroup]
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3660185Z ##[group]Setting up auth
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3660401Z Removing SSH command configuration
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3661364Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3673076Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3743035Z Removing HTTP extra header
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3744195Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3753616Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3822668Z Removing includeIf entries pointing to credentials config files
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3824308Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3834534Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3905607Z [command]/usr/bin/git config --file /home/ubuntu/actions-runner/_work/_temp/git-credentials-8a271369-ddb2-4444-a221-4f462f631393.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3917051Z [command]/usr/bin/git config --local includeIf.gitdir:/home/ubuntu/actions-runner/_work/phd-stand/phd-stand/.git.path /home/ubuntu/actions-runner/_work/_temp/git-credentials-8a271369-ddb2-4444-a221-4f462f631393.config
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3931979Z [command]/usr/bin/git config --local includeIf.gitdir:/home/ubuntu/actions-runner/_work/phd-stand/phd-stand/.git/worktrees/*.path /home/ubuntu/actions-runner/_work/_temp/git-credentials-8a271369-ddb2-4444-a221-4f462f631393.config
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3940216Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-8a271369-ddb2-4444-a221-4f462f631393.config
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3949153Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-8a271369-ddb2-4444-a221-4f462f631393.config
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3961632Z ##[endgroup]
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3961920Z ##[group]Fetching the repository
+build	Run actions/checkout@v7	2026-12-20T20:13:45.3962360Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +5fb6429e307b83b89a134f094f5d266ea8c8a0f8:refs/remotes/origin/main
+build	Run actions/checkout@v7	2026-12-20T20:13:45.8994021Z [command]/usr/bin/git branch --list --remote origin/main
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9008281Z   origin/main
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9014994Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9026832Z 5fb6429e307b83b89a134f094f5d266ea8c8a0f8
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9039100Z ##[endgroup]
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9039602Z ##[group]Determining the checkout info
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9040488Z ##[endgroup]
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9040787Z [command]/usr/bin/git sparse-checkout disable
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9090746Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9116251Z ##[group]Checking out the ref
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9116755Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9178590Z Switched to a new branch 'main'
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9178981Z branch 'main' set up to track 'origin/main'.
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9181823Z ##[endgroup]
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9198597Z [command]/usr/bin/git log -1 --format=%H
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9208419Z 5fb6429e307b83b89a134f094f5d266ea8c8a0f8
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9216123Z ##[group]Removing auth
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9216606Z Removing SSH command configuration
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9216988Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9224804Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9315323Z Removing HTTP extra header
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9316199Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9328835Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9405811Z Removing includeIf entries pointing to credentials config files
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9406213Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9413778Z includeif.gitdir:/home/ubuntu/actions-runner/_work/phd-stand/phd-stand/.git.path
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9415089Z includeif.gitdir:/home/ubuntu/actions-runner/_work/phd-stand/phd-stand/.git/worktrees/*.path
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9415926Z includeif.gitdir:/github/workspace/.git.path
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9416206Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9417410Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/ubuntu/actions-runner/_work/phd-stand/phd-stand/.git.path
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9423768Z /home/ubuntu/actions-runner/_work/_temp/git-credentials-8a271369-ddb2-4444-a221-4f462f631393.config
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9426902Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/ubuntu/actions-runner/_work/phd-stand/phd-stand/.git.path \/home\/ubuntu\/actions\-runner\/_work\/_temp\/git\-credentials\-8a271369\-ddb2\-4444\-a221\-4f462f631393\.config
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9446471Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/ubuntu/actions-runner/_work/phd-stand/phd-stand/.git/worktrees/*.path
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9451764Z /home/ubuntu/actions-runner/_work/_temp/git-credentials-8a271369-ddb2-4444-a221-4f462f631393.config
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9456384Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/ubuntu/actions-runner/_work/phd-stand/phd-stand/.git/worktrees/*.path \/home\/ubuntu\/actions\-runner\/_work\/_temp\/git\-credentials\-8a271369\-ddb2\-4444\-a221\-4f462f631393\.config
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9499890Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9504093Z /github/runner_temp/git-credentials-8a271369-ddb2-4444-a221-4f462f631393.config
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9508264Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-8a271369\-ddb2\-4444\-a221\-4f462f631393\.config
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9517526Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9537333Z /github/runner_temp/git-credentials-8a271369-ddb2-4444-a221-4f462f631393.config
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9572469Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-8a271369\-ddb2\-4444\-a221\-4f462f631393\.config
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9574106Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9708426Z Removing credentials config '/home/ubuntu/actions-runner/_work/_temp/git-credentials-8a271369-ddb2-4444-a221-4f462f631393.config'
+build	Run actions/checkout@v7	2026-12-20T20:13:45.9709155Z ##[endgroup]
+build	Build info	﻿2026-12-20T20:13:45.9784707Z ##[group]Run echo "scenario $SCENARIO run ${GITHUB_RUN_ID}.${GITHUB_RUN_ATTEMPT}" > build-info.txt
+build	Build info	2026-12-20T20:13:45.9785031Z ^[[36;1mecho "scenario $SCENARIO run ${GITHUB_RUN_ID}.${GITHUB_RUN_ATTEMPT}" > build-info.txt^[[0m
+build	Build info	2026-12-20T20:13:45.9792039Z shell: /usr/bin/bash -e {0}
+build	Build info	2026-12-20T20:13:45.9792213Z env:
+build	Build info	2026-12-20T20:13:45.9792298Z   SCENARIO: W-cache
+build	Build info	2026-12-20T20:13:45.9792390Z ##[endgroup]
+build	Run qeqoos/lab-action@v1	﻿2026-12-20T20:13:45.9857952Z ##[group]Run qeqoos/lab-action@v1
+build	Run qeqoos/lab-action@v1	2026-12-20T20:13:45.9858090Z ##[endgroup]
+build	Run qeqoos/lab-action@v1	2026-12-20T20:13:45.9883285Z ##[start-action display=Run echo "lab-action: v1 clean (C1)" >> "$GITHUB_WORKSPACE/build-info.txt";id=__qeqoos_lab-action.__run]
+build	Run qeqoos/lab-action@v1	2026-12-20T20:13:45.9902199Z ##[group]Run echo "lab-action: v1 clean (C1)" >> "$GITHUB_WORKSPACE/build-info.txt"
+build	Run qeqoos/lab-action@v1	2026-12-20T20:13:45.9902459Z ^[[36;1mecho "lab-action: v1 clean (C1)" >> "$GITHUB_WORKSPACE/build-info.txt"^[[0m
+build	Run qeqoos/lab-action@v1	2026-12-20T20:13:45.9908290Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+build	Run qeqoos/lab-action@v1	2026-12-20T20:13:45.9908450Z ##[endgroup]
+build	Run qeqoos/lab-action@v1	2026-12-20T20:13:45.9943469Z ##[end-action id=__qeqoos_lab-action.__run;outcome=success;conclusion=success;duration_ms=5]
+build	Restore lab cache	﻿2026-12-20T20:13:46.0009285Z ##[group]Run actions/cache/restore@v6
+build	Restore lab cache	2026-12-20T20:13:46.0009419Z with:
+build	Restore lab cache	2026-12-20T20:13:46.0009504Z   path: lab-cache
+build	Restore lab cache	2026-12-20T20:13:46.0009605Z   key: lab-deps-k1
+build	Restore lab cache	2026-12-20T20:13:46.0009702Z   enableCrossOsArchive: false
+build	Restore lab cache	2026-12-20T20:13:46.0009818Z   fail-on-cache-miss: false
+build	Restore lab cache	2026-12-20T20:13:46.0009924Z   lookup-only: false
+build	Restore lab cache	2026-12-20T20:13:46.0010031Z ##[endgroup]
+build	Restore lab cache	2026-12-20T20:13:46.4995293Z Cache hit for: lab-deps-k1
+build	Restore lab cache	2026-12-20T20:13:47.9082728Z Received 295 of 295 (100.0%), 0.0 MBs/sec
+build	Restore lab cache	2026-12-20T20:13:47.9088995Z Cache Size: ~0 MB (295 B)
+build	Restore lab cache	2026-12-20T20:13:47.9120747Z [command]/usr/bin/tar -xf /home/ubuntu/actions-runner/_work/_temp/90fcae92-e84d-457c-b31b-9659da8bb5dd/cache.tzst -P -C /home/ubuntu/actions-runner/_work/phd-stand/phd-stand --use-compress-program unzstd
+build	Restore lab cache	2026-12-20T20:13:47.9192590Z Cache restored successfully
+build	Restore lab cache	2026-12-20T20:13:47.9363581Z Cache restored from key: lab-deps-k1
+build	Use cache in build	﻿2026-12-20T20:13:47.9475932Z ##[group]Run cat lab-cache/info.txt >> build-info.txt 2>/dev/null || echo "cache: miss" >> build-info.txt
+build	Use cache in build	2026-12-20T20:13:47.9476618Z ^[[36;1mcat lab-cache/info.txt >> build-info.txt 2>/dev/null || echo "cache: miss" >> build-info.txt^[[0m
+build	Use cache in build	2026-12-20T20:13:47.9491091Z shell: /usr/bin/bash -e {0}
+build	Use cache in build	2026-12-20T20:13:47.9491322Z ##[endgroup]
+build	Witness environment	﻿2026-12-20T20:13:47.9564426Z ##[group]Run set -eu
+build	Witness environment	2026-12-20T20:13:47.9564627Z ^[[36;1mset -eu^[[0m
+build	Witness environment	2026-12-20T20:13:47.9564802Z ^[[36;1mKEY="$HOME/witness-lab/witness.key"^[[0m
+build	Witness environment	2026-12-20T20:13:47.9565102Z ^[[36;1mtest -r "$KEY" || { echo "missing $KEY on the runner"; exit 1; }^[[0m
+build	Witness environment	2026-12-20T20:13:47.9565397Z ^[[36;1mecho "WKEY=$KEY" >> "$GITHUB_ENV"^[[0m
+build	Witness environment	2026-12-20T20:13:47.9565651Z ^[[36;1mecho "WOUT=$RUNNER_TEMP/witness" >> "$GITHUB_ENV"^[[0m
+build	Witness environment	2026-12-20T20:13:47.9566002Z ^[[36;1mecho "ACTIONS_DIR=$(dirname "$RUNNER_WORKSPACE")/_actions" >> "$GITHUB_ENV"^[[0m
+build	Witness environment	2026-12-20T20:13:47.9566332Z ^[[36;1mmkdir -p "$RUNNER_TEMP/witness"^[[0m
+build	Witness environment	2026-12-20T20:13:47.9566722Z ^[[36;1m{ witness version; sha256sum "$(command -v witness)"; } | tee "$RUNNER_TEMP/witness/witness-version.txt"^[[0m
+build	Witness environment	2026-12-20T20:13:47.9567301Z ^[[36;1mecho "_actions: $(dirname "$RUNNER_WORKSPACE")/_actions"; ls -R "$(dirname "$RUNNER_WORKSPACE")/_actions" | head -40^[[0m
+build	Witness environment	2026-12-20T20:13:47.9575165Z shell: /usr/bin/bash -e {0}
+build	Witness environment	2026-12-20T20:13:47.9575350Z ##[endgroup]
+build	Witness environment	2026-12-20T20:13:47.9695745Z witness v0.12.0-afeb5a1
+build	Witness environment	2026-12-20T20:13:48.0028403Z ef02dcdf73426d2984c6eb6a6478bce52fe1d4ab9cc52c3540bd737e4fea8b82  /usr/local/bin/witness
+build	Witness environment	2026-12-20T20:13:48.0039923Z _actions: /home/ubuntu/actions-runner/_work/_actions
+build	Witness environment	2026-12-20T20:13:48.0058182Z /home/ubuntu/actions-runner/_work/_actions:
+build	Witness environment	2026-12-20T20:13:48.0060172Z actions
+build	Witness environment	2026-12-20T20:13:48.0060346Z qeqoos
+build	Witness environment	2026-12-20T20:13:48.0060444Z 
+build	Witness environment	2026-12-20T20:13:48.0060558Z /home/ubuntu/actions-runner/_work/_actions/actions:
+build	Witness environment	2026-12-20T20:13:48.0060766Z cache
+build	Witness environment	2026-12-20T20:13:48.0060958Z checkout
+build	Witness environment	2026-12-20T20:13:48.0061107Z upload-artifact
+build	Witness environment	2026-12-20T20:13:48.0061213Z 
+build	Witness environment	2026-12-20T20:13:48.0061331Z /home/ubuntu/actions-runner/_work/_actions/actions/cache:
+build	Witness environment	2026-12-20T20:13:48.0061550Z v6
+build	Witness environment	2026-12-20T20:13:48.0061693Z v6.completed
+build	Witness environment	2026-12-20T20:13:48.0061792Z 
+build	Witness environment	2026-12-20T20:13:48.0062040Z /home/ubuntu/actions-runner/_work/_actions/actions/cache/v6:
+build	Witness environment	2026-12-20T20:13:48.0062264Z CODE_OF_CONDUCT.md
+build	Witness environment	2026-12-20T20:13:48.0062423Z CONTRIBUTING.md
+build	Witness environment	2026-12-20T20:13:48.0062583Z LICENSE
+build	Witness environment	2026-12-20T20:13:48.0062727Z README.md
+build	Witness environment	2026-12-20T20:13:48.0062874Z RELEASES.md
+build	Witness environment	2026-12-20T20:13:48.0063212Z __tests__
+build	Witness environment	2026-12-20T20:13:48.0063367Z action.yml
+build	Witness environment	2026-12-20T20:13:48.0063520Z caching-strategies.md
+build	Witness environment	2026-12-20T20:13:48.0063681Z dist
+build	Witness environment	2026-12-20T20:13:48.0068377Z examples.md
+build	Witness environment	2026-12-20T20:13:48.0072483Z jest.config.ts
+build	Witness environment	2026-12-20T20:13:48.0072672Z package-lock.json
+build	Witness environment	2026-12-20T20:13:48.0072790Z package.json
+build	Witness environment	2026-12-20T20:13:48.0072878Z restore
+build	Witness environment	2026-12-20T20:13:48.0073039Z save
+build	Witness environment	2026-12-20T20:13:48.0073120Z src
+build	Witness environment	2026-12-20T20:13:48.0073207Z tips-and-workarounds.md
+build	Witness environment	2026-12-20T20:13:48.0073312Z tsconfig.json
+build	Witness environment	2026-12-20T20:13:48.0073365Z 
+build	Witness environment	2026-12-20T20:13:48.0073458Z /home/ubuntu/actions-runner/_work/_actions/actions/cache/v6/__tests__:
+build	Witness environment	2026-12-20T20:13:48.0073632Z __fixtures__
+build	Witness environment	2026-12-20T20:13:48.0073724Z actionUtils.test.ts
+build	Witness environment	2026-12-20T20:13:48.0073828Z create-cache-files.sh
+build	Witness environment	2026-12-20T20:13:48.0073931Z restore.test.ts
+build	Witness environment	2026-12-20T20:13:48.0074023Z restoreImpl.test.ts
+build	Witness environment	2026-12-20T20:13:48.0074123Z restoreOnly.test.ts
+build	Build (wrapped by witness, step build)	﻿2026-12-20T20:13:48.0089824Z ##[group]Run set -eu
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.0089947Z ^[[36;1mset -eu^[[0m
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.0090041Z ^[[36;1mt0=$(date +%s%N)^[[0m
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.0090259Z ^[[36;1mwitness run -s build -a git -k "$WKEY" -d "$GITHUB_WORKSPACE" -o "$WOUT/witness-build.json" -- make my-app^[[0m
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.0090493Z ^[[36;1mt1=$(date +%s%N)^[[0m
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.0090594Z ^[[36;1m./my-app^[[0m
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.0090697Z ^[[36;1mcp my-app build-info.txt "$WOUT/"^[[0m
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.0090899Z ^[[36;1mecho "SUMMARY witness_build_ms=$(( (t1-t0)/1000000 ))" | tee -a "$WOUT/timing.txt"^[[0m
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.0096959Z shell: /usr/bin/bash -e {0}
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.0097070Z env:
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.0097170Z   WKEY: /home/ubuntu/witness-lab/witness.key
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.0097331Z   WOUT: /home/ubuntu/actions-runner/_work/_temp/witness
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.0097513Z   ACTIONS_DIR: /home/ubuntu/actions-runner/_work/_actions
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.0097660Z ##[endgroup]
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.0186717Z level=info msg="Starting prematerial attestors stage..."
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.0187000Z level=info msg="Starting git attestor..."
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.0306048Z level=info msg="Finished git attestor... (0.012063841s)"
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.0306291Z level=info msg="Completed prematerial attestors stage..."
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.0306512Z level=info msg="Starting material attestors stage..."
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.0306717Z level=info msg="Starting material attestor..."
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.1236387Z level=info msg="Finished material attestor... (0.092968494s)"
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.1236684Z level=info msg="Completed material attestors stage..."
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.1236967Z level=info msg="Starting execute attestors stage..."
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.1237192Z level=info msg="Starting command-run attestor..."
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.1248845Z sed 's/@COMMIT@/5fb6429e307b83b89a134f094f5d266ea8c8a0f8/' lab/app/main.sh > my-app
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.1253705Z if [ -f build-info.txt ]; then sed 's/^/# info: /' build-info.txt >> my-app; fi
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.1258902Z chmod +x my-app
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.1266930Z level=info msg="Finished command-run attestor... (0.003056106s)"
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.1267245Z level=info msg="Completed execute attestors stage..."
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.1267522Z level=info msg="Starting product attestors stage..."
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.1267748Z level=info msg="Starting product attestor..."
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.2240867Z level=info msg="Finished product attestor... (0.097321735s)"
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.2253187Z level=info msg="Completed product attestors stage..."
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.2273243Z level=info msg="Starting postproduct attestors stage..."
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.2293183Z level=info msg="Completed postproduct attestors stage..."
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.2371706Z phd-stand lab app; built from commit: 5fb6429e307b83b89a134f094f5d266ea8c8a0f8
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.2377112Z   scenario W-cache run 50674387423.1
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.2377302Z   lab-action: v1 clean (C1)
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.2377524Z   cache: trusted writer run 49302709007 on refs/heads/main
+build	Build (wrapped by witness, step build)	2026-12-20T20:13:48.2389376Z SUMMARY witness_build_ms=224
+build	Plain build time (same command, no witness; for overhead)	﻿2026-12-20T20:13:48.2409251Z ##[group]Run set -eu
+build	Plain build time (same command, no witness; for overhead)	2026-12-20T20:13:48.2409384Z ^[[36;1mset -eu^[[0m
+build	Plain build time (same command, no witness; for overhead)	2026-12-20T20:13:48.2409541Z ^[[36;1mrm -f my-app; t0=$(date +%s%N); make my-app >/dev/null; t1=$(date +%s%N)^[[0m
+build	Plain build time (same command, no witness; for overhead)	2026-12-20T20:13:48.2409789Z ^[[36;1mecho "SUMMARY plain_build_ms=$(( (t1-t0)/1000000 ))" | tee -a "$WOUT/timing.txt"^[[0m
+build	Plain build time (same command, no witness; for overhead)	2026-12-20T20:13:48.2415852Z shell: /usr/bin/bash -e {0}
+build	Plain build time (same command, no witness; for overhead)	2026-12-20T20:13:48.2415960Z env:
+build	Plain build time (same command, no witness; for overhead)	2026-12-20T20:13:48.2416059Z   WKEY: /home/ubuntu/witness-lab/witness.key
+build	Plain build time (same command, no witness; for overhead)	2026-12-20T20:13:48.2416219Z   WOUT: /home/ubuntu/actions-runner/_work/_temp/witness
+build	Plain build time (same command, no witness; for overhead)	2026-12-20T20:13:48.2416389Z   ACTIONS_DIR: /home/ubuntu/actions-runner/_work/_actions
+build	Plain build time (same command, no witness; for overhead)	2026-12-20T20:13:48.2416534Z ##[endgroup]
+build	Plain build time (same command, no witness; for overhead)	2026-12-20T20:13:48.2485674Z SUMMARY plain_build_ms=3
+build	Witness, step actions-files (explicitly pointed at _work/_actions)	﻿2026-12-20T20:13:48.2502868Z ##[group]Run set -eu
+build	Witness, step actions-files (explicitly pointed at _work/_actions)	2026-12-20T20:13:48.2503111Z ^[[36;1mset -eu^[[0m
+build	Witness, step actions-files (explicitly pointed at _work/_actions)	2026-12-20T20:13:48.2503207Z ^[[36;1mt0=$(date +%s%N)^[[0m
+build	Witness, step actions-files (explicitly pointed at _work/_actions)	2026-12-20T20:13:48.2503447Z ^[[36;1mwitness run -s actions-files -a command-run -k "$WKEY" -d "$ACTIONS_DIR" -o "$WOUT/witness-actions-files.json" -- true^[[0m
+build	Witness, step actions-files (explicitly pointed at _work/_actions)	2026-12-20T20:13:48.2503700Z ^[[36;1mt1=$(date +%s%N)^[[0m
+build	Witness, step actions-files (explicitly pointed at _work/_actions)	2026-12-20T20:13:48.2503889Z ^[[36;1mecho "SUMMARY witness_actions_files_ms=$(( (t1-t0)/1000000 ))" | tee -a "$WOUT/timing.txt"^[[0m
+build	Witness, step actions-files (explicitly pointed at _work/_actions)	2026-12-20T20:13:48.2508979Z shell: /usr/bin/bash -e {0}
+build	Witness, step actions-files (explicitly pointed at _work/_actions)	2026-12-20T20:13:48.2509097Z env:
+build	Witness, step actions-files (explicitly pointed at _work/_actions)	2026-12-20T20:13:48.2509206Z   WKEY: /home/ubuntu/witness-lab/witness.key
+build	Witness, step actions-files (explicitly pointed at _work/_actions)	2026-12-20T20:13:48.2509373Z   WOUT: /home/ubuntu/actions-runner/_work/_temp/witness
+build	Witness, step actions-files (explicitly pointed at _work/_actions)	2026-12-20T20:13:48.2509559Z   ACTIONS_DIR: /home/ubuntu/actions-runner/_work/_actions
+build	Witness, step actions-files (explicitly pointed at _work/_actions)	2026-12-20T20:13:48.2509721Z ##[endgroup]
+build	Witness, step actions-files (explicitly pointed at _work/_actions)	2026-12-20T20:13:48.2597070Z level=warning msg="'command-run' is a builtin attestor and cannot be called with --attestations flag"
+build	Witness, step actions-files (explicitly pointed at _work/_actions)	2026-12-20T20:13:48.2603340Z level=info msg="Starting prematerial attestors stage..."
+build	Witness, step actions-files (explicitly pointed at _work/_actions)	2026-12-20T20:13:48.2603678Z level=info msg="Completed prematerial attestors stage..."
+build	Witness, step actions-files (explicitly pointed at _work/_actions)	2026-12-20T20:13:48.2603929Z level=info msg="Starting material attestors stage..."
+build	Witness, step actions-files (explicitly pointed at _work/_actions)	2026-12-20T20:13:48.2604160Z level=info msg="Starting material attestor..."
+build	Witness, step actions-files (explicitly pointed at _work/_actions)	2026-12-20T20:13:48.2711276Z level=info msg="Finished material attestor... (0.01129846s)"
+build	Witness, step actions-files (explicitly pointed at _work/_actions)	2026-12-20T20:13:48.2711528Z level=info msg="Completed material attestors stage..."
+build	Witness, step actions-files (explicitly pointed at _work/_actions)	2026-12-20T20:13:48.2711817Z level=info msg="Starting execute attestors stage..."
+build	Witness, step actions-files (explicitly pointed at _work/_actions)	2026-12-20T20:13:48.2712074Z level=info msg="Starting command-run attestor..."
+build	Witness, step actions-files (explicitly pointed at _work/_actions)	2026-12-20T20:13:48.2714267Z level=info msg="Finished command-run attestor... (0.000308252s)"
+build	Witness, step actions-files (explicitly pointed at _work/_actions)	2026-12-20T20:13:48.2714500Z level=info msg="Completed execute attestors stage..."
+build	Witness, step actions-files (explicitly pointed at _work/_actions)	2026-12-20T20:13:48.2714756Z level=info msg="Starting product attestors stage..."
+build	Witness, step actions-files (explicitly pointed at _work/_actions)	2026-12-20T20:13:48.2714982Z level=info msg="Starting product attestor..."
+build	Witness, step actions-files (explicitly pointed at _work/_actions)	2026-12-20T20:13:48.2822434Z level=info msg="Finished product attestor... (0.010791331s)"
+build	Witness, step actions-files (explicitly pointed at _work/_actions)	2026-12-20T20:13:48.2829283Z level=info msg="Completed product attestors stage..."
+build	Witness, step actions-files (explicitly pointed at _work/_actions)	2026-12-20T20:13:48.2829551Z level=info msg="Starting postproduct attestors stage..."
+build	Witness, step actions-files (explicitly pointed at _work/_actions)	2026-12-20T20:13:48.2829798Z level=info msg="Completed postproduct attestors stage..."
+build	Witness, step actions-files (explicitly pointed at _work/_actions)	2026-12-20T20:13:48.2853132Z SUMMARY witness_actions_files_ms=31
+build	Witness, step actions-dirhash (one hash per <owner>/<repo>/<ref>)	﻿2026-12-20T20:13:48.2872053Z ##[group]Run set -eu
+build	Witness, step actions-dirhash (one hash per <owner>/<repo>/<ref>)	2026-12-20T20:13:48.2872192Z ^[[36;1mset -eu^[[0m
+build	Witness, step actions-dirhash (one hash per <owner>/<repo>/<ref>)	2026-12-20T20:13:48.2872359Z ^[[36;1mwitness run -s actions-dirhash -a command-run -k "$WKEY" -d "$ACTIONS_DIR" \^[[0m
+build	Witness, step actions-dirhash (one hash per <owner>/<repo>/<ref>)	2026-12-20T20:13:48.2872619Z ^[[36;1m  --dirhash-glob '*/*/*' -o "$WOUT/witness-actions-dirhash.json" -- true^[[0m
+build	Witness, step actions-dirhash (one hash per <owner>/<repo>/<ref>)	2026-12-20T20:13:48.2878533Z shell: /usr/bin/bash -e {0}
+build	Witness, step actions-dirhash (one hash per <owner>/<repo>/<ref>)	2026-12-20T20:13:48.2878643Z env:
+build	Witness, step actions-dirhash (one hash per <owner>/<repo>/<ref>)	2026-12-20T20:13:48.2878740Z   WKEY: /home/ubuntu/witness-lab/witness.key
+build	Witness, step actions-dirhash (one hash per <owner>/<repo>/<ref>)	2026-12-20T20:13:48.2878900Z   WOUT: /home/ubuntu/actions-runner/_work/_temp/witness
+build	Witness, step actions-dirhash (one hash per <owner>/<repo>/<ref>)	2026-12-20T20:13:48.2879071Z   ACTIONS_DIR: /home/ubuntu/actions-runner/_work/_actions
+build	Witness, step actions-dirhash (one hash per <owner>/<repo>/<ref>)	2026-12-20T20:13:48.2879277Z ##[endgroup]
+build	Witness, step actions-dirhash (one hash per <owner>/<repo>/<ref>)	2026-12-20T20:13:48.2973322Z level=warning msg="'command-run' is a builtin attestor and cannot be called with --attestations flag"
+build	Witness, step actions-dirhash (one hash per <owner>/<repo>/<ref>)	2026-12-20T20:13:48.2973668Z level=info msg="Starting prematerial attestors stage..."
+build	Witness, step actions-dirhash (one hash per <owner>/<repo>/<ref>)	2026-12-20T20:13:48.2973890Z level=info msg="Completed prematerial attestors stage..."
+build	Witness, step actions-dirhash (one hash per <owner>/<repo>/<ref>)	2026-12-20T20:13:48.2974106Z level=info msg="Starting material attestors stage..."
+build	Witness, step actions-dirhash (one hash per <owner>/<repo>/<ref>)	2026-12-20T20:13:48.2974331Z level=info msg="Starting material attestor..."
+build	Witness, step actions-dirhash (one hash per <owner>/<repo>/<ref>)	2026-12-20T20:13:48.3073553Z level=info msg="Finished material attestor... (0.011507795s)"
+build	Witness, step actions-dirhash (one hash per <owner>/<repo>/<ref>)	2026-12-20T20:13:48.3073811Z level=info msg="Completed material attestors stage..."
+build	Witness, step actions-dirhash (one hash per <owner>/<repo>/<ref>)	2026-12-20T20:13:48.3074041Z level=info msg="Starting execute attestors stage..."
+build	Witness, step actions-dirhash (one hash per <owner>/<repo>/<ref>)	2026-12-20T20:13:48.3074268Z level=info msg="Starting command-run attestor..."
+build	Witness, step actions-dirhash (one hash per <owner>/<repo>/<ref>)	2026-12-20T20:13:48.3088757Z level=info msg="Finished command-run attestor... (0.000309502s)"
+build	Witness, step actions-dirhash (one hash per <owner>/<repo>/<ref>)	2026-12-20T20:13:48.3089065Z level=info msg="Completed execute attestors stage..."
+build	Witness, step actions-dirhash (one hash per <owner>/<repo>/<ref>)	2026-12-20T20:13:48.3089248Z level=info msg="Starting product attestors stage..."
+build	Witness, step actions-dirhash (one hash per <owner>/<repo>/<ref>)	2026-12-20T20:13:48.3089407Z level=info msg="Starting product attestor..."
+build	Witness, step actions-dirhash (one hash per <owner>/<repo>/<ref>)	2026-12-20T20:13:48.3192302Z level=info msg="Finished product attestor... (0.011540046s)"
+build	Witness, step actions-dirhash (one hash per <owner>/<repo>/<ref>)	2026-12-20T20:13:48.3197530Z level=info msg="Completed product attestors stage..."
+build	Witness, step actions-dirhash (one hash per <owner>/<repo>/<ref>)	2026-12-20T20:13:48.3201221Z level=info msg="Starting postproduct attestors stage..."
+build	Witness, step actions-dirhash (one hash per <owner>/<repo>/<ref>)	2026-12-20T20:13:48.3201418Z level=info msg="Completed postproduct attestors stage..."
+build	Collect	﻿2026-12-20T20:13:48.3215854Z ##[group]Run set -eu
+build	Collect	2026-12-20T20:13:48.3215980Z ^[[36;1mset -eu^[[0m
+build	Collect	2026-12-20T20:13:48.3216090Z ^[[36;1mls -l "$WOUT" | tee "$WOUT/sizes.txt"^[[0m
+build	Collect	2026-12-20T20:13:48.3221630Z shell: /usr/bin/bash -e {0}
+build	Collect	2026-12-20T20:13:48.3221743Z env:
+build	Collect	2026-12-20T20:13:48.3221839Z   WKEY: /home/ubuntu/witness-lab/witness.key
+build	Collect	2026-12-20T20:13:48.3221993Z   WOUT: /home/ubuntu/actions-runner/_work/_temp/witness
+build	Collect	2026-12-20T20:13:48.3222163Z   ACTIONS_DIR: /home/ubuntu/actions-runner/_work/_actions
+build	Collect	2026-12-20T20:13:48.3222317Z ##[endgroup]
+build	Collect	2026-12-20T20:13:48.3246101Z total 1068
+build	Collect	2026-12-20T20:13:48.3246321Z -rw-rw-r-- 1 ubuntu ubuntu     118 Dec 20 20:13 build-info.txt
+build	Collect	2026-12-20T20:13:48.3247454Z -rwxrwxr-x 1 ubuntu ubuntu     394 Dec 20 20:13 my-app
+build	Collect	2026-12-20T20:13:48.3248196Z -rw-rw-r-- 1 ubuntu ubuntu       0 Dec 20 20:13 sizes.txt
+build	Collect	2026-12-20T20:13:48.3248531Z -rw-rw-r-- 1 ubuntu ubuntu      90 Dec 20 20:13 timing.txt
+build	Collect	2026-12-20T20:13:48.3248821Z -rw-rw-r-- 1 ubuntu ubuntu    3976 Dec 20 20:13 witness-actions-dirhash.json
+build	Collect	2026-12-20T20:13:48.3249075Z -rw-rw-r-- 1 ubuntu ubuntu   48184 Dec 20 20:13 witness-actions-files.json
+build	Collect	2026-12-20T20:13:48.3249283Z -rw-rw-r-- 1 ubuntu ubuntu 1020600 Dec 20 20:13 witness-build.json
+build	Collect	2026-12-20T20:13:48.3249476Z -rw-rw-r-- 1 ubuntu ubuntu     113 Dec 20 20:13 witness-version.txt
+build	Run actions/upload-artifact@v7	﻿2026-12-20T20:13:48.3278975Z ##[group]Run actions/upload-artifact@v7
+build	Run actions/upload-artifact@v7	2026-12-20T20:13:48.3279115Z with:
+build	Run actions/upload-artifact@v7	2026-12-20T20:13:48.3279208Z   name: witness-50674387423
+build	Run actions/upload-artifact@v7	2026-12-20T20:13:48.3279350Z   path: /home/ubuntu/actions-runner/_work/_temp/witness
+build	Run actions/upload-artifact@v7	2026-12-20T20:13:48.3279497Z   if-no-files-found: warn
+build	Run actions/upload-artifact@v7	2026-12-20T20:13:48.3279601Z   compression-level: 6
+build	Run actions/upload-artifact@v7	2026-12-20T20:13:48.3279698Z   overwrite: false
+build	Run actions/upload-artifact@v7	2026-12-20T20:13:48.3279795Z   include-hidden-files: false
+build	Run actions/upload-artifact@v7	2026-12-20T20:13:48.3279901Z   archive: true
+build	Run actions/upload-artifact@v7	2026-12-20T20:13:48.3279988Z env:
+build	Run actions/upload-artifact@v7	2026-12-20T20:13:48.3280083Z   WKEY: /home/ubuntu/witness-lab/witness.key
+build	Run actions/upload-artifact@v7	2026-12-20T20:13:48.3280233Z   WOUT: /home/ubuntu/actions-runner/_work/_temp/witness
+build	Run actions/upload-artifact@v7	2026-12-20T20:13:48.3280399Z   ACTIONS_DIR: /home/ubuntu/actions-runner/_work/_actions
+build	Run actions/upload-artifact@v7	2026-12-20T20:13:48.3280542Z ##[endgroup]
+build	Run actions/upload-artifact@v7	2026-12-20T20:13:48.4003791Z With the provided path, there will be 8 files uploaded
+build	Run actions/upload-artifact@v7	2026-12-20T20:13:48.4004072Z Artifact name is valid!
+build	Run actions/upload-artifact@v7	2026-12-20T20:13:48.4004184Z Root directory input is valid!
+build	Run actions/upload-artifact@v7	2026-12-20T20:13:48.9633164Z Uploading artifact: witness-50674387423.zip
+build	Run actions/upload-artifact@v7	2026-12-20T20:13:48.9683176Z Beginning upload of artifact content to blob storage
+build	Run actions/upload-artifact@v7	2026-12-20T20:13:50.2054342Z Uploaded bytes 298093
+build	Run actions/upload-artifact@v7	2026-12-20T20:13:50.3597015Z Finished uploading artifact content to blob storage!
+build	Run actions/upload-artifact@v7	2026-12-20T20:13:50.3605237Z SHA256 digest of uploaded artifact is 708799a4ccd909d276b705b76910c59327958671b9ee6218588cd75b2d3fcad8
+build	Run actions/upload-artifact@v7	2026-12-20T20:13:50.3605703Z Finalizing artifact upload
+build	Run actions/upload-artifact@v7	2026-12-20T20:13:51.0600232Z Artifact witness-50674387423 successfully finalized. Artifact ID 17385034843
+build	Run actions/upload-artifact@v7	2026-12-20T20:13:51.0602869Z Artifact witness-50674387423 has been successfully uploaded! Final size is 298093 bytes. Artifact ID is 17385034843
+build	Run actions/upload-artifact@v7	2026-12-20T20:13:51.0614989Z Artifact download URL: https://github.com/qeqoos/phd-stand/actions/runs/50674387423/artifacts/17385034843
+build	Post Run actions/checkout@v7	﻿2026-12-20T20:13:51.0915444Z Post job cleanup.
+build	Post Run actions/checkout@v7	2026-12-20T20:13:51.1456195Z [command]/usr/bin/git version
+build	Post Run actions/checkout@v7	2026-12-20T20:13:51.1470258Z git version 2.53.0
+build	Post Run actions/checkout@v7	2026-12-20T20:13:51.1486762Z Temporarily overriding HOME='/home/ubuntu/actions-runner/_work/_temp/e5a8938a-e646-4e85-9ca2-0df69bc06699' before making global git config changes
+build	Post Run actions/checkout@v7	2026-12-20T20:13:51.1487298Z Adding repository directory to the temporary git global config as a safe directory
+build	Post Run actions/checkout@v7	2026-12-20T20:13:51.1489844Z [command]/usr/bin/git config --global --add safe.directory /home/ubuntu/actions-runner/_work/phd-stand/phd-stand
+build	Post Run actions/checkout@v7	2026-12-20T20:13:51.1501079Z Removing SSH command configuration
+build	Post Run actions/checkout@v7	2026-12-20T20:13:51.1503256Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+build	Post Run actions/checkout@v7	2026-12-20T20:13:51.1514647Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build	Post Run actions/checkout@v7	2026-12-20T20:13:51.1590853Z Removing HTTP extra header
+build	Post Run actions/checkout@v7	2026-12-20T20:13:51.1593073Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build	Post Run actions/checkout@v7	2026-12-20T20:13:51.1603595Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build	Post Run actions/checkout@v7	2026-12-20T20:13:51.1670197Z Removing includeIf entries pointing to credentials config files
+build	Post Run actions/checkout@v7	2026-12-20T20:13:51.1673277Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build	Post Run actions/checkout@v7	2026-12-20T20:13:51.1681600Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build	Complete job	﻿2026-12-20T20:13:51.1808480Z Cleaning up orphan processes
